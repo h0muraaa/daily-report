@@ -3,459 +3,357 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>开发者实践日报 · 2026-11-28</title>
+<title>开发者实践版 · 科技日报 2026-11-28</title>
 <style>
-  :root{
-    --bg:#0d1117;
-    --bg-elev:#161b22;
-    --bg-elev2:#1c2330;
-    --border:#30363d;
-    --text:#c9d1d9;
-    --text-dim:#8b949e;
-    --green:#3fb950;
-    --blue:#58a6ff;
-    --orange:#d29922;
-    --purple:#bc8cff;
-    --pink:#f778ba;
-    --red:#f85149;
-    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono","Courier New",monospace;
+  :root {
+    --bg: #0d1117;
+    --bg-alt: #161b22;
+    --bg-card: #1c2128;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --text-dim: #8b949e;
+    --text-bright: #f0f6fc;
+    --accent: #2dd4bf;
+    --accent-2: #58a6ff;
+    --accent-3: #7ee787;
+    --warn: #f0883e;
+    --mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', Menlo, Consolas, 'Courier New', monospace;
   }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--mono);
-    font-size:15px;
-    line-height:1.7;
-    -webkit-font-smoothing:antialiased;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.75;
+    padding: 0 0 60px;
   }
-  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px;}
+  a { color: var(--accent-2); text-decoration: none; border-bottom: 1px dashed rgba(88,166,255,0.4); }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
   /* Header */
-  header{
-    border:1px solid var(--border);
-    background:linear-gradient(160deg,#161b22 0%,#0d1117 100%);
-    border-radius:10px;
-    padding:26px 28px;
-    margin-bottom:32px;
-    position:relative;
-    overflow:hidden;
+  header {
+    background: linear-gradient(160deg, #161b22 0%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 0 36px;
+    margin-bottom: 36px;
   }
-  header::before{
-    content:">_";
-    position:absolute;
-    right:22px;top:14px;
-    font-size:60px;
-    color:var(--green);
-    opacity:.12;
-    font-weight:700;
-    letter-spacing:-2px;
+  .prompt-line { color: var(--accent-3); font-size: 14px; margin-bottom: 8px; }
+  .prompt-line::before { content: '$ '; color: var(--text-dim); }
+  h1 {
+    color: var(--text-bright);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
   }
-  .prompt{color:var(--green);font-size:13px;letter-spacing:.5px;margin-bottom:10px;opacity:.9;}
-  .prompt .user{color:var(--blue);}
-  header h1{
-    margin:0 0 10px;
-    font-size:26px;
-    line-height:1.3;
-    color:#e6edf3;
-    font-weight:700;
-  }
-  header h1 .accent{color:var(--green);}
-  .meta{
-    display:flex;flex-wrap:wrap;gap:8px 16px;
-    font-size:12.5px;color:var(--text-dim);
-    margin-top:14px;
-  }
-  .meta span{display:inline-flex;align-items:center;gap:6px;}
-  .dot{width:7px;height:7px;border-radius:50%;display:inline-block;}
-  .dot.green{background:var(--green);}
-  .dot.blue{background:var(--blue);}
+  h1 .cursor { color: var(--accent); animation: blink 1.1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .meta { color: var(--text-dim); font-size: 13px; }
+  .meta span { color: var(--accent); }
 
   /* Section */
-  section{margin-bottom:40px;}
-  .sec-head{
-    display:flex;align-items:baseline;gap:12px;
-    border-bottom:1px solid var(--border);
-    padding-bottom:10px;
-    margin-bottom:22px;
+  section { margin-bottom: 44px; }
+  h2 {
+    color: var(--text-bright);
+    font-size: 21px;
+    font-weight: 600;
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  .sec-head .idx{
-    color:var(--bg);
-    background:var(--green);
-    font-weight:700;
-    font-size:13px;
-    padding:2px 9px;
-    border-radius:5px;
-    letter-spacing:.5px;
-  }
-  .sec-head h2{
-    margin:0;font-size:19px;color:#e6edf3;font-weight:700;
-  }
-  .sec-head .tag{margin-left:auto;font-size:11.5px;color:var(--text-dim);}
+  h2 .hash { color: var(--accent); }
 
-  /* Card */
-  .card{
-    background:var(--bg-elev);
-    border:1px solid var(--border);
-    border-radius:9px;
-    padding:18px 20px;
-    margin-bottom:16px;
-    transition:border-color .18s ease, transform .18s ease;
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
   }
-  .card:hover{border-color:#4a5560;}
-  .card h3{
-    margin:0 0 10px;
-    font-size:16.5px;
-    color:#e6edf3;
-    line-height:1.45;
-    font-weight:700;
+  .card:hover { border-color: #484f58; transform: translateX(2px); }
+  .card h3 {
+    color: var(--text-bright);
+    font-size: 16.5px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.5;
   }
-  .card h3 .num{color:var(--green);margin-right:8px;}
-  .card p{margin:0 0 10px;color:var(--text);}
-  .card p:last-of-type{margin-bottom:12px;}
-  .card code, .inline-code{
-    background:#22272e;
-    color:var(--orange);
-    padding:1px 6px;
-    border-radius:4px;
-    font-size:13px;
+  .card h3 .idx {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 8px;
+  }
+  .card p { color: var(--text); margin-bottom: 12px; }
+  .card p:last-of-type { margin-bottom: 0; }
+
+  .src {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    width: 100%;
+  }
+  .src::before { content: '📎 '; }
+  .src a { font-size: 12px; }
+
+  /* Deep dive */
+  .deep {
+    background: linear-gradient(180deg, #161b22 0%, #1c2128 100%);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+  }
+  .deep h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .deep .sub { color: var(--text-dim); font-size: 13px; margin-bottom: 16px; }
+  .deep p { margin-bottom: 14px; }
+  .deep strong { color: var(--text-bright); }
+  .deep ul { list-style: none; margin: 0 0 14px; padding-left: 4px; }
+  .deep ul li { padding-left: 22px; position: relative; margin-bottom: 8px; }
+  .deep ul li::before { content: '▹'; position: absolute; left: 0; color: var(--accent-2); }
+  .takeaway {
+    background: rgba(45,212,191,0.08);
+    border: 1px solid rgba(45,212,191,0.25);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .takeaway::before { content: '// 实践建议  '; color: var(--accent); font-weight: 600; }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+    background: rgba(88,166,255,0.12);
+    color: var(--accent-2);
+    border: 1px solid rgba(88,166,255,0.25);
+    vertical-align: middle;
+  }
+  .tag.tool { background: rgba(126,231,135,0.1); color: var(--accent-3); border-color: rgba(126,231,135,0.25); }
+  .tag.practice { background: rgba(240,136,62,0.1); color: var(--warn); border-color: rgba(240,136,62,0.25); }
+
+  /* Code inline */
+  code {
+    background: #010409;
+    color: var(--accent-3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid var(--border);
   }
 
-  /* Key points list */
-  .kp{margin:0 0 12px;padding-left:0;list-style:none;}
-  .kp li{
-    position:relative;padding-left:20px;margin-bottom:7px;color:var(--text);
+  /* Footer sources */
+  .sources {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 26px;
   }
-  .kp li::before{
-    content:"▸";position:absolute;left:2px;color:var(--green);
-  }
+  .sources h2 { border-bottom: none; margin-bottom: 16px; }
+  .sources ol { list-style: decimal; padding-left: 22px; }
+  .sources li { margin-bottom: 10px; color: var(--text-dim); font-size: 13.5px; }
+  .sources li a { font-size: 13.5px; }
+  .sources li .feed { color: var(--warn); }
 
-  /* Source link */
-  .src{
-    display:inline-flex;align-items:center;gap:6px;
-    font-size:12.5px;
-    color:var(--blue);
-    text-decoration:none;
-    border:1px solid var(--border);
-    border-radius:6px;
-    padding:4px 10px;
-    background:var(--bg-elev2);
-    transition:all .15s ease;
+  footer.foot {
+    text-align: center;
+    color: #484f58;
+    font-size: 12px;
+    margin-top: 40px;
   }
-  .src:hover{background:#243040;border-color:var(--blue);color:#79c0ff;}
-  .src::before{content:"📎";font-size:12px;}
+  footer.foot code { font-size: 11px; }
 
-  /* Deep-dive special styling */
-  .deep{
-    background:var(--bg-elev);
-    border:1px solid var(--border);
-    border-left:3px solid var(--purple);
-    border-radius:9px;
-    padding:20px 22px;
-    margin-bottom:20px;
-  }
-  .deep h3{
-    margin:0 0 14px;font-size:17px;color:#e6edf3;line-height:1.45;
-  }
-  .deep h3 .ico{color:var(--purple);margin-right:8px;}
-  .deep .block{margin-bottom:14px;}
-  .deep .label{
-    display:inline-block;
-    font-size:11.5px;
-    color:var(--purple);
-    border:1px solid #3d3050;
-    background:#221b30;
-    border-radius:5px;
-    padding:1px 8px;
-    margin-bottom:6px;
-    letter-spacing:.5px;
-  }
-  .deep p{margin:0 0 8px;color:var(--text);}
-  .deep .block:last-child{margin-bottom:0;}
-
-  /* Tool card variant */
-  .tool{
-    background:var(--bg-elev);
-    border:1px solid var(--border);
-    border-radius:9px;
-    padding:18px 20px;
-    margin-bottom:16px;
-  }
-  .tool h3{margin:0 0 4px;font-size:16px;color:#e6edf3;}
-  .tool .sub{font-size:12px;color:var(--text-dim);margin-bottom:10px;}
-  .tool p{margin:0 0 10px;color:var(--text);}
-  .tool p:last-of-type{margin-bottom:12px;}
-
-  /* footer */
-  .sources{
-    border-top:1px solid var(--border);
-    padding-top:20px;
-    margin-top:10px;
-  }
-  .sources h2{
-    font-size:16px;color:#e6edf3;margin:0 0 14px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .sources h2::before{content:"$";color:var(--green);}
-  .sources ol{margin:0;padding-left:24px;}
-  .sources li{margin-bottom:8px;color:var(--text-dim);font-size:13px;line-height:1.55;}
-  .sources li a{color:var(--blue);text-decoration:none;word-break:break-all;}
-  .sources li a:hover{text-decoration:underline;}
-  .sources .src-name{color:var(--text);}
-
-  footer.end{
-    margin-top:36px;padding-top:18px;
-    border-top:1px dashed var(--border);
-    text-align:center;
-    color:var(--text-dim);
-    font-size:12px;
-  }
-  footer.end .cursor{
-    display:inline-block;width:8px;height:14px;
-    background:var(--green);
-    vertical-align:middle;
-    margin-left:3px;
-    animation:blink 1.1s step-end infinite;
-  }
-  @keyframes blink{50%{opacity:0;}}
-
-  @media (max-width:600px){
-    .wrap{padding:20px 14px 60px;}
-    header h1{font-size:21px;}
-    header::before{font-size:42px;}
-    .sec-head h2{font-size:16.5px;}
-    .sec-head .tag{display:none;}
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    h1 { font-size: 24px; }
+    .container { padding: 0 16px; }
+    .card, .deep { padding: 16px 16px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<header>
+  <div class="container">
+    <div class="prompt-line">tech-daily --role developer_practice --date 2026-11-28</div>
+    <h1>开发者实践版<span class="cursor">▋</span></h1>
+    <div class="meta">生成时间 <span>2026-11-28 23:01</span> · 数据窗口 <span>24h</span> · 样本 <span>92</span> 篇 · 面向一线工程师</div>
+  </div>
+</header>
 
-  <header>
-    <div class="prompt"><span class="user">dev@daily</span>:~$ <span style="color:var(--text-dim)">generate --role developer_practice</span></div>
-    <h1>开发者实践日报 <span class="accent">//</span> 2026-11-28</h1>
-    <p style="margin:12px 0 0;color:var(--text-dim);font-size:13.5px;">
-      一线开发者视角 · 工具更新 / 架构实践 / 性能优化 / 踩坑与最佳实践
-    </p>
-    <div class="meta">
-      <span><i class="dot green"></i> 数据窗口 2026-11-27 00:45 → 11-28 00:45</span>
-      <span><i class="dot blue"></i> 共 162 条原始资讯 · 精选 18 条</span>
-    </div>
-  </header>
+<div class="container">
 
-  <!-- ============ 1. 今日技术热榜 ============ -->
+  <!-- 今日技术热榜 -->
   <section>
-    <div class="sec-head">
-      <span class="idx">01</span>
-      <h2>今日技术热榜</h2>
-      <span class="tag">// trending now</span>
+    <h2><span class="hash">#</span> 今日技术热榜</h2>
+
+    <div class="card">
+      <h3><span class="idx">01</span>Anthropic 推出 Claude Ship：按策略审查、修复并批准 PR</h3>
+      <p>Anthropic 发布 Claude Ship，一组可在 Claude Team 与 Enterprise 套餐上运行的 agent，能够审查 GitHub PR、直接推送修复，并在团队策略允许的范围内批准变更。对开发者而言，这意味着 PR review 流程可能从"全人审"演进为"策略驱动的自动审 + 人工兜底"。关键细节在于 <code>by policy</code>——放行范围由团队预设策略界定，而非无差别批准，落地时需要先把审批边界和安全红线定义清楚。</p>
+      <div class="src">来源: <a href="https://www.infoq.com/news/2026/11/anthropic-claude-ship/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">InfoQ</a></div>
     </div>
 
     <div class="card">
-      <h3><span class="num">[1]</span>Nudeps：用 import map 实现「免打包」的 npm 导入</h3>
-      <p>本周 JS 中文周刊头条。Lea Verou 与 Dmitry Sharabin 的新工具 <code>Nudeps</code> 用 import map 让浏览器直接按名字导入 npm 包——<code>npx nudeps install</code> 后把 import map 脚本加进 HTML 即可，还能自动帮你把 import map 保持同步，省掉打包器这一层。同周还有一串值得记的更新：<b>jQuery v4.1</b> 发布并正式告别 3.x（3.8 为最后功能版，两者都修了一个可能让页面卡死的选择器缺陷）；<b>Solid v2.0</b> 正式稳定，其元框架 SolidStart 同时退役；<b>Chrome DevTools</b> 支持用原始变量名调试压缩代码；TC39 推进文本导入与不可变 ArrayBuffer；Ladybird 浏览器进入 alpha。</p>
-      <a class="src" href="https://mp.weixin.qq.com/s?__biz=MzIzOTkwMjM0OQ==&amp;mid=2247550696&amp;idx=1&amp;sn=57585924bf27b0d4f19ddedab96fd0e8" target="_blank" rel="noopener">来源：印记中文</a>
+      <h3><span class="idx">02</span>智谱 GLM-5.4 发布：Loop Transformer 让 28 层网络"循环算两轮"</h3>
+      <p>GLM-5.4 最大亮点是 Loop Transformer（循环 Transformer）架构，让基座模型的 28 层网络进行两轮循环计算，相当于回答前"多想一遍"，官方称 750B 模型可发挥媲美 2T~3T 级超大模型的智能。为不让算力和显存爆炸，做了三项工程改进：<strong>门控渐进更新</strong>（第一轮看全局大意、第二轮精细打磨）、<strong>KV Cache 全局共享 + 滑窗独立</strong>（第二轮复用第一轮全局记忆，百万字长文本部署成本仍可控）、<strong>复用稀疏注意力索引</strong>（沿用第一轮重点索引，省掉翻倍检索开销）。"循环深度"是当前不线性堆参数、而提升推理能力的一条值得关注的路线。</p>
+      <div class="src">来源: <a href="https://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ==&mid=2247635941&idx=1&sn=8832c7cfa2fd48fad7e71865ef5384df" target="_blank" rel="noopener">硅星人Pro</a></div>
     </div>
 
     <div class="card">
-      <h3><span class="num">[2]</span>PyTorch GreenLight：AI 自动审批 PR 走向主流</h3>
-      <p>PyTorch 现在允许 AI reviewer 审批来自自家维护者的 pull request。GreenLight 是 Meta 内部 RADAR 系统的开源版本——通过安全检查、风险评分和 LLM 复核后自动合入低风险 diff，把高风险改动继续留给人类。OpenAI、Anthropic、Sonar 也描述了相似做法。对维护大型开源仓库或内部 monorepo 的团队，这是「人机分工审代码」一个值得参考的范式：让 AI 吃掉低风险的长尾，人专注在高风险决策上。</p>
-      <a class="src" href="https://www.infoq.com/news/2026/11/uber-agent-spend-steady/" target="_blank" rel="noopener">来源：InfoQ</a>
+      <h3><span class="idx">03</span>Google MaxText 集成四种上下文并行策略，支持 1400 万 token 训练</h3>
+      <p>为应对长上下文训练的计算、内存与通信瓶颈，Google 在其开源 JAX 训练框架 MaxText 中集成了四种 context-parallelism（上下文并行）策略，可在 Cloud TPU 上训练上下文长度最高达 1400 万 token 的 LLM。对做长上下文训练/推理的团队来说，这是 JAX 生态中可直接参考、可复用的工程实现，省去自己从头造轮子的成本。</p>
+      <div class="src">来源: <a href="https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">InfoQ</a> · Sergio De Simone</div>
     </div>
 
     <div class="card">
-      <h3><span class="num">[3]</span>Netflix Quasar：量化库 API 变更的「爆炸半径」</h3>
-      <p>Netflix 打造了内部工具 Quasar，结合语义代码索引与 API 对比，找出一个库变更会影响哪些下游消费者。它基于 SCIP 索引、Amazon S3 和 Athena，跨仓库追踪 API 引用，帮助维护者评估迁移影响、做出发布决策，并正在探索用 Agent 辅助下游迁移。做 monorepo 或维护大量内部库的团队可以直接借鉴这套「改一行，先算清影响面」的思路。</p>
-      <a class="src" href="https://www.infoq.com/news/2026/11/netflix-quasar-api-impact/" target="_blank" rel="noopener">来源：InfoQ</a>
+      <h3><span class="idx">04</span>Azure AI Gateway 正式 GA：统一治理模型与 MCP 工具访问</h3>
+      <p>微软将 Azure AI Gateway 作为独立 Azure 服务正式 GA，用于在多家 provider 之间治理 AI 模型和 MCP 工具的访问。定价细节：免费层每个网关每月 1 万次请求，付费从 2027 年 1 月 1 日开始计费，私有网络（private networking）仍处预览阶段。对需要统一 AI 出口、集中审计 MCP 调用的团队，这是一个值得评估的托管方案，尤其适合已重度使用 Azure 的组织。</p>
+      <div class="src">来源: <a href="https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">InfoQ</a> · Steef-Jan Wiggers</div>
     </div>
 
     <div class="card">
-      <h3><span class="num">[4]</span>Grafana 启动自 v7 以来最大的 UI 改版</h3>
-      <p>Grafana Labs 推出自 Grafana 7 以来最大视觉刷新的第一阶段：更新主题、统一界面组件、改进视觉层次。对天天泡在 dashboard 里的 SRE / 后端同学，这次改动会直接改变可观测性平台的观感与操作习惯，升级前建议先在对内环境验证面板与告警配置的渲染一致性。</p>
-      <a class="src" href="https://www.infoq.com/news/2026/11/grfana-ui-refresh/" target="_blank" rel="noopener">来源：InfoQ</a>
+      <h3><span class="idx">05</span>AWS Account Access Manager：跨账户集中分配 IAM 角色</h3>
+      <p>AWS 推出 Account Access Manager，可在整个组织内将 workforce 用户与用户组集中分配到已有的 IAM 角色，同时保留自定义 trust policy 和 ABAC 配置，改善个人身份归因（identity attribution）与可审计性。对多账户、多环境管理的团队，这能减少在脚本里硬编码角色映射的维护负担，让权限治理更集中、更可追溯。</p>
+      <div class="src">来源: <a href="https://www.infoq.com/news/2026/11/aws-centralized-workforce-access/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">InfoQ</a> · Renato Losio</div>
     </div>
 
     <div class="card">
-      <h3><span class="num">[5]</span>Mozilla 联手 Mistral：把开源权重模型塞进 Firefox Smart Window</h3>
-      <p>Mozilla 与 Mistral AI 合作，在 Firefox 的 Smart Window AI 助手中提供开源权重的 <b>Mistral Small 4</b>（beta 阶段，优先面向法国、美国、加拿大用户）。用户可在多个模型间切换，Mistral 承诺零数据保留。这是「浏览器内置、用户可选开源模型」路线的一次落地，beta 反馈褒贬不一——可作为关注端侧 / 本地优先 AI 集成可行性的一手信号。</p>
-      <a class="src" href="https://www.infoq.com/news/2026/11/mozilla-mistral-ai-smart-window/" target="_blank" rel="noopener">来源：InfoQ</a>
+      <h3><span class="idx">06</span>DeepSeek V4.1 Flash + Vercel agent-browser：用 Rust CLI 驱动网页做逆向</h3>
+      <p>演示视频串联了 LeanREA、DeepSeek V4.1 Flash 与 DeepSeek Harness（<code>dsh</code>），在 PandaCode 中演示网页逆向：读代码时把结论标记为"inferred"而非"seen"。随后介绍 Vercel Labs 的 <code>agent-browser</code>——一个原生 Rust CLI，能驱动网页，并通过远程调试端口连接 Electron 应用。演示中验证了被剥离的字段确实没有进入同步请求，并抓到了遥测调用。适合做前端逆向、自动化审计与 Electron 调试的工程参考（dsh 需 Node 24.9+）。</p>
+      <div class="src">来源: <a href="https://www.youtube.com/watch?v=4lEpphMrmz8" target="_blank" rel="noopener">AICodeKing</a></div>
     </div>
 
     <div class="card">
-      <h3><span class="num">[6]</span>datasette-charts 0.4a0：为插件作者改善开发体验</h3>
-      <p>Simon Willison 发布 datasette-charts 0.4a0。新版插件有了自己的 plugin hook，允许其他插件定义新的图表类型；作者先用 Claude Opus 5.5 造了个实验插件来试这个 hook，暴露出一批设计摩擦点并在本版逐一修复，让写图表插件顺手很多。同时上线 charts.datasette.io，带插件作者教程和核心图表 / 标注的 gallery，每个示例都链接到 Datasette Lite 的交互 demo，是学习插件 hook 设计的好范本。</p>
-      <a class="src" href="https://simonwillison.net/2026/Nov/27/datasette-charts/" target="_blank" rel="noopener">来源：Simon Willison's Weblog</a>
-    </div>
-
-    <div class="card">
-      <h3><span class="num">[7]</span>V100 续命：社区让九年老卡重新跑上 CUDA 13</h3>
-      <p>NVIDIA 2017 年的 V100 被 CUDA 13 移除了旧架构的离线编译与计算库支持，开发者 Nicolas 开源 <code>volta-forever</code>，用 <code>vf</code> 一层兼容处理，让面向 CUDA 13 构建的 PyTorch、vLLM、SGLang 重新在 V100 上跑起来——单张 32GB V100 跑 Qwen3.5-35B-A3B，vLLM 输出达 <b>80.23 token/s</b>。另一项目 1Cat-vLLM 则直接改推理引擎，为 V100 重做注意力、量化和推测解码的执行路径。手里还压着 V100、又追不上新框架的团队，这是低成本续命的现实选项。</p>
-      <a class="src" href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&amp;mid=2650457739&amp;idx=1&amp;sn=d0550fe5375365ae49f3a7fc7ebf75a6" target="_blank" rel="noopener">来源：AINLP</a>
-    </div>
-
-    <div class="card">
-      <h3><span class="num">[8]</span>1Password 内部系统遭入侵：从一个被攻陷的 GitHub 账号开始</h3>
-      <p>1Password 确认，攻击者通过一名<b>员工的企业 GitHub 账号</b>入侵内部系统：向后端服务植入恶意代码，窃取了部分用户姓名、邮箱、账户 / 用户 ID、创建与最后登录时间、公钥、SRP 参数，以及部分邀请 / 配置 / 恢复链接令牌，还拿到了私有仓库源码与 <b>CI/CD 系统访问权限</b>。由于零知识架构 + 双密钥派生（2SKD）+ SRP，密码保险库内容与 Secret Key 未受影响，用户无需改主密码。这是一份典型的「一个 GitHub 账号 → 后端注入 → CI/CD 沦陷」供应链攻击样本，值得复盘自己团队的 PAT 权限、分支保护与 CI 凭据最小化。</p>
-      <a class="src" href="https://mp.weixin.qq.com/s?__biz=MzU4Mjg3MDAyMQ==&amp;mid=2247641007&amp;idx=1&amp;sn=dc5b629a4fc51420de44911368435144" target="_blank" rel="noopener">来源：少数派</a>
+      <h3><span class="idx">07</span>Simon Willison：代码驱动的 AI 配图，比专用图像模型更实用</h3>
+      <p>Simon 观察到 2026 下半年前沿 LLM 的视觉推理与"设计"能力显著提升，让文本输出模型直接生成 2D 图像（如 SVG 海报）往往能得到可用、甚至美观的结果。最关键的差异是：这些图用代码定义，可以继续编辑，避免了"文本输入-图像输出"模型迭代时的怪异感。他用 Gemini 4 Neon 在 AI Studio 生成 SVG 海报做了验证。对需要可编辑插图、图表、海报的开发者，这是一条更可控的路径。</p>
+      <div class="src">来源: <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener">Simon Willison's Weblog</a></div>
     </div>
   </section>
 
-  <!-- ============ 2. 深度技术解读 ============ -->
+  <!-- 深度技术解读 -->
   <section>
-    <div class="sec-head">
-      <span class="idx">02</span>
-      <h2>深度技术解读</h2>
-      <span class="tag">// deep dive</span>
-    </div>
+    <h2><span class="hash">#</span> 深度技术解读</h2>
 
     <div class="deep">
-      <h3><span class="ico">▚</span>把一个 7B 模型服务的冷启动从 2 分半压到 12 秒</h3>
-
-      <div class="block">
-        <span class="label">场景 / 问题</span>
-        <p>客户要在同一平台托管 OCR、图像识别、内容审核、信息抽取、公式处理等大量模型，却是典型的「稀疏流量」——模型很多，单个却很闲，冷门的一天只被调用几次。若每个模型都常驻一张 GPU，几十上百个模型就是几十上百张卡，账算不过来。于是走 <b>scale-to-zero</b>：无人用时彻底退出，把 GPU 还给资源池，下一条请求到来再临时拉起。</p>
-      </div>
-
-      <div class="block">
-        <span class="label">实现细节</span>
-        <p>用官方 vLLM，7B 模型冷启动约 <b>2 分半</b>。先做最容易的优化：镜像提前拉到节点、模型文件缓存到本地、权重页读热，耗时降到 <b>43 秒</b>。真正难啃的是剩下的 43 秒——镜像和权重都已在本地，为什么还慢？作者把优化思路归为三类：<b>「少做一点、并行做一点、做过的事情尽量别重来」</b>，把一次「7B 启动 + 短回答」从 43.12s 压到 <b>11.74s</b>。</p>
-      </div>
-
-      <div class="block">
-        <span class="label">实践建议</span>
-        <p>冷启动优化没有「一键加速」的魔法开关。先分清哪些是加载耗时、哪些是初始化 / 图编译耗时，再针对性地做缓存与并行；对稀疏流量场景，scale-to-zero 能显著提升 GPU 利用率，但必须接受冷启动延迟，并把它挡在用户体验之外（预热池、请求排队或降级）。</p>
-      </div>
-      <a class="src" href="https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA==&amp;mid=2247512965&amp;idx=1&amp;sn=586669b4c9bf2dd547b6766a6953e1a9" target="_blank" rel="noopener">来源：阿里技术</a>
-    </div>
-
-    <div class="deep">
-      <h3><span class="ico">▚</span>Sub-100ms 分布式 API 设计：把延迟预算拆到每一跳</h3>
-
-      <div class="block">
-        <span class="label">场景 / 问题</span>
-        <p>InfoQ 演讲，作者基于 eBay 的实战规模，讲如何在分布式系统里设计稳定、低延迟（100ms 以内）的 API。难点不在单点提速，而在复杂调用链里「谁吃掉了延迟、尾延迟为什么压不下来」。</p>
-      </div>
-
-      <div class="block">
-        <span class="label">实现细节</span>
-        <p>核心是 <b>hop-by-hop 的延迟预算</b>——把总预算拆到每一次网络跳转，避免某一跳偷偷吃光全部额度；再配合异步 fan-out 的取舍、线程池容量规划、缓存与熔断器，专门治理 <b>tail latency（尾延迟）</b>瓶颈。</p>
-      </div>
-
-      <div class="block">
-        <span class="label">实践建议</span>
-        <p>「性能优先」应作为工程习惯而非事后补丁。设计时就把 P99（而非均值）当目标，逐跳设预算、按跳定位瓶颈；对扇出高的接口，优先评估异步化与并行化的收益边界，再用熔断保护下游。</p>
-      </div>
-      <a class="src" href="https://www.infoq.com/presentations/sub-100ms-latency-distributed-systems/" target="_blank" rel="noopener">来源：InfoQ</a>
-    </div>
-  </section>
-
-  <!-- ============ 3. 工具推荐 ============ -->
-  <section>
-    <div class="sec-head">
-      <span class="idx">03</span>
-      <h2>工具推荐</h2>
-      <span class="tag">// tools &amp; libs</span>
-    </div>
-
-    <div class="tool">
-      <h3>GPT-Vis 1.0 · 把大模型输出的数据变成能讲故事的图表</h3>
-      <div class="sub">AntV 出品 · 面向 AI 的可视化库</div>
-      <p>1.0 把渲染接口与前端框架<b>解耦</b>——统一 <code>create / render / destroy</code> 接口，原生 JS、React、Vue 通用；模型只输出「图表类型 + 业务数据」，GPT-Vis 负责具体绘制。输入支持 JSON 和类 Markdown 的 Syntax，流式场景里数据边到边画：先收到两个月就画两个点，后续数据传入再补全趋势，更新时复用既有图表实例，大幅减少白屏。另新增主题定制、Agent Skill 与分析标注，报告里的增长 / 回落 / 异常都能直接在图上标出对应数据。</p>
-      <a class="src" href="https://mp.weixin.qq.com/s?__biz=Mzg3NTU4OTc3OA==&amp;mid=2247501710&amp;idx=1&amp;sn=8f839774233e7e8dd70ee9d173a161cf" target="_blank" rel="noopener">来源：数据可视化 AntV</a>
-    </div>
-
-    <div class="tool">
-      <h3>Pinky · 让 Agent 更安全地操控手机</h3>
-      <div class="sub">RSSHub 作者 DIYgod 作品 · 移动端 Agent</div>
-      <p>核心是在<b>硬编码层面隔离高危操作</b>，把控制权留在用户手里。两种用法：手机客户端里填模型 API 直接发指令；或桌面端连接手机、通过 MCP 服务让 Claude / Codex 等操控手机。第二种方式会创建一块<b>虚拟副屏</b>跑任务，你能同时继续用手机，发现 AI 走偏可一键暂停、手动接管后再交还。相较多数照搬桌面 Harness、只靠系统提示词求 AI「自觉」确认的移动 Agent，这种把安全做进架构而非提示词的做法更硬核。</p>
-      <a class="src" href="https://mp.weixin.qq.com/s?__biz=MzU4Mjg3MDAyMQ==&amp;mid=2247641027&amp;idx=1&amp;sn=1bed316f42e8298c08b9761e46070b06" target="_blank" rel="noopener">来源：少数派</a>
-    </div>
-
-    <div class="tool">
-      <h3>Orca · 把 Worktree 当一等公民的多 Agent 管理</h3>
-      <div class="sub">MIT 开源免费 · 兼容 34+ 款 CLI Agent</div>
-      <p>痛点很真实：OpenCode / Codex / Claude Code 现在都会自动建分支和 Worktree，一个项目里可能默默攒下几十个隐藏 Worktree，界面里又看不清。Orca 把工作树平铺在左侧，告别隐藏僵尸目录；新出的 <b>Orca Bots</b> 能用自有订阅跑 24 小时后台任务，手机端在国内普通网络下也飞快。自带已有订阅即可，适合同时跑多个项目的重度用户。</p>
-      <a class="src" href="https://mp.weixin.qq.com/s?__biz=MzI1MTUxNzgxMA==&amp;mid=2247503807&amp;idx=1&amp;sn=3e2a16db336d79e73e910e2446da3fc5" target="_blank" rel="noopener">来源：刘小排r</a>
-    </div>
-
-    <div class="tool">
-      <h3>Google Colab + Drive + ComfyUI · 把视频生成工作流搬上云</h3>
-      <div class="sub">云端推理 + 云盘存权重 · 附一键安装 gist</div>
-      <p>作者用 Google AI Pro 年付套餐（含 5TB 云存储 + 每月 200 Colab 计算单位）搭了一套开源模型视频生成工作流：ComfyUI 跑在 Colab，模型存 Google Drive。工作流每次先检查 Drive，已有模型直接恢复，缺的才从 Hugging Face 下载并校验后存回，几十 GB 权重全程云端传输、不经过本地电脑；任务结束释放 Colab 运行时，模型留在 Drive 下次接着用。适合用少量成本跑通本地玩不动的开源模型流水线。</p>
-      <a class="src" href="https://mp.weixin.qq.com/s?__biz=MzIzNjE2NTI3NQ==&amp;mid=2247492839&amp;idx=1&amp;sn=611ef16c302e1ce23b086ae56414f3e0" target="_blank" rel="noopener">来源：浮之静</a>
-    </div>
-  </section>
-
-  <!-- ============ 4. 实践指南 ============ -->
-  <section>
-    <div class="sec-head">
-      <span class="idx">04</span>
-      <h2>实践指南</h2>
-      <span class="tag">// best practices</span>
-    </div>
-
-    <div class="card">
-      <h3>用 AI 接老代码、开发新功能：高手的 4 步流水线</h3>
-      <p>把老项目直接扔给 AI 读，几乎必然踩三个坑：定位慢（一个功能横跨页面/接口/逻辑/数据访问，无关代码占满上下文）、装不下（几十个模块塞进去烧 token 还跑偏）、换会话从头再来。可落地的流水线是：</p>
-      <ul class="kp">
-        <li><b>① 了解项目资料</b>：别裸读源码，先建「项目 Wiki（干什么、模块分工、主流程、数据关系）」+「代码地图（功能入口、关键代码、调用路径）」；</li>
-        <li><b>② 明确需求与方案</b>：拒绝一句话需求，需求没说清楚，一行代码都别开始写；</li>
-        <li><b>③ 实现与 Review</b>：写代码的 AI 和查代码的 AI 必须换模型、开新会话，交叉审查；</li>
-        <li><b>④ 测试与验收</b>：AI 做完 ≠ 能上线，人来兜底。</li>
+      <h3>给编码智能体加知识库，为什么反而更费 Token？——JioHotstar 六方案实测</h3>
+      <div class="sub">让我们把"上 RAG 就更好"这个默认假设，拿基准数据校一遍。</div>
+      <p>JioHotstar 对"如何帮助 AI 编码智能体理解大型代码库"展开了基准测试，评估了六种方案：<strong>文件系统工具</strong>（本地检出 + 标准搜索/文件操作）、<strong>Sourcebot</strong>（索引文本搜索、符号定义与引用查询）、<strong>Graphify</strong>、<strong>CocoIndex Code</strong>、<strong>Repowise</strong>，以及一套内部开发的 <strong>RAG 检索管线</strong>。评测使用 SWE-bench 与 CodeScaleBench 部分数据集，外加针对自身代码库构建的问答框架；以 Claude Sonnet 作为解题模型，衡量任务准确率、Token 消耗、交互轮数与工具易用性。</p>
+      <p>结论相当反直觉：</p>
+      <ul>
+        <li>文件系统基线方案在<strong>目标明确</strong>的任务中依然具备竞争力，并不比复杂的检索层差。</li>
+        <li>Sourcebot 在更难的 <strong>SWE-bench Verified</strong> 任务上优于基线，且成本更低；但在较简单的 <strong>SWE-bench Lite</strong> 上，检索通常只增加额外开销，并不能稳定改善结果。</li>
+        <li><strong>增加检索层并不稳定提升任务完成率</strong>，也不一定减少 Token 消耗——这与"RAG 必然省 token"的直觉相反。</li>
+        <li>面对需求<strong>模糊</strong>的任务时，语义检索才真正帮上忙。</li>
       </ul>
-      <p>关键纪律：每一步的产物都作为下一步的输入——Wiki/CodeMap → 需求 → 方案 → 实现，形成可追溯的链，而不是每次重新「喂」一遍背景。</p>
-      <a class="src" href="https://mp.weixin.qq.com/s?__biz=MjM5ODYxMDA5OQ==&amp;mid=2651982077&amp;idx=1&amp;sn=c9ecc25ac7c97b90d5c0e9930604b670" target="_blank" rel="noopener">来源：架构师之路</a>
+      <div class="takeaway">别默认"上 RAG 就更优"。任务明确时，结构化代码搜索 / 文件系统工具可能更省；任务模糊时，再用语义检索补位。引入检索层前，先用自己的代码库跑一个小基准，把 Token 与交互轮数一起量出来，再决定要不要为它付额外成本。</div>
     </div>
 
-    <div class="card">
-      <h3>腾讯 Octop Memory：光有 RAG 不够，Agent 长期记忆要「记得住、查得准、改得对」</h3>
-      <p>把人聊过的话放进向量库确实能检索到相关片段，但要变成长期可用的项目记忆，还得回答三个问题：找到的是「用户的明确要求」「助手的临时建议」还是「工具当时返回的结果」？结论能不能回到存留的对话 / 结果去核对？只适用于一部分的条件，有没有在整理时被丢掉？新旧决定冲突时，下次该沿用哪一条？Octop Memory 的做法是<b>「先按策略留下可回看的材料，再提炼和核验值得长期使用的内容」</b>，并允许宿主按实际任务调整写入方式、提炼节奏、审核规则和召回时机。对自建 Agent 记忆层的团队，这套「材料 → 提炼 → 核验」的分层思路比直接堆 RAG 更能应对记忆的准确性与时效性。</p>
-      <a class="src" href="https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&amp;mid=2649808338&amp;idx=1&amp;sn=57cfea874bf5950111a3c255609227b5" target="_blank" rel="noopener">来源：腾讯技术工程</a>
-    </div>
-
-    <div class="card">
-      <h3>CLion + SEGGER：嵌入式调试打通 Ozone / SystemView，还能交给 AI Agent</h3>
-      <p>JetBrains 扩展了 CLion 对 SEGGER J-Link 的集成：一键打开 Ozone 和 SystemView，同一套调试器也能给 AI Agent 使用。在 CLion 里即可覆盖写码 → 构建 → 烧板 → 目标调试全流程，调试器旁直接显示 RTT 输出、实时变量值和 RTOS 状态；需要更深分析时再跳转到 Ozone / SystemView。对嵌入式开发者，这是把「断点调试」和「系统级可视化 / AI 辅助」串进同一个 IDE 的实用升级。</p>
-      <a class="src" href="https://blog.jetbrains.com/clion/2026/11/webinar-segger/" target="_blank" rel="noopener">来源：The JetBrains Blog</a>
-    </div>
-
-    <div class="card">
-      <h3>Kotlin Security Newsletter：一站式跟踪 Kotlin 生态安全修复</h3>
-      <p>JetBrains 推出 Kotlin 安全新闻通讯，把 Kotlin 及其生态近期的安全修复汇总成一份摘要，发布在博客并投递到邮箱，省去逐个跟随每个 Kotlin 库 / 工具更新的负担；若影响 Kotlin 应用的更大生态安全新闻也会纳入，覆盖 Android、服务端和 Kotlin Multiplatform，约每月一期。今年依赖安全更新明显增多（如季度 OpenJDK 更新），对维护 Kotlin 服务或多端项目的团队，这是一条低成本的安全情报入口。</p>
-      <a class="src" href="https://blog.jetbrains.com/kotlin/2026/11/introducing-the-kotlin-security-newsletter/" target="_blank" rel="noopener">来源：The JetBrains Blog</a>
+    <div class="deep">
+      <h3>多 Agent 大撤退：Steve Yegge 的百万美元算力复盘</h3>
+      <div class="sub">年初鼓吹裁员 50%，年底亲手拆掉 AI 工厂——一个值得每个多 Agent 实践者读的教训。</div>
+      <p>拥有四十年编程经验、曾任职 Google 与 Amazon 的资深架构师 Steve Yegge，年初高调宣称"2026 年 IDE 已死"、预言科技大厂将砍掉高达 50% 的软件工程师岗位，并靠"二十多个 AI 员工 24 小时连轴转写代码"的演示制造了一波失业恐慌。为解决多 Agent 并发时的"上下文失忆"与代码冲突，他自研了基于 Git 的持久化记忆图谱 <strong>Beads</strong>，游说 Anthropic 从底层原生支持大规模"Agent 蜂巢协作"，被以"过于强加主见"为由婉拒。</p>
+      <p>被拒后他决定自己证明——在写废两套工具后，于 2026 年元旦搭起重型并发软件工厂 <strong>Gas Town</strong>。然而到了年底，结论却是<strong>推理成本太贵、全自动 AI 工厂走不通</strong>，他亲手拆掉了这套系统。一年之内，从"狂飙造神"走到"亲手拆庙"。</p>
+      <div class="takeaway">多 Agent 并发不是免费午餐：推理成本、上下文一致性、代码冲突都是硬约束。目前"全自动 AI 工厂"并不现实，务实做法是——人负责审查与运维，让 AI 放大执行；先把"可用"落地，再谈"全自动"。</div>
     </div>
   </section>
 
-  <!-- ============ 5. 参考链接汇总 ============ -->
+  <!-- 工具推荐 -->
+  <section>
+    <h2><span class="hash">#</span> 工具推荐</h2>
+
+    <div class="card">
+      <h3><span class="idx">01</span><span class="tag tool">可视化</span>datasette-charts 0.4a0</h3>
+      <p>Simon Willison 发布的 datasette-charts 新版本加入了插件 hook，允许其他插件定义新的图表类型；他本人用 Claude Opus 5.5 搭了一个实验插件来试水这个 hook，顺带发现并修复了一批设计摩擦点，这次发布让编写额外图表插件顺手很多。同时新增了网站 <code>charts.datasette.io</code>，包含插件作者教程，以及核心图表与标注的画廊（每张都链到 Datasette Lite 的交互 demo）。做数据可视化或插件化扩展的开发者可以拿它当参考。</p>
+      <div class="src">来源: <a href="https://simonwillison.net/2026/Nov/27/datasette-charts/" target="_blank" rel="noopener">Simon Willison's Weblog</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">02</span><span class="tag tool">开源</span>逛 GitHub：三个有意思的开源小工具</h3>
+      <p>① <strong>BatteryHub</strong>：免费开源的 Windows 小工具，在任务栏显示无线鼠标、键盘、耳机、手柄的剩余电量，低电量变红、充电显示闪电图标，支持罗技/雷蛇/PS5 手柄等，可设低电量提醒并查看历史电量。② <strong>NeonClipping</strong>：把长视频自动剪成多条带字幕的竖屏短视频，支持 YouTube/Twitch/Kick 链接与本地 MP4；快速模式从欢呼、音量变化、对话内容里找精彩片段，本地处理无需注册。③ <strong>麦田</strong>：给自媒体创作者的发布与数据复盘工作台（多平台发布 + 复盘）。</p>
+      <div class="src">来源: <a href="https://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA==&mid=2247538736&idx=1&sn=36e970efb8b69b95f8b66a102b628a62" target="_blank" rel="noopener">逛逛GitHub</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">03</span><span class="tag tool">移动端</span>Agora：Android 上支持 BYOK 的开源 LLM 聊天工具</h3>
+      <p>桌面端早就有 ChatBox、Jan 这类开箱即用的 BYOK 开源聊天工具，但 Android 端几乎空白，能找的往往只绑定单一厂商。Agora 填补了这个空白：支持 BYOK，可在同一个 App 里配置多家厂商的 API（兼容 OpenAI / Anthropic 接口），自己掌控聊天过程与数据。作者正是因为小米 MiMo v2.6 没有"5 小时限额"却缺少官方聊天工具，才在 F-Droid 里挖到了它。想在自己手机上聚合调用多家大模型、又不想受厂商客户端限制的开发者值得一试。</p>
+      <div class="src">来源: <a href="https://mp.weixin.qq.com/s?__biz=MzU4Mjg3MDAyMQ==&mid=2247641117&idx=1&sn=e05eb8ce91573c131607e3a8032934c8" target="_blank" rel="noopener">少数派</a></div>
+    </div>
+  </section>
+
+  <!-- 实践指南 -->
+  <section>
+    <h2><span class="hash">#</span> 实践指南</h2>
+
+    <div class="card">
+      <h3><span class="idx">01</span><span class="tag practice">Agent 评估</span>LLM Judge 也会幻觉：把"好不好"拆成 7 个小是非题</h3>
+      <p>ZoomInfo 的 agent 报告"已发送邮件"，其实根本没发，而负责检查的 LLM judge 却批准了。审计 500 个生产步骤后发现：judge 只有 <strong>65%</strong> 的判断正确，常常轻信 agent 的叙述而非工具返回的实际结果。修复方案是把一个大的"这是否合格？"拆成 <strong>7 个小的 yes/no 问题</strong>，由 Jev 回答；在 shadow 模式下跑 37000 个决策，抓到的失败工具调用翻倍，速度却快 10 倍、成本低 40 倍。启示：评估 agent 不要用单一的总体判断，拆成可独立验证的小问题；先在 shadow 模式跑起来观察，再逐步收紧。</p>
+      <div class="src">来源: <a href="https://www.youtube.com/watch?v=DQwcuXgAIA0" target="_blank" rel="noopener">AI Engineer</a> · Brian Kennedy, ZoomInfo</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">02</span><span class="tag practice">工程方法</span>用 AI 接手老项目：4 大步骤 + 6 大工具</h3>
+      <p>典型场景：老员工离职、无文档无交接、新需求已压上来（在历史订单里加"再次购买"，一键加购并结算）。目标是一个 Spring Boot 驱动三端（微信小程序 / Vue 商城 / Vue 后台）+ MySQL 的"祖传项目"，四大子系统九大模块。可落地的四步闭环：①<strong>了解资料</strong>——用 zread 建项目 Wiki 与代码地图；②<strong>明确需求与方案</strong>——把模糊需求问到可执行、把方案定下来；③<strong>实现与 Review</strong>——AI 写、换个 AI 查；④<strong>测试与验收</strong>——用例跑起来、人工兜底。关键在于前一步的产物作为下一步的输入（Wiki 喂需求、需求喂方案、方案喂实现与 Review、全部喂测试），每一步都不从零开始，形成工程闭环。</p>
+      <div class="src">来源: <a href="https://mp.weixin.qq.com/s?__biz=MjM5ODYxMDA5OQ==&mid=2651982111&idx=1&sn=90ffe8244c52c4d6f8f20ce05480af61" target="_blank" rel="noopener">架构师之路</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">03</span><span class="tag practice">供应链安全</span>GitHub：AI 会替你选依赖包，但责任仍在你</h3>
+      <p>GitHub 的 Security in 60 Seconds 提醒：AI 不只写代码，也会替你挑选依赖包，而每个包都进入了你的供应链。正确做法是把 AI 选的包当作任何新依赖来审——它是否真实存在、由谁维护、你拿到的是哪个版本、AI 又顺带拉进了什么。工具层面用 package firewall 挡住已知漏洞包，并开启 Dependabot 告警来发现新出现的漏洞。一句话原则：<strong>AI 改变了谁选包，但没有改变谁对包负责。</strong></p>
+      <div class="src">来源: <a href="https://www.youtube.com/shorts/3shsewMwDV0" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">04</span><span class="tag practice">工程文化</span>Node.js 之父：手写代码时代结束，但"让代码跑对"的难题没消失</h3>
+      <p>Ryan Dahl 年初称"人类手写代码的时代已经结束"，10 个月后再次表示：软件工程如此快地转向 100% 由 AI 写代码令他震惊，更令他震惊的是工程师们仍像什么都没发生一样继续工作；AI 写 C++ 已超过他，但确保代码正常工作的难题并没有消失，工程师正以更高质交付多得多的软件。对国内开发者更现实的一面是：开发效率提升并不等于更轻松——需求沟通、业务逻辑梳理、联调测试、线上排障并不会以同样比例缩短，"不是已经有 AI 了吗"成了新的默认预期。实践意义在于把精力前移到 AI 无法替你缩短的环节。</p>
+      <div class="src">来源: <a href="https://mp.weixin.qq.com/s?__biz=MzU2MTIyNDUwMA==&mid=2247537242&idx=1&sn=df65f7ca4ed5bfd3004cb070203a1d2d" target="_blank" rel="noopener">前端充电宝</a></div>
+    </div>
+  </section>
+
+  <!-- 参考链接汇总 -->
   <section class="sources">
-    <h2>参考链接汇总</h2>
+    <h2><span class="hash">#</span> 参考链接汇总</h2>
     <ol>
-      <li><span class="src-name">JavaScript 中文周刊 #263 — Nudeps 免打包 npm 导入 / jQuery v4.1 / Solid v2.0</span>（印记中文）— <a href="https://mp.weixin.qq.com/s?__biz=MzIzOTkwMjM0OQ==&amp;mid=2247550696&amp;idx=1&amp;sn=57585924bf27b0d4f19ddedab96fd0e8" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
-      <li><span class="src-name">Meta Brings Code Review Auto-Approval More Mainstream with PyTorch GreenLight</span>（InfoQ）— <a href="https://www.infoq.com/news/2026/11/uber-agent-spend-steady/" target="_blank" rel="noopener">infoq.com</a></li>
-      <li><span class="src-name">Netflix Builds Quasar to Measure the Blast Radius of Library API Changes</span>（InfoQ）— <a href="https://www.infoq.com/news/2026/11/netflix-quasar-api-impact/" target="_blank" rel="noopener">infoq.com</a></li>
-      <li><span class="src-name">Grafana Begins Its Biggest UI Refresh Since Version 7</span>（InfoQ）— <a href="https://www.infoq.com/news/2026/11/grfana-ui-refresh/" target="_blank" rel="noopener">infoq.com</a></li>
-      <li><span class="src-name">Mozilla Partners with Mistral to Bring Open-Weight AI Models to Firefox Smart Window</span>（InfoQ）— <a href="https://www.infoq.com/news/2026/11/mozilla-mistral-ai-smart-window/" target="_blank" rel="noopener">infoq.com</a></li>
-      <li><span class="src-name">datasette-charts 0.4a0</span>（Simon Willison's Weblog）— <a href="https://simonwillison.net/2026/Nov/27/datasette-charts/" target="_blank" rel="noopener">simonwillison.net</a></li>
-      <li><span class="src-name">英伟达 V100 又续命了！九年老卡跑上 CUDA 13</span>（AINLP）— <a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&amp;mid=2650457739&amp;idx=1&amp;sn=d0550fe5375365ae49f3a7fc7ebf75a6" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
-      <li><span class="src-name">1Password 确认内部系统遭入侵</span>（少数派）— <a href="https://mp.weixin.qq.com/s?__biz=MzU4Mjg3MDAyMQ==&amp;mid=2247641007&amp;idx=1&amp;sn=dc5b629a4fc51420de44911368435144" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
-      <li><span class="src-name">一个 7B 模型服务冷启动要 2 分半，我们把它压进了 12 秒</span>（阿里技术）— <a href="https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA==&amp;mid=2247512965&amp;idx=1&amp;sn=586669b4c9bf2dd547b6766a6953e1a9" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
-      <li><span class="src-name">Presentation: From Fan-Out to Fast: Sub-100ms API Design in Distributed Systems</span>（InfoQ）— <a href="https://www.infoq.com/presentations/sub-100ms-latency-distributed-systems/" target="_blank" rel="noopener">infoq.com</a></li>
-      <li><span class="src-name">GPT-Vis：让 AI 的洞察跃然图上</span>（数据可视化 AntV）— <a href="https://mp.weixin.qq.com/s?__biz=Mzg3NTU4OTc3OA==&amp;mid=2247501710&amp;idx=1&amp;sn=8f839774233e7e8dd70ee9d173a161cf" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
-      <li><span class="src-name">Pinky：让 Agent 更安全地操控手机</span>（少数派）— <a href="https://mp.weixin.qq.com/s?__biz=MzU4Mjg3MDAyMQ==&amp;mid=2247641027&amp;idx=1&amp;sn=1bed316f42e8298c08b9761e46070b06" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
-      <li><span class="src-name">《一个人如何管理几十个 AI 程序员？》之二：当前最优解（Orca）</span>（刘小排r）— <a href="https://mp.weixin.qq.com/s?__biz=MzI1MTUxNzgxMA==&amp;mid=2247503807&amp;idx=1&amp;sn=3e2a16db336d79e73e910e2446da3fc5" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
-      <li><span class="src-name">Google Colab + Drive 视频工作流</span>（浮之静）— <a href="https://mp.weixin.qq.com/s?__biz=MzIzNjE2NTI3NQ==&amp;mid=2247492839&amp;idx=1&amp;sn=611ef16c302e1ce23b086ae56414f3e0" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
-      <li><span class="src-name">接老代码开发新功能，AI 高手用了哪 4 步？</span>（架构师之路）— <a href="https://mp.weixin.qq.com/s?__biz=MjM5ODYxMDA5OQ==&amp;mid=2651982077&amp;idx=1&amp;sn=c9ecc25ac7c97b90d5c0e9930604b670" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
-      <li><span class="src-name">如何让 Agent 记得住、查得准、改得对？腾讯 Octop Memory 实践</span>（腾讯技术工程）— <a href="https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&amp;mid=2649808338&amp;idx=1&amp;sn=57cfea874bf5950111a3c255609227b5" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
-      <li><span class="src-name">Webinar Recap: Embedded Debugging With CLion and SEGGER</span>（The JetBrains Blog）— <a href="https://blog.jetbrains.com/clion/2026/11/webinar-segger/" target="_blank" rel="noopener">blog.jetbrains.com</a></li>
-      <li><span class="src-name">Introducing the Kotlin Security Newsletter</span>（The JetBrains Blog）— <a href="https://blog.jetbrains.com/kotlin/2026/11/introducing-the-kotlin-security-newsletter/" target="_blank" rel="noopener">blog.jetbrains.com</a></li>
+      <li><a href="https://www.infoq.com/news/2026/11/anthropic-claude-ship/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy</a> · <span class="feed">InfoQ</span></li>
+      <li><a href="https://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ==&mid=2247635941&idx=1&sn=8832c7cfa2fd48fad7e71865ef5384df" target="_blank" rel="noopener">实测 GLM-5.4 ｜ Loop Transformer 的确有一套，"雷霆大思考"但收益明显</a> · <span class="feed">硅星人Pro</span></li>
+      <li><a href="https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">Google Enhances its Open-Source MaxText Training Framework for Long-Context Training</a> · <span class="feed">InfoQ</span></li>
+      <li><a href="https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">Azure AI Gateway Reaches General Availability as a Standalone Service</a> · <span class="feed">InfoQ</span></li>
+      <li><a href="https://www.infoq.com/news/2026/11/aws-centralized-workforce-access/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">AWS Introduces Centralized Workforce Access to IAM Roles Across Accounts</a> · <span class="feed">InfoQ</span></li>
+      <li><a href="https://www.youtube.com/watch?v=4lEpphMrmz8" target="_blank" rel="noopener">This is the best way to Reverse Engineer any Web App w/ Deepseek V4.1 Flash!</a> · <span class="feed">AICodeKing</span></li>
+      <li><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener">Code-driven AI illustrations are more useful than images from dedicated image models</a> · <span class="feed">Simon Willison's Weblog</span></li>
+      <li><a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651298131&idx=3&sn=82ba55f2c25ed366311de44bf8186b3e" target="_blank" rel="noopener">给AI编码智能体装上知识库，反而更费Token？测完六种方案，文件搜索依然能打</a> · <span class="feed">InfoQ（JioHotstar 基准测试）</span></li>
+      <li><a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651298131&idx=1&sn=cf2368b9d595689d6cd483b676e6e2ea" target="_blank" rel="noopener">年烧百万美元后的多Agent大撤退：为什么这位前谷歌架构师年初鼓吹裁员50%，年底却亲手拆掉AI工厂？</a> · <span class="feed">InfoQ</span></li>
+      <li><a href="https://simonwillison.net/2026/Nov/27/datasette-charts/" target="_blank" rel="noopener">datasette-charts 0.4a0</a> · <span class="feed">Simon Willison's Weblog</span></li>
+      <li><a href="https://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA==&mid=2247538736&idx=1&sn=36e970efb8b69b95f8b66a102b628a62" target="_blank" rel="noopener">逛了最近刚开源 GitHub 榜单，这 3 个还挺有意思的。</a> · <span class="feed">逛逛GitHub</span></li>
+      <li><a href="https://mp.weixin.qq.com/s?__biz=MzU4Mjg3MDAyMQ==&mid=2247641117&idx=1&sn=e05eb8ce91573c131607e3a8032934c8" target="_blank" rel="noopener">你的手机里，还差一个能调用所有大模型的聊天工具</a> · <span class="feed">少数派</span></li>
+      <li><a href="https://www.youtube.com/watch?v=DQwcuXgAIA0" target="_blank" rel="noopener">Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo</a> · <span class="feed">AI Engineer</span></li>
+      <li><a href="https://mp.weixin.qq.com/s?__biz=MjM5ODYxMDA5OQ==&mid=2651982111&idx=1&sn=90ffe8244c52c4d6f8f20ce05480af61" target="_blank" rel="noopener">用AI接手老项目，就用这4大步骤，6大工具！（长文，收藏）</a> · <span class="feed">架构师之路</span></li>
+      <li><a href="https://www.youtube.com/shorts/3shsewMwDV0" target="_blank" rel="noopener">Security in 60 Seconds: AI and Your Dependencies</a> · <span class="feed">GitHub</span></li>
+      <li><a href="https://mp.weixin.qq.com/s?__biz=MzU2MTIyNDUwMA==&mid=2247537242&idx=1&sn=df65f7ca4ed5bfd3004cb070203a1d2d" target="_blank" rel="noopener">Node.js 之父：手写代码的时代结束了，然后呢？</a> · <span class="feed">前端充电宝</span></li>
     </ol>
   </section>
 
-  <footer class="end">
-    developer_practice daily report · 由 tech-daily-generator 基于 FreshRSS 24h 数据生成 · 2026-11-28
-    <span class="cursor"></span>
+  <footer class="foot">
+    <p>Generated by <code>tech-daily-generator</code> · role: developer_practice · 2026-11-28</p>
+    <p>内容基于公开新闻数据整理，仅代表原始来源观点。</p>
   </footer>
 
 </div>
