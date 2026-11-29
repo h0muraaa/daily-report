@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发者实践日报 · 2026-11-29</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel-2:#1c2333;
+    --border:#30363d; --text:#c9d1d9; --muted:#8b949e;
+    --accent:#58a6ff; --green:#3fb950; --purple:#bc8cff; --amber:#d29922; --pink:#f778ba;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--text);
+    font-family:var(--mono); font-size:15px; line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:32px 20px 80px;}
+  header.top{
+    border:1px solid var(--border); border-radius:10px; padding:26px 28px;
+    background:linear-gradient(135deg,#161b22 0%,#1c2333 100%);
+    margin-bottom:28px; position:relative; overflow:hidden;
+  }
+  header.top::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--purple),var(--green));
+  }
+  .prompt-line{color:var(--green); font-size:13px; margin-bottom:6px;}
+  .prompt-line::before{content:'➜ '; color:var(--accent);}
+  h1{font-size:26px; margin:6px 0 10px; color:#fff; letter-spacing:.5px; font-weight:700;}
+  .subtitle{color:var(--muted); font-size:13.5px;}
+  .subtitle .tag{
+    display:inline-block; background:rgba(88,166,255,.12); color:var(--accent);
+    border:1px solid rgba(88,166,255,.3); border-radius:5px;
+    padding:1px 8px; margin:0 4px; font-size:12px;
+  }
+  .meta-bar{display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; font-size:12.5px; color:var(--muted);}
+  .meta-bar span{color:var(--text);}
+
+  section{margin-bottom:38px;}
+  h2{
+    font-size:19px; color:#fff; margin:0 0 18px; padding-bottom:8px;
+    border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px;
+  }
+  h2 .num{
+    font-size:12px; background:var(--panel-2); color:var(--accent);
+    border:1px solid var(--border); border-radius:6px; padding:2px 9px; font-weight:600;
+  }
+
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:9px;
+    padding:18px 20px; margin-bottom:16px; transition:border-color .15s;
+  }
+  .card:hover{border-color:#404851;}
+  .card h3{
+    margin:0 0 9px; font-size:15.5px; color:var(--accent); font-weight:600; line-height:1.5;
+  }
+  .card h3 .idx{color:var(--muted); font-weight:400; margin-right:6px;}
+  .card p{margin:0 0 10px; color:var(--text);}
+  .card p:last-child{margin-bottom:0;}
+
+  .tag-row{margin-top:11px; display:flex; flex-wrap:wrap; gap:7px;}
+  .chip{
+    font-size:11.5px; padding:1px 8px; border-radius:4px;
+    background:var(--panel-2); color:var(--muted); border:1px solid var(--border);
+  }
+  .chip.tool{color:var(--green); border-color:rgba(63,185,80,.35); background:rgba(63,185,80,.08);}
+  .chip.arch{color:var(--purple); border-color:rgba(188,140,255,.35); background:rgba(188,140,255,.08);}
+  .chip.sec{color:var(--pink); border-color:rgba(247,120,186,.35); background:rgba(247,120,186,.08);}
+  .chip.learn{color:var(--amber); border-color:rgba(210,153,34,.35); background:rgba(210,153,34,.08);}
+
+  .src{
+    display:block; margin-top:12px;
+    font-size:12.5px;
+  }
+  .src a{
+    color:var(--muted); text-decoration:none; border-bottom:1px dotted var(--border);
+  }
+  .src a:hover{color:var(--accent); border-bottom-color:var(--accent);}
+  .src a::before{content:'📎 '; }
+
+  /* deep-dive special */
+  .deep .card{border-left:3px solid var(--purple); background:linear-gradient(180deg,var(--panel),#151a29);}
+  .deep .card h3{color:var(--purple);}
+  .kv{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin-top:8px; font-size:14px;}
+  .kv dt{color:var(--green); white-space:nowrap;}
+  .kv dd{margin:0; color:var(--text);}
+
+  code{
+    background:var(--panel-2); color:var(--amber); padding:1px 6px; border-radius:4px;
+    font-size:13px; border:1px solid var(--border);
+  }
+  pre{
+    background:#0b0f14; border:1px solid var(--border); border-radius:8px;
+    padding:14px 16px; overflow-x:auto; font-size:13px; color:var(--text); margin:10px 0;
+  }
+  pre code{background:none; border:none; padding:0; color:var(--text);}
+  .c-green{color:var(--green);} .c-accent{color:var(--accent);} .c-muted{color:var(--muted);}
+
+  /* sources footer */
+  .sources{
+    background:var(--panel); border:1px solid var(--border); border-radius:9px; padding:20px 24px;
+  }
+  .sources h3{color:var(--green); font-size:15px; margin:0 0 14px;}
+  .sources ol{margin:0; padding-left:22px;}
+  .sources li{margin-bottom:9px; color:var(--muted); font-size:13.5px;}
+  .sources li a{color:var(--accent); text-decoration:none;}
+  .sources li a:hover{text-decoration:underline;}
+  .sources .feed{color:var(--muted); font-size:12px;}
+
+  footer.foot{
+    margin-top:40px; padding-top:18px; border-top:1px solid var(--border);
+    text-align:center; color:var(--muted); font-size:12.5px;
+  }
+  footer.foot .cursor{color:var(--green); animation:blink 1.1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="prompt-line">tech-daily --role developer_practice</div>
+    <h1>开发者实践日报</h1>
+    <div class="subtitle">
+      面向工程师 · 关注<span class="tag">技术细节</span><span class="tag">工具更新</span><span class="tag">最佳实践</span>
+    </div>
+    <div class="meta-bar">
+      <div>📅 覆盖区间 <span>2026-11-28 ~ 2026-11-29</span></div>
+      <div>📰 源文章 <span>83</span> 条 / 来源 <span>424</span> 个</div>
+      <div>⚙️ 生成时间 <span>2026-11-29 23:25</span></div>
+    </div>
+  </header>
+
+  <!-- ===================== 1. 技术热榜 ===================== -->
+  <section>
+    <h2><span class="num">01</span> 今日技术热榜</h2>
+
+    <div class="card">
+      <h3><span class="idx">1.</span>React 中文周刊 #301：TanStack Query v6 路线图，React 19 成基线</h3>
+      <p>Ricky Hanlon 宣布离开 Meta（但没有离开 React），并抛出一个时代信号：「React 核心团队的大多数成员都已离开 Meta」，React 基金会成为新的组织方向。他本人参与了 React 从「每周 400 万次下载」增长到「2.5 亿次」的全过程，2013 年推送 React 第一份公开代码、并参与促成基金会成立的 Paul O'Shannessy 也在今年离开 Meta。</p>
+      <p>技术侧最值得关注的是 TanStack Query v6 的路线图：清理冗余 API、<strong>只保留 ESM</strong>、以 <strong>React 19 作为基线</strong>。此外周刊还介绍了 Generative Loaders —— 一种用生成式 UI 表达加载状态的新思路。对正在维护 React 技术栈的团队来说，ESM-only 与 React 19 基线意味着该提前规划依赖链的升级路径。</p>
+      <div class="tag-row">
+        <span class="chip">React</span><span class="chip">TanStack Query</span><span class="chip">ESM-only</span><span class="chip learn">框架更新</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzIzOTkwMjM0OQ==&mid=2247550743&idx=1&sn=5a9d6dcc9eaeef579ef9fb60c9defe5e" target="_blank" rel="noopener">[来源: 印记中文]</a></span>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">2.</span>三大浏览器联手「教 AI 写前端」，任务通过率从 60% 提升到 96%</h3>
+      <p>Google 正式发布 Modern Web Guidance 1.0，Mozilla Firefox 与 Microsoft Edge 团队加入，联合 MDN 为 AI 编程工具提供一套经过专家审核的 Web 开发 Skills，目标是减少过时代码写法、不必要的第三方依赖，以及潜在的性能与安全问题。官方评测中，部分 AI 编程工具的任务通过率从 60% 提升到 96%。</p>
+      <p>痛点在于：浏览器早已提供原生能力，AI 却习惯引入第三方库。文章给出一组对照：弹窗用 <code>&lt;dialog&gt;</code> 替代自定义遮罩+JS；滚动动画用 <code>Scroll-driven Animations</code> 替代监听滚动；浮层定位用 <code>CSS Anchor Positioning</code> 替代 JS 计算；响应式用 <code>Container Queries</code>；页面切换用 <code>View Transition</code>。用 Claude Code / Codex 写前端时，这套规范能显著减少「能用原生却造轮子」的问题。</p>
+      <div class="tag-row">
+        <span class="chip">前端</span><span class="chip">AI Coding</span><span class="chip">CSS</span><span class="chip learn">最佳实践</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzU2MTIyNDUwMA==&mid=2247537249&idx=1&sn=9041d99fbe98f1cee7d085eadb2033da" target="_blank" rel="noopener">[来源: 前端充电宝]</a></span>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">3.</span>Pinecone 开源 pg_pinecone：给 pgvector 列加向量检索</h3>
+      <p>Pinecone 发布 <code>pg_pinecone</code>，一个开源 PostgreSQL 扩展，可在现有 pgvector 列上直接增加向量检索能力，且<strong>无需 Pinecone 账号</strong>。它用滚动式落地的原生引擎，采用 IVF 索引搭配 RaBitQ 量化。</p>
+      <p>关键差异在过滤时机：它在检索<strong>过程中</strong>应用过滤，而不是候选召回之后再过滤，从而解决 pgvector 的 HNSW 方案在「选择性查询」（高过滤率）场景下的召回缺陷。对已经在用 Postgres 做 RAG 的团队，这是无需引入独立向量数据库就能提升过滤查询质量的一个选项。</p>
+      <div class="tag-row">
+        <span class="chip tool">数据库</span><span class="chip">向量检索</span><span class="chip">PostgreSQL</span><span class="chip learn">开源</span>
+      </div>
+      <span class="src"><a href="https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/" target="_blank" rel="noopener">[来源: InfoQ]</a></span>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">4.</span>24KB 纯汇编系统，开机直接跑 Qwen3-0.6B</h3>
+      <p>开发者 Alexey Fateev 的开源项目 <code>llm.asm</code> 把 Qwen3-0.6B 装进了一套自己写的操作系统：内核用 x86-64 汇编，编译后仅 <strong>24,252 字节</strong>，没有 Linux/Windows，也没有 C 运行库；模型另占约 614MiB，由启动器装入内存、推理器接手计算。</p>
+      <p>性能对比耐人寻味：同一台 AMD EPYC 7642，裸机版用 16 个虚拟 CPU 跑到 <strong>134.94 token/s</strong>，而 Linux 下的 llama.cpp 为 <strong>103.03 token/s</strong>。它保留多轮对话 KV cache、默认 2048 token 上下文，支持 <code>/think</code>、<code>/nothink</code>、<code>/clear</code>、<code>/quit</code> 等命令，可打包成启动 ISO。这是一个研究「最小运行时」与推理栈优化边界的极佳样本。</p>
+      <div class="tag-row">
+        <span class="chip">汇编</span><span class="chip">LLM 推理</span><span class="chip">性能优化</span><span class="chip tool">开源</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457821&idx=1&sn=d5c620f921660a0f2ca729db42d4b65c" target="_blank" rel="noopener">[来源: AINLP]</a></span>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">5.</span>Cloudflare 推后量子公共 CA，默克尔树证书替代传统证书链</h3>
+      <p>Cloudflare 已测试默克尔树证书（MTC）作为传统证书链的替代方案，Chrome 实验报告显示中位数性能提升 9%，提升主要来自<strong>消除中间证书</strong>。方法把证书数据批量打包进只支持追加的默克尔树，客户端用紧凑的包含证明验证证书，无需传输完整证书链。</p>
+      <p>实验向 50% 的 Chrome Beta 146 用户分发了数十亿个 MTC。Cloudflare 正在开发支持 MTC 签发的公共 CA，计划 2027 年初纳入 Chrome 抗量子根存储库。注意：此次实验用的是经典签名而非后量子签名；后量子签名体积可能约为经典的 40 倍，给 Web PKI 的可扩展性带来真实挑战。</p>
+      <div class="tag-row">
+        <span class="chip sec">安全</span><span class="chip">后量子</span><span class="chip">Web PKI</span><span class="chip arch">基础设施</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651298162&idx=3&sn=c75c55625bf15146000ae99e3718d269" target="_blank" rel="noopener">[来源: InfoQ]</a></span>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">6.</span>Thinking Machines 开源端侧多模态模型 Inkling 2 Mini（Apache 2.0）</h3>
+      <p>此前 Inkling 2 Small 因「名为 Small 却高达 594B 参数」被 r/LocalLLaMA 开发者吐槽。两周后 Thinking Machines Lab 回应社区反馈，以 <strong>Apache 2.0</strong> 协议开源真正能塞进个人电脑的端侧多模态模型 Inkling 2 Mini。</p>
+      <p>官方演示很有画面感：在一台 48GB 内存、开启飞行模式的 M5 Pro MacBook Pro 上完全离线运行，几分钟内从零写出并跑通可交互 3D 飞行模拟器；另一个场景 Thinkyville 是由模型编写的像素风小镇，住着 20 位性格各异的 AI。对关注本地推理与端侧部署的开发者，这是值得上手的一手模型。</p>
+      <div class="tag-row">
+        <span class="chip tool">本地模型</span><span class="chip">多模态</span><span class="chip">Apache 2.0</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzAxMDMxOTI2NA==&mid=2649113455&idx=1&sn=fc6af9f575076be19d538925c5a73320" target="_blank" rel="noopener">[来源: 十字路口Crossing]</a></span>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">7.</span>RSA-896 被攻破：Claude 把 CADO-NFS 搬上 GPU，闲置算力跑 10 天</h3>
+      <p>Anthropic 安全工程师 Steve Weis 公布了 RSA-896（一个 270 位大数）及其两个 135 位质因数。拆开它的既不是量子计算机，也不是国家级实验室，而是 Anthropic 集群里常规任务的闲置时间，外加一个 Claude。</p>
+      <p>核心技术点：Claude 负责把开源大数分解软件 CADO-NFS（法国研究者打磨近 20 年、RSA-250 就用它拆开）<strong>移植到 GPU 上</strong>。CADO-NFS 原本为 CPU 编写，而 CPU 像几位全能老师傅、GPU 像几千个流水线工人，要换人就得把整套工序拆细重写。改完后 Claude 还负责调度整支 GPU 机群，最多调用 2048 张 GPU、跑了 10 天、累计约 30 个 GPU 年。这是「AI 重写底层计算管线」的一个硬核案例。</p>
+      <div class="tag-row">
+        <span class="chip sec">密码学</span><span class="chip">GPU</span><span class="chip">AI Agent</span><span class="chip learn">源码改造</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652745684&idx=3&sn=f65929f5ef0371a5d28223b05ef530fa" target="_blank" rel="noopener">[来源: 新智元]</a></span>
+    </div>
+
+    <div class="card">
+      <h3><span class="idx">8.</span>智能体 AI 架构：在微服务/云原生之上引入 MCP、A2A</h3>
+      <p>一篇架构长文探讨智能体 AI 如何扩展微服务与云原生架构，引入具备上下文感知、记忆能力，并遵循 <strong>MCP、A2A</strong> 等协议的 AI 智能体。它指出未来相当一部分系统仍将保持确定性，但大量面向用户的功能将由 AI 驱动。</p>
+      <p>文章聚焦几个工程难题：受限上下文如何集成、依赖任务的协同策略、新型安全风险，以及可观测性需求。对架构师和工程师而言，关键转变是系统从「按代码确定逻辑处理数据」走向「操作知识」，而确定性的可推理、可测试、可运维边界，需要被重新定义。</p>
+      <div class="tag-row">
+        <span class="chip arch">架构</span><span class="chip">MCP/A2A</span><span class="chip">可观测性</span><span class="chip sec">安全</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651298162&idx=2&sn=035265cac569ebe5cbdafb3cfdf1b753" target="_blank" rel="noopener">[来源: InfoQ]</a></span>
+    </div>
+  </section>
+
+  <!-- ===================== 2. 深度技术解读 ===================== -->
+  <section class="deep">
+    <h2><span class="num">02</span> 深度技术解读</h2>
+
+    <div class="card">
+      <h3>如何交付数百万行「由智能体编写」的代码 —— Jarred Sumner（Bun 作者 / Anthropic）</h3>
+      <p>Jarred Sumner 给 Bun 加入提前编译器，合并了一个几百万行、前后重写 5 次的 PR，最终让 Claude Code 的内存占用降到原来的四分之一、启动快一倍。这期播客最有价值的不是结果，而是他如何<strong>验证 agent 写出的代码值得发布</strong>。</p>
+      <dl class="kv">
+        <dt>为什么不重写</dt>
+        <dd>团队考虑过把 Claude Code 重写成 Rust，但它的测试也是用 TypeScript 写的，移植时连测试都得重写。「一旦你连测试都在重写，测试本身就不可信了。」于是选择让 JavaScript 变快。</dd>
+        <dt>怎么验证</dt>
+        <dd>用<strong>项目原有的测试</strong>做验收基线 + <strong>多版本对照</strong> + <strong>模糊测试</strong>，让不可信的 agent 产物被可信的旧断言挡住。</dd>
+        <dt>人的角色</dt>
+        <dd>140 个 agent 同时写代码时，人主要在做调度与判断，而非逐行敲代码。</dd>
+      </dl>
+      <p style="margin-top:12px">实践建议：把「可信的旧测试 + 多版本对照 + 模糊测试」作为 agent 大规模改代码的验收护栏；不要为了「技术栈漂亮」而重写测试——重写测试等于放弃了唯一可信的参照系。</p>
+      <span class="src"><a href="https://www.xiaoyuzhoufm.com/episode/6b0c92834f8498e1dc59b553" target="_blank" rel="noopener">[来源: 跨国串门儿计划]</a></span>
+    </div>
+
+    <div class="card">
+      <h3>用本体（Ontologies）给 Agent 加护栏 —— Frank Coyle（UC Berkeley）</h3>
+      <p>核心问题一句话：<strong>一个 Agent 可以发出合法的工具调用，却依然违反你所在领域的规则。</strong>概率性的 LLM 需要一层确定性的逻辑约束，本体（ontologies）就是这层护栏。</p>
+      <p>Frank Coyle 展示了在 agent 工具循环中如何在<strong>工具执行前后</strong>放置检查点，并把共享定义、可复用词汇表连接到知识图谱。落地手段非常具体：</p>
+      <pre><code><span class="c-muted"># Agent 工具循环中的护栏位置</span>
+1. 定义术语 <span class="c-muted">(term vocabulary) → 再构建本体</span>
+2. 工具执行<span class="c-green">前</span>：用 <span class="c-accent">Pydantic</span> 校验入参 / 规则
+3. 工具执行<span class="c-green">后</span>：用 <span class="c-accent">SHACL</span> 形状校验 + <span class="c-accent">SPARQL</span> 约束查询
+4. 接入点：<span class="c-accent">Claude Code hooks</span> 在调用前后注入检查</code></pre>
+      <p>实践建议：不要把领域约束交给模型「自觉遵守」，而是表达成可执行的校验（Pydantic / SHACL / SPARQL），并通过 hooks 强制在工具边界执行。先定义术语、再建本体，是避免本体腐化的关键顺序。</p>
+      <span class="src"><a href="https://www.youtube.com/watch?v=438fSpJ-FjE" target="_blank" rel="noopener">[来源: AI Engineer]</a></span>
+    </div>
+  </section>
+
+  <!-- ===================== 3. 工具推荐 ===================== -->
+  <section>
+    <h2><span class="num">03</span> 工具推荐</h2>
+
+    <div class="card">
+      <h3>🎮 游戏特效开源合集：Elemental Sandbox（Three.js）+ Pixelfx（像素风）</h3>
+      <p><strong>Elemental Sandbox</strong> 是用 Three.js 做的网页特效试玩场，可操控 3D 角色释放冰刺、闪电、陨石、光束等六种技能，操作类似 MOBA 放技能。亮点是内置编辑器：特效放到一半按 <code>P</code> 暂停、按 <code>G</code> 打开编辑器，拖动滑块即可实时调高冰刺、改倾斜角度或换颜色。<code>npm install &amp;&amp; npm run dev</code> 就能本地试玩，适合为网页游戏的大招特效找实现参考。</p>
+      <p><strong>Pixelfx</strong> 是给游戏用的开源像素风特效库，含 244 种动画（篝火、瀑布、闪电、捡金币亮光等），全部由 JavaScript 绘制而非图片素材——改火焰配色只换一套色板即可，另有 12 套完整招式动画。可直接接入 JS 代码，也能把逐帧画面导出成透明贴图供 Godot / Unity 使用。</p>
+      <div class="tag-row">
+        <span class="chip tool">Three.js</span><span class="chip tool">像素特效</span><span class="chip">前端</span><span class="chip">游戏开发</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA==&mid=2247538738&idx=1&sn=b16e91824ec21c44e2fa753ab02f2557" target="_blank" rel="noopener">[来源: 逛逛GitHub]</a></span>
+    </div>
+
+    <div class="card">
+      <h3>🤖 ForceHarness：新加坡国立开源，让大模型「用上」机械臂的力</h3>
+      <p>螺丝、插 U 盘这类富接触任务靠的不是视觉而是手上的力感，但前沿多模态模型大多只提供 API、权重固定，难以把力信号纳入策略训练。新加坡国立大学 Show Lab 提出 <strong>ForceHarness</strong>：不采示范数据、不改模型权重，直接在「冻结的模型」与「机械臂原有控制器」之间加一层交互框架。</p>
+      <p>设计思路清晰：力的实时控制留在模型下方由程序完成，动作结束后把力读数整理成带误差范围的物理量交给模型决策。团队在无腕部力传感器的 Franka FR3 真机、公开基准 ForceBench 和自建 MuJoCo 基准 HiddenPhys 上验证。对做机器人 / 具身智能的开发者，这是一个可复现、可对比的起点。</p>
+      <div class="tag-row">
+        <span class="chip tool">具身智能</span><span class="chip">机器人</span><span class="chip">开源</span><span class="chip learn">Harness</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651076952&idx=3&sn=1e119fcc11a8b03b3a04e9b02d6d5d8f" target="_blank" rel="noopener">[来源: 机器之心]</a></span>
+    </div>
+
+    <div class="card">
+      <h3>💸 免费跑 Claude Code 的三种可行方式</h3>
+      <p>Claude Code 是工具，背后的模型可以换成免费模型。视频实测三条路径：(1) 本地 Ollama 跑模型；(2) 使用 Ollama 云端的 <code>gpt-oss</code>；(3) 通过 OpenRouter 免费 API。作者用同一个待办 App 在三种方式下对比速度与结果，并强调选择免费模型前要检查 <strong>速率限制、数据留存与训练使用</strong>策略。适合预算敏感、想在不付费的情况下体验 agent 编码流程的开发者。</p>
+      <div class="tag-row">
+        <span class="chip tool">Claude Code</span><span class="chip">Ollama</span><span class="chip">OpenRouter</span><span class="chip sec">数据留存</span>
+      </div>
+      <span class="src"><a href="https://www.youtube.com/watch?v=DFuzGIBKwJw" target="_blank" rel="noopener">[来源: AI Master]</a></span>
+    </div>
+  </section>
+
+  <!-- ===================== 4. 实践指南 ===================== -->
+  <section>
+    <h2><span class="num">04</span> 实践指南</h2>
+
+    <div class="card">
+      <h3>① Claude Code Code Mode：不换模型，Token 消耗最高砍 77%</h3>
+      <p>Anthropic 在 Claude Code（v2.1.323 及以上）更新日志里塞进一个默认关闭的实验功能 <strong>Code Mode</strong>。第三方实测：完全不换模型、不牺牲质量跑多步开发任务，真实 API 账单减少 22%–23%；在高频调用外部工具场景下，累计处理 Token 总量更是下降 62%–77%。</p>
+      <p>它解决的痛点是传统 agent「模型逐次组织工具调用」的笨重：先 Bash 搜索、再 Read 查看、最后 Edit 修改，每一步结果都要回传给模型判断下一步。Code Mode 把<strong>本地脚本编排权</strong>交给代码，让代码成为 Agent 与工具之间最高效的通信协议。建议在多步、工具密集的流水线里主动开启实测。</p>
+      <div class="tag-row">
+        <span class="chip tool">Claude Code</span><span class="chip">Token 优化</span><span class="chip learn">成本</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651298162&idx=1&sn=a1c799d007e754ff91b997ab5d5d8625" target="_blank" rel="noopener">[来源: InfoQ / AI前线]</a></span>
+    </div>
+
+    <div class="card">
+      <h3>② 「选更聪明的模型」往往反而更省钱</h3>
+      <p>一篇被广泛讨论的文章反驳了「为任务挑最小模型是核心 AI 技能」的观点：在几乎所有场景下，都应该选你能负担得起的最聪明模型。理由是计费按 <strong>token</strong> 而非按<strong>解决方案</strong>计费——聪明模型可能贵 5 倍，但用 1/10 的 token 解决问题，整体反而便宜 2 倍。</p>
+      <p>作者把解题分两类：慢慢磨，或者一眼看到答案。贵模型一次性给出正确答案，省下的往返轮次和人工返工才是真成本。实践建议：做成本评估时，别只比较单价，要拿真实任务测「每任务总 token × 单价」，尤其是需要多轮推理与工具调用的场景。</p>
+      <div class="tag-row">
+        <span class="chip learn">模型选型</span><span class="chip">成本</span><span class="chip">AI 工程</span>
+      </div>
+      <span class="src"><a href="https://seangoedecke.com/just-pick-the-smarter-model/" target="_blank" rel="noopener">[来源: seangoedecke.com]</a></span>
+    </div>
+
+    <div class="card">
+      <h3>③ 警惕「美国零数据留存」API 的层层转包（OpenRouter → 火山方舟）</h3>
+      <p>独立开发者 Kendell 用 GitHub Actions 签名存证的抓包报告，冲上 Hacker News 与 daily.dev 头条：OpenRouter 上几家日均合计跑约 6,100 亿 Token、标着「美国总部」与「零数据留存（ZDR）」的供应商，主力流量并未自建推理，而是层层转包，最终大量送进字节火山方舟（Volcano Engine Ark / BytePlus ModelArk）。</p>
+      <p>事件背景是 Dragos 在近 200 万条 Prompt 中埋入追踪 URL 与监控密钥，发现部分「ZDR 路由」的 Prompt 在 40–130 小时后被第三方打开；随后 OpenRouter 紧急摘掉 Novita 的 ZDR 标签并清理 125 个端点。实践建议：对宣称 ZDR 的供应商，别只看标签，用可验证的追踪手段（唯一 URL、私钥、GitHub Actions 存证）自证数据流向。</p>
+      <div class="tag-row">
+        <span class="chip sec">数据隐私</span><span class="chip">供应链</span><span class="chip learn">踩坑</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzI1MTUxNzgxMA==&mid=2247503827&idx=1&sn=dbafd81ee31950be0e3d6f5d2cb5ea35" target="_blank" rel="noopener">[来源: 刘小排r]</a></span>
+    </div>
+
+    <div class="card">
+      <h3>④ JSON 及其衍生格式：为配置和日志选对格式</h3>
+      <p>JSON 最初用于浏览器与服务器交换数据，Douglas Crockford 因担心注释被塞进解析指令而移除了注释，此后标准解析器遇到 <code>//</code> 就报错。但工程实践中 JSON 常被拿来写配置与日志，于是衍生出一组格式：</p>
+      <pre><code><span class="c-accent">JSONC</span>   VS Code settings.json / tsconfig.json，允许注释
+<span class="c-accent">JSON5</span>   键名省引号、单引号字符串、反斜杠续行
+<span class="c-accent">Hjson</span>   连引号逗号都能省，用换行分隔条目
+<span class="c-accent">HOCON</span>   多文件组合 + 值引用
+<span class="c-accent">JSONL</span> / <span class="c-accent">NDJSON</span>  每行一个值，追加写、逐条读（日志/批量推理）</code></pre>
+      <p>实践建议：配置需要注释就用 JSONC/JSON5（并确认工具支持），多文件组合配置考虑 HOCON；日志和批量模型请求用 JSONL/NDJSON 流式处理，避免几 GB 大数组一次性载入；单条记录跨多行时用 JSON Text Sequences 的分隔符方案。</p>
+      <div class="tag-row">
+        <span class="chip learn">数据格式</span><span class="chip">配置</span><span class="chip">日志</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjE2NTI3NQ==&mid=2247492851&idx=1&sn=d1194440d01f457eb4aa90fa99beb698" target="_blank" rel="noopener">[来源: 浮之静]</a></span>
+    </div>
+
+    <div class="card">
+      <h3>⑤ FDE 五步法：从一句话需求交付到 SaaS</h3>
+      <p>AI 让「原来三周做完的东西三天做出来」，编程溢价在缩水，FDE（把模型能力转化为业务价值的人）岗位因此大增。文章用一个真实影楼项目拆解五步交付闭环：</p>
+      <dl class="kv">
+        <dt>1 痛点缘起</dt><dd>把一句话需求翻译成可验收的指标；指标没定下来，一行代码都不写。</dd>
+        <dt>2 Demo→PoC</dt><dd>Demo 验证「能不能做」，PoC 验证「做出来用得怎么样」；裁判必须是客户员工，不能是自己。</dd>
+        <dt>3 商业化评估</dt><dd>解决问题客户付的是成本，包装成产品客户看的是回报。</dd>
+        <dt>4 多企业 SaaS</dt><dd>企业客户要的是可管理、可计量、可追踪的服务，是产品化过程。</dd>
+        <dt>5 实现交付</dt><dd>想通前四步，系统实现反而是最容易的一步。</dd>
+      </dl>
+      <p style="margin-top:10px">实践建议：真正难点从不在编码交付，而在「把模糊需求收敛为可验收指标」和「以客户为裁判的 PoC」。把这件事前置，能极大减少返工。</p>
+      <div class="tag-row">
+        <span class="chip learn">方法论</span><span class="chip">交付</span><span class="chip">AI 工程</span>
+      </div>
+      <span class="src"><a href="https://mp.weixin.qq.com/s?__biz=MjM5ODYxMDA5OQ==&mid=2651982113&idx=1&sn=777c59bf8b5a09ae3c40e49b1ed75646" target="_blank" rel="noopener">[来源: 架构师之路]</a></span>
+    </div>
+  </section>
+
+  <!-- ===================== 5. 参考链接汇总 ===================== -->
+  <section>
+    <h2><span class="num">05</span> 参考链接汇总</h2>
+    <div class="sources">
+      <h3>📚 本日报引用的全部来源</h3>
+      <ol>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzIzOTkwMjM0OQ==&mid=2247550743&idx=1&sn=5a9d6dcc9eaeef579ef9fb60c9defe5e" target="_blank" rel="noopener">React 中文周刊 #301 - Ricky Hanlon 离开 Meta 与 TanStack Query v6 路线图</a> <span class="feed">— 印记中文</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzU2MTIyNDUwMA==&mid=2247537249&idx=1&sn=9041d99fbe98f1cee7d085eadb2033da" target="_blank" rel="noopener">Chrome、Firefox、Edge 联手教 AI 写前端代码，准确率大幅提升！</a> <span class="feed">— 前端充电宝</span></li>
+        <li><a href="https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/" target="_blank" rel="noopener">Pinecone Introduces Open Source Vector Search Extension for PostgreSQL</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650457821&amp;idx=1&amp;sn=d5c620f921660a0f2ca729db42d4b65c" target="_blank" rel="noopener">24KB 纯汇编系统，开机直接跑 Qwen3-0.6B</a> <span class="feed">— AINLP</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651298162&amp;idx=3&amp;sn=c75c55625bf15146000ae99e3718d269" target="_blank" rel="noopener">Cloudflare 推出面向后量子时代 Web 安全的公共证书颁发机构</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzAxMDMxOTI2NA==&mid=2649113455&amp;idx=1&amp;sn=fc6af9f575076be19d538925c5a73320" target="_blank" rel="noopener">Thinking Machines 这个新模型，可能是 AI 发展的一个分水岭</a> <span class="feed">— 十字路口Crossing</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652745684&amp;idx=3&amp;sn=f65929f5ef0371a5d28223b05ef530fa" target="_blank" rel="noopener">RSA 之父弟子带 Claude 出手！捡机房闲置算力，10 天拆开 270 位大数</a> <span class="feed">— 新智元</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651298162&amp;idx=2&amp;sn=035265cac569ebe5cbdafb3cfdf1b753" target="_blank" rel="noopener">智能体 AI 架构：当前挑战与未来机遇</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://www.xiaoyuzhoufm.com/episode/6b0c92834f8498e1dc59b553" target="_blank" rel="noopener">#845. Anthropic 工程师：如何交付数百万行由智能体编写的代码</a> <span class="feed">— 跨国串门儿计划</span></li>
+        <li><a href="https://www.youtube.com/watch?v=438fSpJ-FjE" target="_blank" rel="noopener">Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley</a> <span class="feed">— AI Engineer</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA==&mid=2247538738&amp;idx=1&amp;sn=b16e91824ec21c44e2fa753ab02f2557" target="_blank" rel="noopener">挖到了 3 个有意思的 GitHub 项目，游戏特效和音效素材</a> <span class="feed">— 逛逛GitHub</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651076952&amp;idx=3&amp;sn=1e119fcc11a8b03b3a04e9b02d6d5d8f" target="_blank" rel="noopener">新国立开源 ForceHarness，让大模型用上机械臂的力</a> <span class="feed">— 机器之心</span></li>
+        <li><a href="https://www.youtube.com/watch?v=DFuzGIBKwJw" target="_blank" rel="noopener">How to Use Claude Code for FREE (3 Ways That Actually Work)</a> <span class="feed">— AI Master</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651298162&amp;idx=1&amp;sn=a1c799d007e754ff91b997ab5d5d8625" target="_blank" rel="noopener">Claude Code 新模式来了！不换模型，Token 消耗最高砍掉 77%</a> <span class="feed">— InfoQ / AI前线</span></li>
+        <li><a href="https://seangoedecke.com/just-pick-the-smarter-model/" target="_blank" rel="noopener">Just pick the smarter model</a> <span class="feed">— seangoedecke.com</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzI1MTUxNzgxMA==&mid=2247503827&amp;idx=1&amp;sn=dbafd81ee31950be0e3d6f5d2cb5ea35" target="_blank" rel="noopener">你花钱买的「美国零数据留存」API，绕了四层全是字节火山方舟</a> <span class="feed">— 刘小排r</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjE2NTI3NQ==&mid=2247492851&amp;idx=1&amp;sn=d1194440d01f457eb4aa90fa99beb698" target="_blank" rel="noopener">JSON 与衍生格式</a> <span class="feed">— 浮之静</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MjM5ODYxMDA5OQ==&mid=2651982113&amp;idx=1&amp;sn=777c59bf8b5a09ae3c40e49b1ed75646" target="_blank" rel="noopener">从一句话需求 SaaS 交付，FDE 高手用了哪 5 步？</a> <span class="feed">— 架构师之路</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>// 开发者实践日报 · generated by tech-daily-generator · role=developer_practice</div>
+    <div style="margin-top:6px">覆盖 2026-11-28 ~ 2026-11-29 · 从 83 条源新闻中筛选 <span class="cursor">█</span></div>
+  </footer>
+
+</div>
+</body>
+</html>
