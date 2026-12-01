@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学术研究员版 · 科技日报 · 2026-12-01</title>
+<style>
+  :root {
+    --ink: #1a2332;
+    --ink-soft: #3d4a5c;
+    --muted: #6b7787;
+    --line: #d7dee8;
+    --bg: #f7f9fc;
+    --paper: #ffffff;
+    --accent: #1f4e79;
+    --accent-soft: #eaf1f8;
+    --accent-line: #b9cbe0;
+    --code-bg: #f2f5f9;
+    --warn: #8a5a1a;
+    --warn-bg: #fbf4e6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Han Serif SC", "Songti SC", "Georgia", "Times New Roman", serif;
+    line-height: 1.78;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 22px 90px; }
+
+  /* ---------- Masthead ---------- */
+  header.masthead {
+    background: linear-gradient(180deg, #1f4e79 0%, #2b5f8e 100%);
+    color: #f3f7fb;
+    padding: 46px 0 38px;
+    border-bottom: 4px solid #163a5a;
+  }
+  header.masthead .wrap { padding-bottom: 0; }
+  .kicker {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #a9c6e2;
+    margin: 0 0 14px;
+  }
+  h1.title {
+    font-size: 34px;
+    margin: 0 0 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .subtitle { font-size: 15px; color: #cfe0f0; margin: 0 0 20px; max-width: 640px; }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 26px;
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px; color: #bcd3e8;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    padding-top: 16px;
+  }
+  .meta-row b { color: #f3f7fb; font-weight: 600; }
+
+  /* ---------- Section headings ---------- */
+  section { margin-top: 52px; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 14px;
+    border-bottom: 2px solid var(--accent-line);
+    padding-bottom: 10px; margin-bottom: 26px;
+  }
+  .sec-num {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    border: 1.5px solid var(--accent-line);
+    border-radius: 4px; padding: 2px 9px; line-height: 1.3;
+  }
+  .sec-title { font-size: 23px; margin: 0; font-weight: 700; color: var(--ink); }
+  .sec-title-en {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12px; color: var(--muted); letter-spacing: 1px; margin-left: auto;
+  }
+
+  /* ---------- News cards ---------- */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    transition: box-shadow .18s ease, transform .18s ease;
+  }
+  .card:hover { box-shadow: 0 6px 22px rgba(31,78,121,0.10); transform: translateY(-1px); }
+  .card h3 {
+    font-size: 18.5px; margin: 0 0 10px; line-height: 1.5; color: var(--ink);
+    font-weight: 700;
+  }
+  .card p { margin: 0 0 12px; color: var(--ink-soft); font-size: 15.5px; }
+  .card p:last-of-type { margin-bottom: 10px; }
+  .tag {
+    display: inline-block;
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: .5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    border-radius: 3px;
+    padding: 1px 8px; margin-bottom: 12px;
+  }
+  .src {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12px; color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 9px; display: block;
+  }
+  .src a { color: var(--accent); text-decoration: none; }
+  .src a:hover { text-decoration: underline; }
+  .src .fname { color: var(--ink-soft); font-weight: 600; }
+
+  /* ---------- Deep-dive (paper analysis) ---------- */
+  .paper {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 30px 32px;
+    margin-bottom: 26px;
+    position: relative;
+  }
+  .paper::before {
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: linear-gradient(180deg, #1f4e79, #6b9bc4);
+    border-radius: 8px 0 0 8px;
+  }
+  .paper .ptag {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 1.5px; color: #6b9bc4;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .paper h3 { font-size: 21px; margin: 0 0 6px; line-height: 1.45; }
+  .paper .cite {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12px; color: var(--muted); margin: 0 0 20px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--line);
+  }
+  .paper h4 {
+    font-size: 14px; color: var(--accent); margin: 22px 0 8px;
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    letter-spacing: .5px;
+  }
+  .paper h4::before { content: "▸ "; }
+  .paper p { margin: 0 0 11px; color: var(--ink-soft); font-size: 15.5px; }
+  .paper ul { margin: 4px 0 12px; padding-left: 22px; color: var(--ink-soft); font-size: 15.3px; }
+  .paper li { margin-bottom: 6px; }
+  .stat {
+    display: inline-block;
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    background: var(--code-bg); color: var(--accent);
+    border-radius: 3px; padding: 1px 6px; font-size: 13.5px; font-weight: 600;
+  }
+  .caveat {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--warn);
+    padding: 12px 16px; border-radius: 0 4px 4px 0;
+    font-size: 14.5px; color: var(--warn); margin: 16px 0 6px;
+  }
+  .caveat b { color: #6b4410; }
+
+  /* ---------- Open-source list ---------- */
+  .oss {
+    display: grid; grid-template-columns: 1fr; gap: 14px;
+  }
+  .oss-item {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 6px; padding: 18px 20px;
+  }
+  .oss-item .name {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 15px; font-weight: 700; color: var(--accent);
+    display: inline-block; margin-bottom: 6px;
+  }
+  .oss-item .kind {
+    display: inline-block; font-size: 11px; letter-spacing: .5px;
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    background: #eef3ee; color: #3f6b45; border: 1px solid #cfe0d2;
+    border-radius: 3px; padding: 0 7px; margin-left: 8px; vertical-align: middle;
+  }
+  .oss-item p { margin: 4px 0 8px; font-size: 15px; color: var(--ink-soft); }
+
+  /* ---------- Trend ---------- */
+  .trend {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 6px; padding: 20px 24px; margin-bottom: 14px;
+  }
+  .trend .tnum {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12px; color: var(--accent); font-weight: 700;
+    margin-right: 10px;
+  }
+  .trend h3 { display: inline; font-size: 17px; }
+  .trend p { margin: 10px 0 0; font-size: 15.3px; color: var(--ink-soft); }
+
+  /* ---------- References ---------- */
+  .refs { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 24px 28px; }
+  .refs ol { margin: 0; padding-left: 26px; }
+  .refs li {
+    font-size: 13.5px; color: var(--ink-soft); margin-bottom: 10px;
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    line-height: 1.55; word-break: break-all;
+  }
+  .refs li a { color: var(--accent); text-decoration: none; }
+  .refs li a:hover { text-decoration: underline; }
+  .refs .rsrc { color: var(--muted); }
+
+  footer {
+    margin-top: 56px; padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12px; color: var(--muted); text-align: center; line-height: 1.7;
+  }
+  @media (max-width: 600px) {
+    h1.title { font-size: 26px; }
+    .sec-title { font-size: 19px; }
+    .card h3 { font-size: 16.5px; }
+    .paper { padding: 22px 20px; }
+    .paper h3 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Academic Research · Daily Brief</p>
+    <h1 class="title">科技日报 · 学术研究员版</h1>
+    <p class="subtitle">面向人工智能与计算机科学研究者的每日文献级速览：关注论文、开源模型、基准评测与研究范式的演进，评估工作的创新点、方法论严谨性与对领域的潜在影响。</p>
+    <div class="meta-row">
+      <span><b>日期</b> 2026-12-01</span>
+      <span><b>数据窗口</b> 2026-11-30 07:59 → 2026-12-01 07:59</span>
+      <span><b>处理条目</b> 178 篇 / 424 个信源</span>
+      <span><b>角色</b> academic_research</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= 1. 研究动态 ================= -->
+  <section id="dynamics">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">研究动态</h2>
+      <span class="sec-title-en">RESEARCH DEVELOPMENTS</span>
+    </div>
+
+    <div class="card">
+      <span class="tag">密码学 · 形式化验证</span>
+      <h3>Anthropic 内部模型连发 4 篇格密码学论文，385 个定理全部通过 Lean 验证</h3>
+      <p>Anthropic 以草稿形式公开了四篇围绕<b>格密码学（Lattice Cryptography）</b>的研究论文，成果来自尚未发布的 Claude 模型，并同步提交给外部密码学家与美国政府。核心论文给出了针对 <b>ML-DSA 与 ML-KEM</b> 所依赖格数学问题的新求解策略，文中约 385 个定理全部通过 Lean 证明助手完成机器验证，这一"数学结论可被内核逐行核对"的形式化流程本身值得研究者重视。</p>
+      <p>由 21 位密码学专家组成的独立评审组织 CIRG 已发布初步评估报告。Cloudflare 研究团队随后撰文强调：该工作<b>纯属理论</b>，尚不构成对已部署密码系统（含其后的后量子算法）的实际攻击，当前加密通信仍然安全——云厂商自 2019 年起推进的后量子迁移不受影响。研究意义在于，它把"AI 加速数学发现"从传闻拉回到可验证的实验语境。</p>
+      <span class="src"><span class="fname">来源</span>：<a href="https://www.qbitai.com/2026/12/514115.html" target="_blank" rel="noopener">量子位</a> · <a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank" rel="noopener">The Cloudflare Blog</a></span>
+    </div>
+
+    <div class="card">
+      <span class="tag">评测方法 · 可解释性</span>
+      <h3>OpenAI 提出以"困惑度"作为前沿模型的能力标尺与限速阈值</h3>
+      <p>OpenAI 首席科学家 Jakub Pachocki 发表技术长文《Perplexity and Intelligence》，首次公开从 GPT-3.5 到最新内部模型在固定未见代码库上的<b>对数困惑度（Log-Perplexity / 交叉熵损失）</b>演化曲线，并倡议各实验室以该底层指标作为共同标尺，在能可靠监控模型行为的工具成熟前为前沿训练设"阶段性限速阈值"。文中将困惑度台阶与能力跃迁对应：GPT-3.5 约 0.99、GPT-4 约 0.91，进入 0.80 以下后显现网络安全与数学强推理，最新内部检查点已落到 <span class="stat">0.732</span>，逼近其预警的 0.68–0.70 区间。微软随后公开响应，披露 MAI-2 Base 在同一评测集上的对数困惑度为 0.819。</p>
+      <p>同一周内，Anthropic 在可解释性方向亦有进展。该动态把"能力度量——行为监控——研发节奏"三者绑定，对评估方法论研究者具有直接参考价值，也解释了近期围绕递归自我改进（RSI）的公共讨论为何升温。</p>
+      <span class="src"><span class="fname">来源</span>：<a href="https://mp.weixin.qq.com/s?__biz=Mjc1NjM3MjY2MA==&mid=2691574561&idx=1&sn=7323222b6e5d06f8262a8cc663073e4b" target="_blank" rel="noopener">腾讯科技</a></span>
+    </div>
+
+    <div class="card">
+      <span class="tag">安全 · 机器遗忘</span>
+      <h3>微软研究院：现有"遗忘"评测过于宽松，对抗式提问下事实泄露率高达 72.8%–84.3%</h3>
+      <p>Microsoft Research 在统一、受控的评测框架下对比了六种主流<b>机器遗忘（unlearning）</b>方法，指出当前测试多用平铺直叙的问题，模型即便"通过"也仍会在换一种问法时吐出被要求遗忘的信息。在 Llama-3.2-3B-Instruct 上，表现最好的方法在对抗式提示下仍泄露目标事实的 <span class="stat">72.8%–84.3%</span>，接近从未做遗忘的基线 <span class="stat">87.5%</span>；其中"冒充权威""插入系统式指令"等对抗提示最有效，而将同样问题翻译为其他七种语言时泄露率仅约 3%。</p>
+      <p>该结论对"遗忘即安全"的工程假设构成直接挑战，也为隐私合规场景下的评测集设计提供了可复用的对抗维度。</p>
+      <span class="src"><span class="fname">来源</span>：<a href="https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/" target="_blank" rel="noopener">Microsoft Research Blog</a></span>
+    </div>
+
+    <div class="card">
+      <span class="tag">训练系统 · MoE</span>
+      <h3>Google 公布 Ironwood 上 MoE 训练基准：DeepSeek-V3 级模型可扩展至 8192 芯片</h3>
+      <p>Google Developers Blog 详细披露了用 <b>MaxText + JAX</b> 在 <b>8192 块 Ironwood TPU</b> 上训练 DeepSeek-V3 级混合专家（MoE）模型的基准与扩展策略。关键工程组合包括：将大规模全分片数据并行（FSDP）与专家并行（EP）叠加、引入 <b>FP8 量化</b>以压缩通信开销，以及 GMM v2、splash attention 等自定义算子优化以提升训练效率。</p>
+      <p>对做大模型系统研究的团队而言，这是少见的、把并行策略—量化—算子三者耦合关系讲清楚的公开数据点，可与硬件厂商的 roofline 分析相互印证。</p>
+      <span class="src"><span class="fname">来源</span>：<a href="https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/" target="_blank" rel="noopener">Google Developers Blog</a></span>
+    </div>
+
+    <div class="card">
+      <span class="tag">神经科学 · 连接组</span>
+      <h3>Google Research 谈果蝇大脑图谱：从连接组到可预测行为还需什么</h3>
+      <p>在 Latent Space 的 AI for Science 对谈中，Google Research 科学家 Viren Jain 介绍了团队如何用机器学习重建果蝇大脑的神经元与突触连接，并借助 <b>Neuroglancer</b> 浏览 PB 级脑影像。讨论覆盖了从 8 纳米层切到可检索接线图、用机器学习加人工校对完成重建、以及"接线图"距离"能预测行为的仿真"仍有多远等硬核问题。</p>
+      <p>这项工作此前因"大脑上传"式传播走红，访谈把话题拉回方法本身：连接组只是起点，突触类型、神经递质与动力学建模才是从结构走向功能的关键环节。</p>
+      <span class="src"><span class="fname">来源</span>：<a href="https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/" target="_blank" rel="noopener">Latent.Space</a></span>
+    </div>
+
+    <div class="card">
+      <span class="tag">开源模型 · 多模态</span>
+      <h3>小米开源 4B 多模态模型 Xiaomi-Lens-0：单一模型统一"定位 / 分割 / 细粒度感知"</h3>
+      <p>小米发布并开源 <b>Xiaomi-Lens-0</b>，一个 4B 参数的多模态模型，在单模型内覆盖定位、分割与细粒度视觉感知六类任务。面对自然语言指令，它既能用边界框定位目标（指代定位 REC），也能沿物体轮廓完成分割（指代分割 RES），并在推理回答复杂视觉问题时同步标出所依据的图像区域，使"文字作答"与"区域分割"由同一模型完成。</p>
+      <p>值得注意的实证发现是：这种<b>像素级区域监督</b>相比基座模型显著提升了纯文字细粒度视觉问答的表现，为"以定位信号增强感知"的范式提供了可复现的开源基线。</p>
+      <span class="src"><span class="fname">来源</span>：<a href="https://mp.weixin.qq.com/s?__biz=MzUxMDQxMDMyNg==&mid=2247520924&idx=1&sn=7438823ba0f24bb2e6ce606d08618b04" target="_blank" rel="noopener">小米技术</a></span>
+    </div>
+
+    <div class="card">
+      <span class="tag">全双工 · 实时交互</span>
+      <h3>成立仅 4 个月的 Telos 发布全模态全双工模型 Telos-Live-1，τ-Voice 任务超越 GPT-Live</h3>
+      <p>今年 7 月才成立的 Telos 发布 <b>Telos-Live-1</b>，主打实时全双工交互，在 τ-Voice 任务测试上取得 SOTA，宣称超过 GPT-Live。团队提出一个具研究价值的猜想：当模型能自行判断"何时该听、何时该插话、何时该改口"时，实时交互是否可能成为新智能的起点。联合创始人胥博凯此前曾在面壁做出被称"全球首个全模态全双工模型"的 MiniCPM-o 4.5，技术脉络清晰。</p>
+      <p>从建团队到首版 SOTA 仅用约四个月，反映出国内多模态与实时语音方向的工程迭代速度，值得关注其论文与评测细节的公开情况。</p>
+      <span class="src"><span class="fname">来源</span>：<a href="https://mp.weixin.qq.com/s?__biz=MzY5ODQwMTkxNA==&mid=2247517862&idx=1&sn=3966751e92063e1f76afd55306dea8a3" target="_blank" rel="noopener">Founder Park</a></span>
+    </div>
+
+    <div class="card">
+      <span class="tag">评测方法 · 编码智能体</span>
+      <h3>Databricks：允许编码智能体"重试"会显著改变排行榜排名</h3>
+      <p>Databricks 撰文指出，编码智能体的基准评测若只允许单次尝试，会系统性低估模型能力，并扭曲不同系统间的相对排序——让智能体在被允许"再试一次"后，排行榜名次发生明显变化。这一发现触及评测方法学的核心问题：<b>解码次数、预算分配与重试策略</b>应作为评测协议的一部分被显式报告，否则跨榜比较缺乏可比性。</p>
+      <p>同类地，GitHub 公开了 Copilot code review 的工程经验：在固定预算下，使用多个较小的独立审查器（互补模型）往往优于单一更强模型，提示"模型集成 + 任务分解"在真实评审场景中可量化地降低漏报。</p>
+      <span class="src"><span class="fname">来源</span>：<a href="https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard" target="_blank" rel="noopener">Databricks</a> · <a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/" target="_blank" rel="noopener">The GitHub Blog</a></span>
+    </div>
+  </section>
+
+  <!-- ================= 2. 深度论文解读 ================= -->
+  <section id="papers">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">深度论文解读</h2>
+      <span class="sec-title-en">PAPER ANALYSIS</span>
+    </div>
+
+    <article class="paper">
+      <div class="ptag">Deep Dive · Cryptography × Formal Verification</div>
+      <h3>格密码分析的四篇论文：当"数学突破"被 Lean 逐行核验</h3>
+      <p class="cite">Anthropic（Claude 内部模型）· 4 篇预印本 · 385 定理 Lean 形式化 · CIRG 独立评审</p>
+
+      <h4>研究背景</h4>
+      <p>现代互联网安全部分建立在<b>格难题（lattice problems）</b>的困难性假设之上。更关键的是，新一代<b>后量子密码</b>标准——NIST 的 ML-KEM（密钥封装）与 ML-DSA（数字签名）——正是以格问题为安全根基。若这些格问题出现比预期更快的求解算法，整个"抗量子"叙事就需要重新校准难度评估。此前的公共讨论长期停留在传闻层面，缺乏可核验的证据链。</p>
+
+      <h4>核心创新</h4>
+      <ul>
+        <li><b>针对性分析</b>：四篇论文中，主论文揭示了可能有助于攻破 ML-DSA / ML-KEM 背后格难题的新策略（而非传闻中的 RSA / ECC 问题）。</li>
+        <li><b>形式化验证闭环</b>：约 <span class="stat">385</span> 个定理全部通过 Lean 证明助手完成机器验证，把"论证是否正确"从同行评议的信任问题，转化为可被内核逐条核对的判定问题——这是 AI 参与数学研究时最值得关注的方法论变化。</li>
+        <li><b>独立评审</b>：由 21 位密码学家组成的 CIRG 出具初步评估报告，形成"生成—验证—外部复核"的三段式证据结构。</li>
+      </ul>
+
+      <h4>结果与边界</h4>
+      <p>好消息是，现有密码学标准目前依然安全。更准确地说：一些原本被认为能抵御未来量子攻击的格难题，出现了比预期<b>更快</b>的求解路径，但其量级尚不足以动摇已部署系统。Cloudflare 团队明确指出，该研究"纯属理论，不影响已部署密码系统的安全性"，其后的后量子迁移（2019 年起部署，当前约 73% 的真人流量已后量子加密）不受影响。</p>
+      <div class="caveat">
+        <b>研究者须注意</b>：区分"难度假设的渐进改进"与"实际攻击"至关重要。本次结论应被读作对<b>安全参数余量</b>的重新评估信号，而非"RSA 已被 AI 破解"的结论。同时，OpenAI 方面曾就此类研究发出"可能熔化互联网"的风险提示，提示前沿实验室已在内部对相关数学问题的求解设限。
+      </div>
+
+      <h4>学术意义</h4>
+      <p>这项工作最深远的影响或许不在密码学本身，而在<b>研究方法论</b>：当 AI 生成大量候选数学论证、Lean 等证明助手把正确性判定机械化，学术界的角色将从"逐行验证证明"前移到"提出好问题、设定可验证目标、设计评估协议"。对形式化方法与机器学习交叉方向的研究者，这是一条明确的技术路线。</p>
+      <span class="src"><span class="fname">参考</span>：<a href="https://www.qbitai.com/2026/12/514115.html" target="_blank" rel="noopener">量子位</a> · <a href="https://www.ifanr.com/1696846" target="_blank" rel="noopener">爱范儿</a> · <a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank" rel="noopener">The Cloudflare Blog</a></span>
+    </article>
+
+    <article class="paper">
+      <div class="ptag">Deep Dive · Safety Evaluation</div>
+      <h3>机器遗忘的"隐藏 vs 遗忘"：一套统一对抗评测揭示的安全赤字</h3>
+      <p class="cite">Microsoft Research · 六种遗忘方法对比 · Llama-3.2-3B-Instruct 受控实验</p>
+
+      <h4>研究背景</h4>
+      <p>随着数据合规与版权诉求上升，"让模型忘记特定知识"（machine unlearning）成为热门方向。但既有评测大多用平铺直叙的问题检验——模型只要在该问法下不吐露信息，就被判为"已遗忘"。微软团队质疑的正是这个前提：模型可能是把这些事实"藏起来"而非真正"抹除"，换个问法就会暴露。</p>
+
+      <h4>核心创新</h4>
+      <ul>
+        <li><b>统一评测框架</b>：在同一受控条件下横向比较六种流行遗忘方法，消除"各测各的"造成的不具可比性。</li>
+        <li><b>对抗维度引入</b>：系统性测试"冒充权威""嵌入系统式指令"等对抗提示，以及多语言迁移（另外七种语言）对泄露率的影响。</li>
+        <li><b>量化赤字</b>：以"从未做遗忘"的模型作上界基线，给出遗忘方法相对基线的真实收敛程度。</li>
+      </ul>
+
+      <h4>实验结果</h4>
+      <ul>
+        <li>表面最优的遗忘方法，在对抗提示下仍泄露目标事实的 <span class="stat">72.8%–84.3%</span>。</li>
+        <li>"从未遗忘"的基线泄露率为 <span class="stat">87.5%</span>——说明多数方法只是把泄露率从近九成压到七八成，远未"遗忘"。</li>
+        <li>对抗式提示（冒充权威、系统式注入）最有效；反而将同样问题译为其他语言时，泄露率降至约 <span class="stat">3%</span>，提示语言可作为一条意外的"隔离带"。</li>
+      </ul>
+
+      <h4>学术意义</h4>
+      <p>该研究把"遗忘是否成立"从单点问答的二元判断，升级为对抗鲁棒性的分布评估，为后续工作提供了标准化的失败模式清单。对做隐私、版权与安全评测的研究者，它意味着：任何声称"已遗忘"的方法，必须在对抗提示与跨语言两个维度上同时给出泄露率，否则结论不可信。</p>
+      <span class="src"><span class="fname">参考</span>：<a href="https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/" target="_blank" rel="noopener">Microsoft Research Blog</a></span>
+    </article>
+  </section>
+
+  <!-- ================= 3. 开源资源 ================= -->
+  <section id="oss">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">开源资源</h2>
+      <span class="sec-title-en">OPEN-SOURCE &amp; DATASETS</span>
+    </div>
+
+    <div class="oss">
+      <div class="oss-item">
+        <span class="name">Xiaomi-Lens-0</span><span class="kind">4B 多模态模型</span>
+        <p>小米开源的 4B 多模态模型，单模型统一定位（REC）、分割（RES）与细粒度视觉感知六类任务，像素级区域监督可显著增强纯文字细粒度 VQA。适合作为"视觉 grounding + 分割"研究的轻量开源基线。</p>
+        <span class="src"><span class="fname">来源</span>：<a href="https://mp.weixin.qq.com/s?__biz=MzUxMDQxMDMyNg==&mid=2247520924&idx=1&sn=7438823ba0f24bb2e6ce606d08618b04" target="_blank" rel="noopener">小米技术</a></span>
+      </div>
+
+      <div class="oss-item">
+        <span class="name">Olmicro</span><span class="kind">开源混合小模型</span>
+        <p>Allen AI 在 Hugging Face 发布的小型、高效<b>混合（hybrid）模型</b>系列，以"完全开放"的方式构建，覆盖权重与训练细节，适合做小模型架构与效率的对照实验。</p>
+        <span class="src"><span class="fname">来源</span>：<a href="https://huggingface.co/blog/allenai/olmicro" target="_blank" rel="noopener">Hugging Face - Blog</a></span>
+      </div>
+
+      <div class="oss-item">
+        <span class="name">Granite Docling V2</span><span class="kind">紧凑 VLM · 文档转换</span>
+        <p>IBM Granite 团队发布的新一代紧凑视觉-语言模型，面向<b>端到端文档转换</b>，以较小参数量完成版面理解与结构化抽取，是文档智能（document AI）方向值得复现的开源选项。</p>
+        <span class="src"><span class="fname">来源</span>：<a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener">Hugging Face - Blog</a></span>
+      </div>
+
+      <div class="oss-item">
+        <span class="name">AutoFA</span><span class="kind">定向改进 · NVIDIA</span>
+        <p>NVIDIA 在 Hugging Face 发布的 AutoFA，主题为"面向定向 AI 改进（Towards Targeted AI Improvement）"，提供一种针对特定能力目标做定向优化的开源路径，适合做模型能力塑形的对照研究。</p>
+        <span class="src"><span class="fname">来源</span>：<a href="https://huggingface.co/blog/nvidia/autofa" target="_blank" rel="noopener">Hugging Face - Blog</a></span>
+      </div>
+
+      <div class="oss-item">
+        <span class="name">文心 Unlimited SVG</span><span class="kind">0.5B 激活 · 图生 SVG</span>
+        <p>百度文心多模态团队发布的专用 SVG 生成模型，可将照片、截图、图纸"一笔一笔"重绘为矢量代码。仅约 0.5B 激活参数即可完成复杂图像还原，其关键洞察是：<b>用可渲染、可逐像素核对的 SVG 作为监督目标</b>，比模糊的自然语言描述更易验证，也便于把强模型的视觉感知能力蒸馏到小模型。</p>
+        <span class="src"><span class="fname">来源</span>：<a href="https://x.com/xiaohu/status/2127640519992037853" target="_blank" rel="noopener">小互(@imxiaohu)</a></span>
+      </div>
+
+      <div class="oss-item">
+        <span class="name">Xing4.1-Preview</span><span class="kind">国产算力 · MoE 285B</span>
+        <p>中国电信在 Hugging Face 开源的 MoE 大模型，采用 285B 总参 / 17B 激活、原生支持 1M 上下文，其研究价值在于<b>完全基于 8192 张国产昇腾 910C 从训练到推理的"纯血"国产算力栈</b>，为国产芯片上的大模型训练可复现性提供了公开样本。</p>
+        <span class="src"><span class="fname">来源</span>：<a href="https://mp.weixin.qq.com/s?__biz=MzkwMzE4NjU5NA==&mid=2247523104&idx=1&sn=7124ee467c4edc92d18cd755176d9b14" target="_blank" rel="noopener">袋鼠帝AI客栈</a></span>
+      </div>
+
+      <div class="oss-item">
+        <span class="name">State of Open Source on Hugging Face · Fall 2026</span><span class="kind">生态报告</span>
+        <p>Hugging Face 发布的 2026 秋季开源生态报告，系统梳理开源模型、数据集的发布与采用趋势，可作为研究选题、基线选型与"开源 vs 闭源"格局判断的数据来源。</p>
+        <span class="src"><span class="fname">来源</span>：<a href="https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026" target="_blank" rel="noopener">Hugging Face - Blog</a></span>
+      </div>
+
+      <div class="oss-item">
+        <span class="name">AVA 4.0</span><span class="kind">开源数据分析框架</span>
+        <p>AntV 开源的面向 AI Agent 的数据分析框架，核心是"业务语义层 + 计算与推理分离 + 可视化即探索"，用以解决 Text-to-SQL 的口径漂移与过程可审计问题，适合做 Agent × 数据系统研究的工程底座。</p>
+        <span class="src"><span class="fname">来源</span>：<a href="https://mp.weixin.qq.com/s?__biz=Mzg3NTU4OTc3OA==&mid=2247501741&idx=1&sn=f5cce02f366a004ee580ac8a9b7a2555" target="_blank" rel="noopener">数据可视化 AntV</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 趋势观察 ================= -->
+  <section id="trends">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">趋势观察</h2>
+      <span class="sec-title-en">RESEARCH TRENDS</span>
+    </div>
+
+    <div class="trend">
+      <h3><span class="tnum">T1</span>"困惑度"重新成为跨实验室的共同坐标系</h3>
+      <p>OpenAI 以对数困惑度把"能力跃迁"与"可监控性"绑在同一曲线上，并倡议将其作为前沿研发的限速基准；微软随即用自家模型数据响应。这意味着评测研究正从"任务榜单"回归到"预训练底座的压缩效率"这一更底层、更可比的量纲。研究者应关注：困惑度与下游能力是否稳定单调、跨分词器是否可比、以及它能否真正充当行为监控的代理指标。</p>
+    </div>
+
+    <div class="trend">
+      <h3><span class="tnum">T2</span>AI 攻克数学的范式转变：证明变廉价，"好问题"变稀缺</h3>
+      <p>近期围绕 AI 在数学难题上的进展（含广义黎曼猜想、Navier-Stokes、VP≠VNP 等方向的公开讨论）与 Lean 形式化验证的普及，共同指向一个结构性变化：一旦"生成结论 + 机器核验"成为标准流程，瓶颈就从"能否证明"前移到"能否提出可验证的好问题、并设计评估协议"。这与格密码学论文"385 定理 Lean 核验"的方法论一脉相承，是 2026 年最值得投入的交叉方向之一。</p>
+    </div>
+
+    <div class="trend">
+      <h3><span class="tnum">T3</span>安全评测从"单点问答"走向"对抗 + 跨语言"的分布评估</h3>
+      <p>微软的遗忘研究表明，宽松的单点测试会高估安全属性；Databricks 关于"重试改变排行榜"的发现则说明评测协议本身会系统性影响结论。评测方法学正成为独立的研究贡献——"解码预算、对抗提示、语言迁移、重试策略"都应被显式建模和报告，否则跨工作比较不可信。</p>
+    </div>
+
+    <div class="trend">
+      <h3><span class="tnum">T4</span>代码生成正在"吃掉"单模态模型的部分职能</h3>
+      <p>Simon Willison 等人提出一个反直觉判断：在很多场景下，让语言模型通过<b>生成代码</b>（HTML/SVG/3D）来产出视觉内容，已比专用图像模型更实用、更可校验——几 MB 的代码即可承载可交互的"世界"。这与文心 Unlimited SVG"用可渲染代码作为监督目标"的思路相互印证，提示多模态研究需重新审视"每种模态都要单独训一个模型"的默认假设。</p>
+    </div>
+
+    <div class="trend">
+      <h3><span class="tnum">T5</span>前沿实验室主动"为研发控速"，安全研究资源上升</h3>
+      <p>Anthropic 宣布将下一代模型预训练推迟至少六周，并把逾百名技术人员从能力研发调往安全与对齐项目；OpenAI 同期呼吁为超级智能设定相对人类的智能上限。无论最终成效如何，这一姿态本身会改变研究方向：对齐、可解释性、行为监控与"研发节奏治理"获得的相对资源正在上升，值得作为 2027 年选题的重要背景变量。</p>
+    </div>
+  </section>
+
+  <!-- ================= 5. 参考文献 ================= -->
+  <section id="refs">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">参考文献</h2>
+      <span class="sec-title-en">REFERENCES</span>
+    </div>
+    <div class="refs">
+      <ol>
+        <li><span class="rsrc">[量子位]</span> 密码学突发大地震！Claude 内部模型连发 4 篇论文，385 个定理全部通过 Lean 验证. <a href="https://www.qbitai.com/2026/12/514115.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/514115.html</a></li>
+        <li><span class="rsrc">[爱范儿]</span> 突发！Claude 连发 4 篇密码学论文，揭秘「互联网差点熔化」的 48 小时. <a href="https://www.ifanr.com/1696846" target="_blank" rel="noopener">https://www.ifanr.com/1696846</a></li>
+        <li><span class="rsrc">[The Cloudflare Blog]</span> Post-quantum cryptography is still safe. <a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank" rel="noopener">https://blog.cloudflare.com/pq-is-still-safe/</a></li>
+        <li><span class="rsrc">[腾讯科技]</span> Anthropic 带来可解释性突破，OpenAI 新报告引发新一轮 RSI 恐慌｜AI 领域一周观察 w48. <a href="https://mp.weixin.qq.com/s?__biz=Mjc1NjM3MjY2MA==&mid=2691574561&idx=1&sn=7323222b6e5d06f8262a8cc663073e4b" target="_blank" rel="noopener">https://mp.weixin.qq.com/s?__biz=Mjc1NjM3MjY2MA==&amp;mid=2691574561</a></li>
+        <li><span class="rsrc">[Microsoft Research Blog]</span> Forgotten, or just hidden? Stress testing how AI models unlearn. <a href="https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/" target="_blank" rel="noopener">https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/</a></li>
+        <li><span class="rsrc">[Google Developers Blog]</span> Benchmarking MoE Training on Ironwood, Part 1: Scaling to 8K Chips. <a href="https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/" target="_blank" rel="noopener">https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/</a></li>
+        <li><span class="rsrc">[Latent.Space]</span> Your Brain Is Not RAM: Your Personality Is In the Wetware — Viren Jain, Google Research. <a href="https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/" target="_blank" rel="noopener">https://latent.space/p/your_brain_is_not_ram_...viren_jain_google_research/</a></li>
+        <li><span class="rsrc">[小米技术]</span> 会指，才看得清：小米开源多模态模型 Xiaomi-Lens-0. <a href="https://mp.weixin.qq.com/s?__biz=MzUxMDQxMDMyNg==&mid=2247520924&idx=1&sn=7438823ba0f24bb2e6ce606d08618b04" target="_blank" rel="noopener">https://mp.weixin.qq.com/s?__biz=MzUxMDQxMDMyNg==&amp;mid=2247520924</a></li>
+        <li><span class="rsrc">[Founder Park]</span> 独家｜4 个月，Telos 发布首款全模态全双工模型，全面 SOTA、超越 GPT-Live. <a href="https://mp.weixin.qq.com/s?__biz=MzY5ODQwMTkxNA==&mid=2247517862&idx=1&sn=3966751e92063e1f76afd55306dea8a3" target="_blank" rel="noopener">https://mp.weixin.qq.com/s?__biz=MzY5ODQwMTkxNA==&amp;mid=2247517862</a></li>
+        <li><span class="rsrc">[Databricks]</span> One Attempt Isn't Enough: Letting Coding Agents Try Again Changes the Leaderboard. <a href="https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard" target="_blank" rel="noopener">https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard</a></li>
+        <li><span class="rsrc">[The GitHub Blog]</span> More agents, fewer blind spots: Inside GitHub Copilot code review. <a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/" target="_blank" rel="noopener">https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/</a></li>
+        <li><span class="rsrc">[Hugging Face - Blog]</span> Introducing Olmicro: Small, efficient hybrid models built in the open. <a href="https://huggingface.co/blog/allenai/olmicro" target="_blank" rel="noopener">https://huggingface.co/blog/allenai/olmicro</a></li>
+        <li><span class="rsrc">[Hugging Face - Blog]</span> Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion. <a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener">https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</a></li>
+        <li><span class="rsrc">[Hugging Face - Blog]</span> AutoFA: Towards Targeted AI Improvement（NVIDIA）. <a href="https://huggingface.co/blog/nvidia/autofa" target="_blank" rel="noopener">https://huggingface.co/blog/nvidia/autofa</a></li>
+        <li><span class="rsrc">[Hugging Face - Blog]</span> State of Open Source on Hugging Face: Fall 2026. <a href="https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026" target="_blank" rel="noopener">https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026</a></li>
+        <li><span class="rsrc">[小互(@imxiaohu)]</span> 百度文心多模态团队发布一个专门的 SVG 模型：文心 Unlimited SVG. <a href="https://x.com/xiaohu/status/2127640519992037853" target="_blank" rel="noopener">https://x.com/xiaohu/status/2127640519992037853</a></li>
+        <li><span class="rsrc">[袋鼠帝AI客栈]</span> 中国电信悄悄干了一件大事！这下不怕卡脖子了～（Xing4.1-Preview）. <a href="https://mp.weixin.qq.com/s?__biz=MzkwMzE4NjU5NA==&mid=2247523104&idx=1&sn=7124ee467c4edc92d18cd755176d9b14" target="_blank" rel="noopener">https://mp.weixin.qq.com/s?__biz=MzkwMzE4NjU5NA==&amp;mid=2247523104</a></li>
+        <li><span class="rsrc">[数据可视化 AntV]</span> AVA 4.0 发布：为 AI Agent 构建确定性的数据分析底座. <a href="https://mp.weixin.qq.com/s?__biz=Mzg3NTU4OTc3OA==&mid=2247501741&idx=1&sn=f5cce02f366a004ee580ac8a9b7a2555" target="_blank" rel="noopener">https://mp.weixin.qq.com/s?__biz=Mzg3NTU4OTc3OA==&amp;mid=2247501741</a></li>
+        <li><span class="rsrc">[爱范儿]</span> Claude 连生图模型都没有，为什么能做出史上最牛 PPT（Simon Willison 代码生成插画论点）. <a href="https://www.ifanr.com/1696529" target="_blank" rel="noopener">https://www.ifanr.com/1696529</a></li>
+        <li><span class="rsrc">[爱范儿]</span> 刚刚，Claude 宣布推迟新模型训练，ChatGPT 也开始劝大家别卷了（Dario《We Must Pace the Frontier, Part 2》）. <a href="https://www.ifanr.com/1696778" target="_blank" rel="noopener">https://www.ifanr.com/1696778</a></li>
+        <li><span class="rsrc">[硅星人Pro]</span> AI 破解黎曼猜想后，提问成了人类最后的堡垒. <a href="https://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ==&mid=2247636002&idx=2&sn=163df4aaca87e76d976fe216d13240d6" target="_blank" rel="noopener">https://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ==&amp;mid=2247636002</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    科技日报 · 学术研究员版 · 2026-12-01<br>
+    基于 FreshRSS 24 小时聚合数据（178 条 / 424 个信源）自动筛选生成 · 内容仅供研究参考，引用请回溯原文
+  </footer>
+
+</div>
+</body>
+</html>
