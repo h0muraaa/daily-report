@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发者实践日报 · 2026-12-03</title>
+<style>
+  :root{
+    --bg:#0d1117;
+    --panel:#161b22;
+    --panel2:#1c2330;
+    --border:#30363d;
+    --text:#c9d1d9;
+    --muted:#8b949e;
+    --green:#3fb950;
+    --cyan:#39c5cf;
+    --yellow:#d29922;
+    --orange:#db6d28;
+    --purple:#bc8cff;
+    --blue:#58a6ff;
+    --pink:#f778ba;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,'Courier New',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--mono);font-size:15px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 64px;}
+  /* Header */
+  header{
+    border:1px solid var(--border);border-radius:10px;
+    background:linear-gradient(135deg,#161b22 0%,#1a2230 100%);
+    padding:26px 26px 22px;margin-bottom:28px;position:relative;overflow:hidden;
+  }
+  header::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--green),var(--cyan),var(--purple));
+  }
+  .prompt-line{color:var(--green);font-size:13px;margin-bottom:6px;}
+  .prompt-line .dollar{color:var(--muted);}
+  h1{margin:4px 0 10px;font-size:26px;color:#fff;letter-spacing:.5px;}
+  h1 .cursor{display:inline-block;width:11px;height:24px;background:var(--green);
+    vertical-align:-4px;margin-left:4px;animation:blink 1.1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;}
+  .meta span b{color:var(--cyan);font-weight:600;}
+  .badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;
+    border:1px solid var(--border);color:var(--cyan);background:rgba(57,197,207,.08);}
+
+  /* Section */
+  section{margin-bottom:34px;}
+  h2{
+    font-size:19px;color:#fff;margin:0 0 16px;padding-bottom:8px;
+    border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;
+  }
+  h2 .ico{color:var(--green);font-size:16px;}
+  h2 .num{color:var(--muted);font-size:13px;font-weight:400;}
+
+  /* News cards */
+  .card{
+    background:var(--panel);border:1px solid var(--border);border-radius:8px;
+    padding:16px 18px;margin-bottom:14px;transition:border-color .15s;
+  }
+  .card:hover{border-color:#3d4756;}
+  .card-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+  .card h3{margin:0;font-size:16px;color:#e6edf3;line-height:1.45;font-weight:600;}
+  .tag{font-size:11px;padding:1px 8px;border-radius:4px;white-space:nowrap;
+    border:1px solid;font-weight:600;letter-spacing:.3px;}
+  .t-lang{color:var(--purple);border-color:rgba(188,140,255,.4);background:rgba(188,140,255,.08);}
+  .t-db{color:var(--yellow);border-color:rgba(210,153,34,.4);background:rgba(210,153,34,.08);}
+  .t-tool{color:var(--cyan);border-color:rgba(57,197,207,.4);background:rgba(57,197,207,.08);}
+  .t-sec{color:var(--pink);border-color:rgba(247,120,186,.4);background:rgba(247,120,186,.08);}
+  .t-perf{color:var(--green);border-color:rgba(63,185,80,.4);background:rgba(63,185,80,.08);}
+  .t-fw{color:var(--blue);border-color:rgba(88,166,255,.4);background:rgba(88,166,255,.08);}
+  .card p{margin:0 0 10px;color:var(--text);}
+  .card p:last-child{margin-bottom:0;}
+  .src{font-size:12.5px;color:var(--muted);}
+  .src a{color:var(--blue);text-decoration:none;}
+  .src a:hover{text-decoration:underline;}
+  code{
+    font-family:var(--mono);background:#21262d;color:var(--orange);
+    padding:1px 6px;border-radius:4px;font-size:13px;border:1px solid var(--border);
+  }
+  ul.inline{margin:6px 0 10px;padding-left:20px;color:var(--text);}
+  ul.inline li{margin-bottom:5px;}
+
+  /* Code block */
+  pre{
+    background:#0a0e14;border:1px solid var(--border);border-left:3px solid var(--green);
+    border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:13px;
+    color:#adbac7;margin:10px 0;line-height:1.6;
+  }
+  pre .c{color:#6a737d;}
+  pre .k{color:var(--purple);}
+  pre .s{color:#a5d6a7;}
+  pre .n{color:var(--orange);}
+
+  /* Deep dive panel */
+  .deep{
+    background:var(--panel2);border:1px solid var(--border);border-radius:8px;
+    padding:20px 22px;margin-bottom:16px;position:relative;
+  }
+  .deep::before{
+    content:attr(data-label);position:absolute;top:-11px;left:16px;
+    background:var(--panel2);padding:1px 10px;font-size:12px;color:var(--green);
+    border:1px solid var(--border);border-radius:20px;letter-spacing:.5px;
+  }
+  .deep h3{margin:6px 0 12px;font-size:17px;color:#e6edf3;}
+  .deep p{margin:0 0 10px;}
+  .deep .callout{
+    border-left:3px solid var(--yellow);background:rgba(210,153,34,.07);
+    padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:13.5px;
+  }
+  .deep .callout b{color:var(--yellow);}
+
+  /* Tool grid */
+  .tool-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  .tool{
+    background:var(--panel);border:1px solid var(--border);border-radius:8px;
+    padding:15px 18px;
+  }
+  .tool-name{font-size:15.5px;color:#e6edf3;font-weight:600;margin-bottom:4px;}
+  .tool-name .ver{color:var(--green);font-size:13px;}
+  .tool p{margin:0 0 8px;}
+  .tool .why{color:var(--cyan);font-size:13px;}
+
+  /* Practice */
+  .practice{
+    background:var(--panel);border:1px solid var(--border);border-radius:8px;
+    padding:16px 18px;margin-bottom:14px;
+  }
+  .practice .step-no{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:50%;background:var(--green);color:#0d1117;
+    font-size:12px;font-weight:700;margin-right:8px;
+  }
+  .practice h3{display:inline;font-size:15.5px;color:#e6edf3;}
+  .checklist{margin:10px 0 0;padding-left:6px;list-style:none;}
+  .checklist li{margin-bottom:6px;padding-left:22px;position:relative;}
+  .checklist li::before{content:"›";position:absolute;left:6px;color:var(--green);font-weight:700;}
+
+  /* Footer sources */
+  .sources{
+    border:1px solid var(--border);border-radius:8px;background:var(--panel);
+    padding:20px 22px;
+  }
+  .sources h2{border:none;margin-bottom:12px;}
+  .sources ol{margin:0;padding-left:22px;color:var(--muted);font-size:13.5px;}
+  .sources ol li{margin-bottom:7px;line-height:1.6;}
+  .sources a{color:var(--blue);text-decoration:none;}
+  .sources a:hover{text-decoration:underline;}
+  .sources .feed{color:var(--cyan);}
+
+  footer.end{text-align:center;color:#484f58;font-size:12px;margin-top:30px;}
+
+  @media(max-width:600px){
+    h1{font-size:21px;}
+    .wrap{padding:20px 14px 44px;}
+    .card h3{font-size:15px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="prompt-line"><span class="dollar">$</span> tech-daily --role developer_practice --date 2026-12-03</div>
+    <h1>开发者实践日报<span class="cursor"></span></h1>
+    <div class="meta">
+      <span>数据窗口 <b>2026-12-02 19:06 → 12-03 19:06</b></span>
+      <span>筛选源 <b>544 篇 / 424 源</b></span>
+      <span class="badge">面向：程序员 · 工程师</span>
+    </div>
+  </header>
+
+  <!-- ============ 1. 今日技术热榜 ============ -->
+  <section>
+    <h2><span class="ico">▹</span> 今日技术热榜 <span class="num">// 8 条值得动手的信号</span></h2>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="tag t-tool">IDE</span>
+        <h3>Google Antigravity 进驻 Eclipse：自主 Gemini Agent 直接进企业工作区</h3>
+      </div>
+      <p>Google 把 Antigravity 的自主 Gemini Agent 搬进了 Eclipse，现可在 Eclipse Marketplace 一键安装。扩展与 Compare editor、终端命令缓冲等原生功能集成，覆盖 <b>Java、C/C++ 与云后端工作流</b>，支持智能体编排和后台沙箱运行，同时保留严格的 workspace trust 控制并保护未提交改动。对企业里还停留在 Eclipse 的 Java/嵌入式团队来说，这是一条不必更换 IDE 就能接入 agent orchestration 的低迁移成本路径。</p>
+      <div class="src">📎 来源：<a href="https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/" target="_blank" rel="noopener">Google Developers Blog · Bringing Google Antigravity to Your Eclipse IDE</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="tag t-fw">API</span>
+        <h3>Gemini API 支持「会话中指令更新」：换 system prompt 不再击穿缓存</h3>
+      </div>
+      <p>Gemini API 新增会话中指令更新能力：可以在对话进行时替换 <b>system instructions 与工具集合</b>，并<b>保留 prompt cache</b>。过去改系统提示往往让前缀缓存失效、成本与延迟骤增；现在可以按对话阶段动态收窄工具权限或切换角色，而无需重算前缀。对多阶段 agent、需要中途调整工具集的应用，这是直接省钱又降首字延迟的能力。</p>
+      <div class="src">📎 来源：<a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">The Keyword · Introducing mid-conversation instructions in the Gemini API</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="tag t-lang">JVM</span>
+        <h3>Spring AI Agent 发布：JetBrains 与 Spring 联手，Koog 思路延续</h3>
+      </div>
+      <p>Spring 团队与 JetBrains 战略合作，发布实验性项目 <b>Spring AI Agent</b>，用于在 Spring Boot 应用内构建可靠的 AI Agent，其设计原则承自 JetBrains 的开源 Agent 框架 Koog。核心由 Spring 团队维护，JetBrains 负责 Kotlin 体验（惯用 Kotlin DSL 与专门文档）。项目目前在 <code>spring-projects-experimental/spring-ai-agent</code> 孵化，计划 <b>2027 年 5 月随 Spring AI 3.0 合入</b>。JVM 团队做 Agent 终于有了官方 Spring 路径，Koog 用户也有了明确的迁移归宿。</p>
+      <div class="src">📎 来源：<a href="https://blog.jetbrains.com/kotlin/2026/12/spring-ai-agent-for-java-and-kotlin-the-next-step-in-the-jetbrains-spring-partnership/" target="_blank" rel="noopener">The JetBrains Blog · Spring AI Agent for Java and Kotlin</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="tag t-perf">云原生</span>
+        <h3>GKE 自助扩容到 5000 节点：5 分钟内完成，无需工单</h3>
+      </div>
+      <p>GKE 现在允许把集群<b>自助扩容到 5000 节点，且 5 分钟内完成</b>，不再需要提交支持工单。历史上达到这种规模要开票、让 GKE 工程团队手动覆盖默认配置和隐藏开关，企业里几十个集群同时运维时严重影响迭代节奏。对 HPC、大规模批处理这类朝峰型负载尤其关键——早上从最小基线瞬间拉满成为常规操作。</p>
+      <div class="src">📎 来源：<a href="https://cloud.google.com/blog/products/containers-kubernetes/fast-self-service-gke-scaling-to-5000-nodes/" target="_blank" rel="noopener">Cloud Blog · Announcing GKE self-service scaling to 5,000 nodes</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="tag t-db">数据库</span>
+        <h3>AlloyDB ScaNN：在 PostgreSQL 里给向量索引自动压缩内存</h3>
+      </div>
+      <p>AlloyDB 的 ScaNN 索引把 Google Research 的 ANN 检索直接搬进 PostgreSQL，并在<b>建索引时内置向量压缩</b>（降维 + 量化），直接基于原始 embedding 构建、索引内部用紧凑表示。结果是无需额外预处理管道、也不必为内存扩容，还能与原生 BM25 全文索引组合做混合检索。对在 Postgres 上跑 RAG、又被向量索引内存吃紧的团队，这是兼顾召回率与成本的实用升级。</p>
+      <div class="src">📎 来源：<a href="https://cloud.google.com/blog/products/databases/alloydb-scann-index-automatic-vector-compression/" target="_blank" rel="noopener">Cloud Blog · Flattening PostgreSQL vector index memory with AlloyDB ScaNN</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="tag t-perf">CI/CD</span>
+        <h3>Vercel 构建初始化最多快 14s：缓存恢复从秒级降到毫秒级</h3>
+      </div>
+      <p>Vercel 把最慢的构建缓存恢复从「秒级」压到「毫秒级」：构建初始化阶段全套餐平均快 <b>2.3s</b>、P90 快 <b>6.5s</b>，P99 最大提升 <b>14s</b>，且缓存越大收益越高。两个实测例子：小型 Python 后端初始化快约 35%（缓存恢复 1.3s→3ms），大型 Next.js 文档站快约 30%（8.6s→8ms）。对缓存体积大的 monorepo、文档站，这类「零代码改动」的平台层提速最划算。</p>
+      <div class="src">📎 来源：<a href="https://vercel.com/changelog/builds-now-initialize-up-to-14s-faster" target="_blank" rel="noopener">Vercel News · Builds now initialize up to 14s faster</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="tag t-sec">安全</span>
+        <h3>Cloudflare 宣布 2027 年全面后量子：十年 PQC 迁移进入收尾</h3>
+      </div>
+      <p>Cloudflare 公布 Project Quantum Leap，计划 <b>2027 年实现全面后量子（post-quantum）</b>。博文回顾了十年历程：2017 年开源 PQ 代码、七年前与 Google 实验后量子 TLS、四年前客户可选用、三年前全量免费开放。结合近期亚马逊、苹果、微软、OpenAI 等巨头联合呼吁升级密码体系，后量子迁移已从「研究话题」进入「工程排期」，直接牵涉 TLS、证书链与密钥管理。做长周期系统的团队应把它列入架构风险清单。</p>
+      <div class="src">📎 来源：<a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener">The Cloudflare Blog · Project Quantum Leap</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="tag t-sec">安全</span>
+        <h3>Mistral 全量上线输出水印与检测：文本/文件都能验真</h3>
+      </div>
+      <p>Mistral 在其产品与推理层全面开放输出标记与检测：<b>Vibe 默认开启标记</b>，Studio 与 API 交由开发者控制，并提供 <code>mistral.ai/verify</code> 校验一段文本或文件是否由 AI 生成。方案由两层互补机制构成——不可感知的统计水印 + 检测器。对需要区分 AI 生成内容、做合规留痕或防滥用的产品，这是可以直接接入的溯源能力，而不是自建一套检测模型。</p>
+      <div class="src">📎 来源：<a href="https://x.com/MistralAI/status/2128416994567348586" target="_blank" rel="noopener">Mistral AI(@MistralAI) · Output marking and detection</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 深度技术解读 ============ -->
+  <section>
+    <h2><span class="ico">▹</span> 深度技术解读 <span class="num">// 2 个值得读源码/复盘的话题</span></h2>
+
+    <div class="deep" data-label="DEEP DIVE 01 · AI 代码评审">
+      <h3>Claude Code 团队怎么审 AI 写的代码：把验证左移，PR 翻倍而回滚降 40%</h3>
+      <p>随着 AI Agent 越来越多参与代码库开发，Anthropic 公开了 Claude Code 团队的评审流程。<b>从 6 月到 9 月，仓库合并的 PR 数量翻了一倍以上，而需要 revert 的变更比例反而下降了 40% 以上</b>。关键转变不是「审得更认真」，而是把大部分验证<b>左移到开发流程早期</b>——不再主要依赖传统逐行人工评审。</p>
+      <p>具体做法是三层叠加：第一层，<b>创建 PR 之前</b>，Claude 会先跑测试、构建和 Linter（多层自动化验证）；第二层，由<b>另一个独立的 Agent 在全新上下文中</b>做 AI 辅助代码评审，避免与生成代码的上下文耦合；第三层，按<b>风险等级</b>决定哪些变更需要人工审批。整套流程的目标是减少人工评审时间，同时避免回归与生产事故随代码量一起膨胀。</p>
+      <div class="callout"><b>可复用经验：</b>AI 生成代码量大时，评审瓶颈要从「人看得快不快」转为「机器能不能在 PR 之前拦住问题」。把测试/构建/Lint 前置 + 独立上下文的二次评审 + 风险分级人工门禁组合起来，比单纯加人手更能同时提吞吐、降回滚。</div>
+      <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651298550&idx=1&sn=0ff341f5f6791caa7dcb8375e725f05e" target="_blank" rel="noopener">InfoQ · Anthropic 详解 Claude Code 如何利用 AI 实现代码评审自动化</a></div>
+    </div>
+
+    <div class="deep" data-label="DEEP DIVE 02 · LLM 推理">
+      <h3>小红书 Nebula：把「位置无关缓存」做成集群级一等公民，TTFT 中位降 61%</h3>
+      <p>RAG 与 Agent 请求会把检索文档、工具返回、记忆文件等片段拼进同一个 prompt，长上下文让 <b>prefill</b> 成为显著开销，首 token 延迟（TTFT）随之成为交互瓶颈。<b>位置无关缓存（Position-Independent Caching, PIC）</b> 允许重复片段在不同前缀下复用，但现有 PIC 基本局限在单个 worker 内；分布式 KV 缓存虽能跨节点共享，却仍依赖严格前缀匹配。</p>
+      <p>小红书联合上海交大、北大提出 <b>Nebula</b>：把 PIC 片段当作集群级缓存管理与计算调度的第一公民，实现<b>跨 worker 的片段复用</b>与<b>冷片段并行 prefill</b>。在 4 个模型、4 个真实 RAG/Agent 负载上，相比 Local-PIC + Dynamo，<b>中位 TTFT 平均降低 61.4%</b>；相比只用前缀缓存的 SGLang + Dynamo，<b>额外回收了 76.1% 原本无法被前缀缓存命中的输入 token</b>。代码已开源（redai-studio/Nebula），论文 arXiv:2611.09474。</p>
+      <div class="callout"><b>工程师视角：</b>如果你在做 RAG/Agent 推理服务，优化增量已经不只是「加前缀缓存」——片段级复用 + 分布式调度能吃掉前缀缓存命中不了的那部分。评估推理栈时，可把「非前缀 token 回收率」作为新的成本指标。</div>
+      <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=Mzg4OTc2MzczNg==&mid=2247497296&idx=1&sn=9eadfba445533f35e3156b215bbdc2f4" target="_blank" rel="noopener">小红书技术REDtech · 回收 76% 前缀未命中 Token：分布式 PIC 开源</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 工具推荐 ============ -->
+  <section>
+    <h2><span class="ico">▹</span> 工具推荐 <span class="num">// 上手即可用</span></h2>
+    <div class="tool-grid">
+
+      <div class="tool">
+        <div class="tool-name">Mole — AI 编码工具的「磁盘清道夫」</div>
+        <p>Claude Code、Codex、Cursor 会在本机留下大量垃圾：已删除项目的聊天记录、旧 CLI 构建、缓存、变更早已合并的 worktree、指向已卸载程序的 MCP 条目。Mole（Mac + Windows）一次扫描按「删除风险」排序，Caches/旧构建默认勾选，聊天记录可选并可按工具设保留窗口，全部进回收站。Mac 端还覆盖 worktree（仅当 git 证明其无内容时才列出）、30 天未用的 CLI、损坏的 hook/MCP 条目。</p>
+        <div class="why">为什么值得：AI 编码越频繁，这些隐性残留越多；扫描与清理集中在一处，避免手动翻目录。</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">pstack — 给 Agent 一个可判定的「完成标准」</div>
+        <p>核心思路是傻瓜式的：给 Agent 明确目标 + 可验证的验收标准，让它自己验证工作是否达标，入口只有一个 <code>/poteto-mode</code>，无需记一堆 playbook。作者建议配合 <code>/grill-me</code>，在任务开始前通过反复提问把模糊想法压成清晰计划，再交给 pstack 执行。</p>
+        <div class="why">适合谁：用 Agent 做多步任务、却常因「done 条件」模糊而反复返工的人。把 done 条件写细，效果提升最明显。</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Agent Harness Engineering — 吴恩达免费短课</div>
+        <p>DeepLearning.AI 上线约 1 小时的免费短课，由吴恩达与 Rohit Prasad 联合讲授，配套以 MIT 协议开源的 <b>OpenWorker Harness SDK</b>。课程把 Agent Harness 定义为「包在 LLM 外面的那层代码」：程序反复调用模型，让模型决定下一步是调工具、执行动作还是回消息。案例用一个「整理 Downloads 文件夹」的任务，从一句提示词搭出可运行版本，再逐步补上护栏与记忆。</p>
+        <div class="why">适合谁：想系统理解长时运行 Agent 必备的<b>记忆/上下文压缩、护栏、审批、凭证隔离、沙箱</b>等工程要素的开发者。</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Firecrawl 文件解析 <span class="ver">agent 专用</span></div>
+        <p>宣称 Agent 读取任意文件可在 <b>5ms 内完成</b>：基于 Rust 的解析器比开源替代快约 <b>100×</b>，平均每份 PDF 成本低约 <b>42×</b>，支持 PDF、Word、Excel 与幻灯片，并以插件形式接入任意 harness。</p>
+        <div class="why">适合谁：需要让 Agent 快速吞吐大量文档、又对解析延迟/成本敏感的检索或 RAG 管道。</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">MedGemma 2 <span class="ver">on Ollama</span></div>
+        <p>Google DeepMind 基于 Gemma 4 的多模态开源医疗模型，现可直接在 Ollama 本地运行：<b>4B 面向端侧/移动，26B MoE 面向本地服务器与私有云</b>，<code>ollama run medgemma2</code> 即可。定位是辅助真实临床工作流开发，支持在有临床监督下引用可核验的诊疗指南。</p>
+        <div class="why">注意点：医疗场景适用，任何面向真实患者的功能仍需合规与临床监督；本地运行便于数据不出内网。</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">PaddleOCR-VL-1.8 — 文档解析更强更省</div>
+        <p>百度开源的文档解析模型升级到 1.8：更高精度、更快推理、更广语言覆盖；0.9B 的小模型在四项文档解析评测中拿到第一（社区称）。对需要把扫描件、表格、PDF 转成结构化内容的流水线，是一个轻量且可自托管的候选。</p>
+        <div class="why">适合谁：构建文档 RAG / 票据识别、又不想依赖大模型昂贵与不可控的团队。</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 4. 实践指南 ============ -->
+  <section>
+    <h2><span class="ico">▹</span> 实践指南 <span class="num">// 可直接落地</span></h2>
+
+    <div class="practice">
+      <span class="step-no">1</span><h3>让 Claude「学会品味」：宽批注 + 两个可量化指标</h3>
+      <p>Anthropic 负责 Claude 发布的 Dan Fein 把反复出现的修改意见沉淀为可验证的 Skill，思路类似鲁本斯画室：助手画大部分，老师只补面孔与收尾。落地要点：</p>
+      <ul class="checklist">
+        <li><b>宽批注（neighbor fixing）</b>：不要只标「这个单元格内边距不对」，改成「请把所有单元格内边距都修一下」，并补一句原因，让 Claude 把同类问题一并改掉。</li>
+        <li><b>两个指标跟踪</b>：<code>rounds-to-approval</code>（几轮才签字）与 <code>nits-per-round</code>（每轮改多少处），用数字观察 Claude 是否越来越像你。</li>
+        <li><b>沉淀为原则而非规则</b>：让 Claude 回看同一 Project 的历史线程，跳过一次性意见，把跨任务重复的批注归纳成一两句「你想要的风格」；若是固定规则则直接写入 Memory，最后用盲测验证。</li>
+      </ul>
+      <div class="src">📎 来源：<a href="https://x.com/shao__meng/status/2128393948716757441" target="_blank" rel="noopener">meng shao(@shao__meng) · 用一条提示词让 Claude 从批注里学会品味</a></div>
+    </div>
+
+    <div class="practice">
+      <span class="step-no">2</span><h3>长任务别用「请求-响应」：用 Durable Execution 建模工作流</h3>
+      <p>多数应用起手都是「客户端请求 → 服务端干活 → 返回」。但导出大文件要几分钟、开户流程要跨多个服务，这类长生命周期过程<b>必须在 HTTP 连接关闭、甚至处理它的服务器重启后继续</b>。ByteByteGo 的文章建议把这类流程显式建模为 workflow + durable execution：每个步骤是可持久化、可重放的状态，而不是寄存在一次请求的内存里。对 AI Agent 工具链同样适用——把长时任务拆成可恢复的步骤，是「不丢进度、可审计、可重试」的前提。</p>
+      <div class="src">📎 来源：<a href="https://blog.bytebytego.com/p/workflows-and-durable-execution-beyond" target="_blank" rel="noopener">ByteByteGo Newsletter · Workflows and Durable Execution: Beyond Request-Response</a></div>
+    </div>
+
+    <div class="practice">
+      <span class="step-no">3</span><h3>RCA Agent 评测集：把真实故障做成「可重复的题」</h3>
+      <p>阿里技术的实践指出一个常见困境：给 RCA Agent 接工具、改提示词、换模型后，「这次改动到底让故障研判变好了吗？」很难回答——接口调通、单测通过都不等于判断变准。他们的做法是把真实故障沉淀为可重复运行的案例，让不同模型/提示词/工具/版本在相同条件下对比。关键取舍包括：从明确评测目标出发、区分「症状与原因」、以及<b>校准 Judge</b>。文章同时提醒：交给 coding agent 干活时，若没有明确优化目标和测试场景，它会难以自我迭代、陷入 Human-In-The-Loop 循环。</p>
+      <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA==&mid=2247512998&idx=1&sn=cae5a3f85d54b8d7b6d8cbefa14e3eae" target="_blank" rel="noopener">阿里技术 · 如何为 RCA Agent 构建高质量评测集</a></div>
+    </div>
+
+    <div class="practice">
+      <span class="step-no">4</span><h3>AI 测试自动化别只看通过率：PRISM 三个维度打分</h3>
+      <p>InfoQ 介绍的 PRISM 把 AI 测试自动化拆成三维评估，而不是单一的 pass rate：<b>reliability</b>（时序是否稳定）、<b>perception</b>（是否操作了正确的控件）、<b>intent</b>（判定结论是否匹配真实结果）。2026 Q4 的评测中，<b>六套 AI 系统在 reliability 上都追平或超过 Playwright，但没有一个做到完美 perception，intent 是所有工具里最弱的一环</b>。作者还强调「False Heals」（错误却被标记为修复）需要单独上报，否则通过率会掩盖真实缺陷。评估 AI 测试工具时，建议按这三轴自建用例，而非只看它「过了多少」。</p>
+      <div class="src">📎 来源：<a href="https://www.infoq.com/articles/scoring-ai-test-automation/" target="_blank" rel="noopener">InfoQ · Beyond Pass Rate: Scoring AI Test Automation on Reliability, Perception, and Intent</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. 参考链接汇总 ============ -->
+  <section class="sources">
+    <h2><span class="ico">▹</span> 参考链接汇总</h2>
+    <ol>
+      <li><span class="feed">Google Developers Blog</span> — <a href="https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/" target="_blank" rel="noopener">Bringing Google Antigravity to Your Eclipse IDE!</a></li>
+      <li><span class="feed">The Keyword</span> — <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">Introducing mid-conversation instructions in the Gemini API</a></li>
+      <li><span class="feed">The JetBrains Blog</span> — <a href="https://blog.jetbrains.com/kotlin/2026/12/spring-ai-agent-for-java-and-kotlin-the-next-step-in-the-jetbrains-spring-partnership/" target="_blank" rel="noopener">Spring AI Agent for Java and Kotlin</a></li>
+      <li><span class="feed">Cloud Blog</span> — <a href="https://cloud.google.com/blog/products/containers-kubernetes/fast-self-service-gke-scaling-to-5000-nodes/" target="_blank" rel="noopener">Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less</a></li>
+      <li><span class="feed">Cloud Blog</span> — <a href="https://cloud.google.com/blog/products/databases/alloydb-scann-index-automatic-vector-compression/" target="_blank" rel="noopener">Flattening PostgreSQL vector index memory with AlloyDB ScaNN</a></li>
+      <li><span class="feed">Vercel News</span> — <a href="https://vercel.com/changelog/builds-now-initialize-up-to-14s-faster" target="_blank" rel="noopener">Builds now initialize up to 14s faster</a></li>
+      <li><span class="feed">The Cloudflare Blog</span> — <a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener">Project Quantum Leap: Cloudflare will be fully post-quantum in 2027</a></li>
+      <li><span class="feed">Mistral AI(@MistralAI)</span> — <a href="https://x.com/MistralAI/status/2128416994567348586" target="_blank" rel="noopener">Output marking and detection across products and the inference layer</a></li>
+      <li><span class="feed">InfoQ</span> — <a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651298550&idx=1&sn=0ff341f5f6791caa7dcb8375e725f05e" target="_blank" rel="noopener">Anthropic 详解 Claude Code 如何利用 AI 实现代码评审自动化</a></li>
+      <li><span class="feed">小红书技术REDtech</span> — <a href="https://mp.weixin.qq.com/s?__biz=Mzg4OTc2MzczNg==&mid=2247497296&idx=1&sn=9eadfba445533f35e3156b215bbdc2f4" target="_blank" rel="noopener">回收 76% 前缀未命中 Token：小红书开源分布式 PIC</a></li>
+      <li><span class="feed">Tw93(@HiTw93)</span> — <a href="https://x.com/HiTw93/status/2128490247545594238" target="_blank" rel="noopener">Mole：清理 Claude Code / Codex / Cursor 的本机残留</a></li>
+      <li><span class="feed">Viking(@vikingmute)</span> — <a href="https://x.com/vikingmute/status/2128468839608541411" target="_blank" rel="noopener">pstack：给 Agent 可判定的验收标准</a></li>
+      <li><span class="feed">meng shao(@shao__meng)</span> — <a href="https://x.com/shao__meng/status/2128398670156673493" target="_blank" rel="noopener">吴恩达 & Rohit Prasad 的免费课「Agent Harness Engineering」</a></li>
+      <li><span class="feed">Firecrawl(@firecrawl_dev)</span> — <a href="https://x.com/firecrawl/status/2128537034008461805" target="_blank" rel="noopener">Introducing the fastest file parsing for agents</a></li>
+      <li><span class="feed">ollama(@ollama)</span> — <a href="https://x.com/ollama/status/2128541447783845916" target="_blank" rel="noopener">MedGemma 2 现可在 Ollama 本地运行</a></li>
+      <li><span class="feed">AK(@_akhaliq)</span> — <a href="https://x.com/_akhaliq/status/2128406211007770772" target="_blank" rel="noopener">PaddleOCR-VL-1.8：文档解析更高精度、更快推理</a></li>
+      <li><span class="feed">meng shao(@shao__meng)</span> — <a href="https://x.com/shao__meng/status/2128393948716757441" target="_blank" rel="noopener">用一条提示词让 Claude 从日常批注里学会品味</a></li>
+      <li><span class="feed">ByteByteGo Newsletter</span> — <a href="https://blog.bytebytego.com/p/workflows-and-durable-execution-beyond" target="_blank" rel="noopener">Workflows and Durable Execution: Beyond Request-Response</a></li>
+      <li><span class="feed">阿里技术</span> — <a href="https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA==&mid=2247512998&idx=1&sn=cae5a3f85d54b8d7b6d8cbefa14e3eae" target="_blank" rel="noopener">如何为 RCA Agent 构建高质量评测集？——来自真实故障的实践与取舍</a></li>
+      <li><span class="feed">InfoQ</span> — <a href="https://www.infoq.com/articles/scoring-ai-test-automation/" target="_blank" rel="noopener">Beyond Pass Rate: Scoring AI Test Automation on Reliability, Perception, and Intent</a></li>
+    </ol>
+  </section>
+
+  <footer class="end">
+    // generated by tech-daily-generator · role=developer_practice · build 2026-12-03
+  </footer>
+
+</div>
+</body>
+</html>
