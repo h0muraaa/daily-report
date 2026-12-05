@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科技日报 · 开发者实践版 · 2026-12-05</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-alt: #161b22;
+    --bg-code: #1e242c;
+    --panel: #12171e;
+    --border: #2d333b;
+    --text: #c9d1d9;
+    --text-dim: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #d29922;
+    --accent4: #bc8cff;
+    --danger: #f85149;
+    --mono: "SFMono-Regular", "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  header.hero {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 60%, #1a2233 100%);
+    padding: 28px 30px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::before {
+    content: "$ developer_practice --date 2026-12-05";
+    display: block;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent2);
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #f0f6fc;
+    font-family: var(--mono);
+  }
+  header.hero .sub {
+    color: var(--text-dim);
+    font-size: 13.5px;
+    font-family: var(--mono);
+  }
+  header.hero .badges { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    background: rgba(88,166,255,0.06);
+  }
+
+  section { margin-bottom: 38px; }
+  section h2 {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: #f0f6fc;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+    margin: 0 0 18px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  section h2 .num { color: var(--accent); font-size: 13px; opacity: 0.8; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    transition: border-color .15s ease;
+  }
+  .card:hover { border-color: #3d4550; }
+  .card .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-dim);
+  }
+  .idx {
+    color: var(--accent2);
+    font-weight: 700;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(88,166,255,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(88,166,255,0.25);
+  }
+  .tag.green { background: rgba(63,185,80,0.12); color: var(--accent2); border-color: rgba(63,185,80,0.25); }
+  .tag.amber { background: rgba(210,153,34,0.12); color: var(--accent3); border-color: rgba(210,153,34,0.25); }
+  .tag.purple { background: rgba(188,140,255,0.12); color: var(--accent4); border-color: rgba(188,140,255,0.25); }
+
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 16.5px;
+    line-height: 1.45;
+    color: #e6edf3;
+    font-weight: 700;
+  }
+  .card p { margin: 0 0 10px; color: var(--text); }
+  .card p:last-of-type { margin-bottom: 6px; }
+  .card .why {
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+  .card .why strong { color: var(--accent3); font-weight: 600; }
+
+  .src {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(88,166,255,0.4);
+  }
+  .src:hover { color: #79c0ff; border-bottom-style: solid; }
+  .src::before { content: "📎 "; }
+
+  code {
+    font-family: var(--mono);
+    background: var(--bg-code);
+    padding: 1.5px 6px;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #ffa657;
+  }
+  pre {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 10px 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #c9d1d9;
+  }
+  pre .c { color: #6e7681; }
+  pre .k { color: #ff7b72; }
+  pre .s { color: #a5d6ff; }
+
+  .deep {
+    border-left: 3px solid var(--accent4);
+  }
+  .deep h3 { color: #d2b9ff; }
+
+  .tool-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .tool-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .tool-icon {
+    font-family: var(--mono);
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+  }
+  .tool-body h4 { margin: 0 0 6px; font-size: 15.5px; color: #e6edf3; }
+  .tool-body p { margin: 0 0 8px; font-size: 14px; color: var(--text); }
+  .tool-body p:last-child { margin-bottom: 0; }
+
+  .guide {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .guide h3 { margin: 0 0 10px; font-size: 16px; color: #e6edf3; }
+  .guide ol, .guide ul { margin: 8px 0 10px; padding-left: 22px; }
+  .guide li { margin-bottom: 6px; }
+  .guide .lead { color: var(--text-dim); font-size: 14px; margin-bottom: 8px; }
+
+  .sources {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .sources ol { margin: 0; padding-left: 20px; }
+  .sources li {
+    margin-bottom: 9px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .sources li a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .sources li a:hover { text-decoration: underline; }
+  .sources .feed { color: var(--text); font-family: var(--mono); font-size: 12px; }
+
+  footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>科技日报 · 开发者实践版</h1>
+    <div class="sub">2026-12-05 &nbsp;|&nbsp; 面向程序员 / 工程师 &nbsp;|&nbsp; 关注工具、实现细节与最佳实践</div>
+    <div class="badges">
+      <span class="badge">500 篇文章 · 424 个来源</span>
+      <span class="badge">day: developer</span>
+      <span class="badge">build · test · ship</span>
+    </div>
+  </header>
+
+  <!-- 1. 今日技术热榜 -->
+  <section>
+    <h2><span class="num">01</span> 今日技术热榜</h2>
+
+    <article class="card">
+      <div class="meta-line">
+        <span class="idx">#1</span>
+        <span class="tag green">工具 / 基础设施</span>
+        <a class="src" href="https://x.com/huggingface/status/2128879369602867696" target="_blank" rel="noopener">来源: Hugging Face</a>
+      </div>
+      <h3>Hugging Face 上线 Containers：把 OCI / Docker 镜像直接放进模型仓库</h3>
+      <p>Hugging Face 正式推出 Containers，允许你把 OCI / Docker 镜像和模型、数据集、Spaces 放在同一个仓库里，共享组织权限、token 与存储，不用再单独维护一个镜像 registry。借助 Xet，大体积推理镜像的微小改动会按 chunk 级别去重，因此只需推送变更的那一部分，而不是整包重传。</p>
+      <p>镜像通过 HF CDN 以多连接方式拉取，并兼容 Docker、Kubernetes、GitHub Actions OIDC 以及标准 OCI 工具链，未打标签的镜像会被自动清理。对 ML 工程师来说，这意味着「模型 + 推理代码 + 运行环境」可以在一个地方版本化，省去自建 registry 和镜像同步的麻烦。</p>
+    </article>
+
+    <article class="card">
+      <div class="meta-line">
+        <span class="idx">#2</span>
+        <span class="tag">开发者体验</span>
+        <a class="src" href="https://x.com/github/status/2128966394305708259" target="_blank" rel="noopener">来源: GitHub</a>
+      </div>
+      <h3>GitHub 重构命令面板：全面键盘优先，支持跨仓库搜索</h3>
+      <p>GitHub 重写了命令面板（Command Palette），定位为「键盘优先」的全局入口：可以在仓库、用户、组织、Issue、PR 之间跳转与搜索，也可以切到命令模式直接改主题、新建 Issue 或仓库，全程不离开键盘。结果支持复制 URL、新标签页打开，以及把搜索范围限定到某个仓库、某个 owner 或整个 GitHub。</p>
+      <p>快捷键本身也支持自定义。对手上任务频繁在多个仓库间切换的开发者，这种「一个入口打通导航 + 操作」的模式能明显减少鼠标点击和页面跳转。</p>
+    </article>
+
+    <article class="card">
+      <div class="meta-line">
+        <span class="idx">#3</span>
+        <span class="tag green">Web 前端</span>
+        <a class="src" href="https://www.infoq.com/news/2026/12/firefox-159-scroll-animations/" target="_blank" rel="noopener">来源: InfoQ</a>
+      </div>
+      <h3>Firefox 159 默认启用 CSS 滚动驱动动画，主流浏览器全部到达 Baseline</h3>
+      <p>Firefox 159（2026 年 10 月 27 日发布）默认开启 CSS scroll-driven animations，至此该特性在全部主流浏览器可用，正式进入 Baseline。它允许把动画进度绑定到滚动位置或元素可见性上，无需写 JavaScript 监听 scroll 事件再手动计算进度。</p>
+      <p>使用时要注意两点：Firefox 要求 <code>animation-duration</code> 非零，且原生实现不覆盖 pinning 等高级用法，复杂场景仍需第三方库。对普通页面的滚动视差、进度条、渐显效果，直接上原生 CSS 即可，性能和可维护性都优于 JS 方案。</p>
+    </article>
+
+    <article class="card">
+      <div class="meta-line">
+        <span class="idx">#4</span>
+        <span class="tag purple">框架 / AI 编程</span>
+        <a class="src" href="https://mp.weixin.qq.com/s?__biz=MzU2MTIyNDUwMA==&mid=2247537336&idx=1&sn=4ff0e003f7ef29b87d081314f5d03ab2" target="_blank" rel="noopener">来源: 前端充电宝</a>
+      </div>
+      <h3>Expo 联合创始人开源 Exact：从设计之初就为 AI Agent 准备的「全平台」框架</h3>
+      <p>Expo 联合创始人 Charlie Cheever 开源了 Exact，核心运行时用 Rust 构建，覆盖 Web、iOS、Android、macOS、Windows、Linux。它自称 All-platform Framework 而非 Cross-platform：不同平台走各自的渲染路径（Web 用原生 DOM/CSS、iOS 用 UIKit、macOS 用 AppKit、Android 用硬件加速 Canvas 等），而不是统一渲染引擎。</p>
+      <p>它最大的不同在于把「AI Agent 的开发体验」纳入语言设计、运行时和测试工具：目标不只是让程序员写得快，而是让 AI 能自己运行、测试并验证应用。当越来越多代码由 Agent 生成时，这种「为 Agent 而设计」的框架值得关注其后续演进。</p>
+    </article>
+
+    <article class="card">
+      <div class="meta-line">
+        <span class="idx">#5</span>
+        <span class="tag green">开源模型 / 本地部署</span>
+        <a class="src" href="https://x.com/ollama/status/2128693037203419444" target="_blank" rel="noopener">来源: ollama</a>
+        <a class="src" href="https://x.com/huggingface/status/2128682577812914188" target="_blank" rel="noopener">来源: Hugging Face</a>
+      </div>
+      <h3>Qwen4-35B-A3B 开源：35B 总参 / 3B 激活，Ollama、transformers、llama.cpp 首日支持</h3>
+      <p>阿里 Qwen 开源 Qwen4-35B-A3B（Apache 2.0），是一个原生多模态 MoE 模型：总参数 35B、激活 3B，原生支持 1M token 上下文，官方称其性能超过稠密版 Qwen3.8-27B，并以约三分之一的体量对标 Qwen3.8-Flash-Next。量化后可单卡运行，定位长文档分析、企业知识库与端侧部署。</p>
+      <p>生态支持几乎同步到位：Ollama 上可直接 <code>ollama run qwen4</code>，并可通过 <code>ollama launch claude --model qwen4</code> 接到 Claude Code；Hugging Face 联合团队把它接进了 transformers、llama.cpp、MLX 等并提供了量化版本。想在本地跑「能写代码、能调工具、能看图」的模型，这是一个需要立刻试的新选项。</p>
+    </article>
+
+    <article class="card">
+      <div class="meta-line">
+        <span class="idx">#6</span>
+        <span class="tag">CI/CD / 安全</span>
+        <a class="src" href="https://vercel.com/changelog/vercel-cli-supports-oidc-token-exchange" target="_blank" rel="noopener">来源: Vercel News</a>
+      </div>
+      <h3>Vercel CLI 支持 OIDC Token Exchange：用 Workload Identity Federation 取代长生命周期 PAT</h3>
+      <p>Vercel CLI 现在可以把来自可信工作负载（例如 GitHub Workflows）的 OIDC token 交换成短期的 Vercel CLI 访问令牌，也就是 Workload Identity Federation（WIF）。相比长期有效的 Personal Access Token，它不再绑定到某个成员或角色，而是由团队的 OIDC 策略决定这个 token 能做什么，每个 token 只拿到策略允许的权限。</p>
+      <p>官方建议把 CI/CD 流程从 PAT 迁移到 OIDC；部分 CLI 命令仍然需要用户 token。开启方式是在 Settings → Build and Deployment → OIDC Policies 添加策略，或使用新的 <code>vercel oidc-policies</code> 命令。这是把「密钥长期躺在 CI 变量里」替换成「按需短期凭证」的标准做法。</p>
+    </article>
+
+    <article class="card">
+      <div class="meta-line">
+        <span class="idx">#7</span>
+        <span class="tag amber">安全 / 后量子</span>
+        <a class="src" href="https://x.com/Replit/status/2128927066573939148" target="_blank" rel="noopener">来源: Replit</a>
+        <a class="src" href="https://x.com/rauchg/status/2128958956806803699" target="_blank" rel="noopener">来源: Guillermo Rauch</a>
+      </div>
+      <h3>后量子密码加速落地：Replit 默认开启 PQC，Vercel 加速 P-384 证书铺开</h3>
+      <p>Replit 宣布其发布的全部应用默认启用后量子加密：自 11 月 30 日起，主站端点和已发布应用（含自定义域名）会自动协商后量子混合密钥交换 X25519MLKEM768，用户无需任何操作。Vercel 这边，Guillermo Rauch 表示正在按 Google 的新时间线加速 CDN 上的 P-384 证书铺开——约 100 天后，没有部署后量子证书的网站在 Chrome 上会显示红色警告页。</p>
+      <p>目前 Vercel 新签发的证书已有 50% 使用 P-384，Hobby 层已全部启用。对开发者而言，这不只是运维问题：TLS 证书与密钥交换的迁移会写进合规与安全基线，尽早确认自家站点在 <code>ismywebsitepostquantum</code> 类检测上的得分，能避免未来被迫紧急切换。</p>
+    </article>
+
+    <article class="card">
+      <div class="meta-line">
+        <span class="idx">#8</span>
+        <span class="tag">平台集成</span>
+        <a class="src" href="https://vercel.com/changelog/vercel-connect-adds-jira-webhook-events" target="_blank" rel="noopener">来源: Vercel News</a>
+      </div>
+      <h3>Vercel Connect 支持 Jira Webhook 事件，覆盖 20 种动态事件并自动续期</h3>
+      <p>Vercel Connect 新增 Jira Webhook 触发能力：Connect 会向 Jira Cloud 注册 webhook、校验每个事件，再转发到你的项目。触发范围覆盖 Issue、评论、Sprint、项目版本等共 20 种 Jira 动态 webhook 事件；Jira 原生 webhook 通常 30 天过期，而 Connect 会用你的 token 自动续期。</p>
+      <p>配置时可通过 CLI 传入 Jira site ID、JQL 过滤条件和事件文件（<code>--trigger-input</code>），再挂载接收项目即可，<code>vercel connect create jira --help --json</code> 可查看所需字段。对想把「工单事件」直接接进部署或自动化流水线的团队，这省去了自己维护 webhook 生命周期的一层胶水代码。</p>
+    </article>
+  </section>
+
+  <!-- 2. 深度技术解读 -->
+  <section>
+    <h2><span class="num">02</span> 深度技术解读</h2>
+
+    <article class="card deep">
+      <div class="meta-line">
+        <span class="idx">D1</span>
+        <span class="tag purple">架构 / 代码治理</span>
+        <a class="src" href="https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/" target="_blank" rel="noopener">来源: InfoQ</a>
+      </div>
+      <h3>Uber AutoClean：AI Agent + 结构化变换，在 monorepo 里清掉 16000 个 feature flag、100 万行代码</h3>
+      <p>Uber 的 AutoClean 系统在其多个 monorepo 中清除了超过 16000 个陈旧的 feature flag 和 100 万行以上代码。它的整条流水线值得拆开看：先用 AI Agent 识别可清理的目标，再用 PolyglotPiranha 做结构化的代码变换（pattern 匹配 + 重写，而不是让模型直接改文件），随后跑 CI 自动修复编译/测试问题，最后用独立的 CodeCourt 做校验，通过后才把变更交给代码 owner 做人工 review。</p>
+      <p class="why"><strong>为什么重要：</strong>这提供了一种「AI 负责发现与提议、确定性工具负责执行、CI 与独立校验负责兜底、人类只做最终审查」的可信流水线范式。feature flag 与技术债的清理长期是「知道该删但没人敢删」的典型场景，让 LLM 只承担它擅长的判断环节、把实际修改交给可复现的结构化变换，是在大规模代码库上安全落地自动化的关键取舍。</p>
+    </article>
+
+    <article class="card deep">
+      <div class="meta-line">
+        <span class="idx">D2</span>
+        <span class="tag purple">可靠性 / 测试</span>
+        <a class="src" href="https://x.com/shao__meng/status/2128665431250817154" target="_blank" rel="noopener">来源: meng shao（转 Uber Engineering）</a>
+      </div>
+      <h3>Uber Muttloader：在生产环境给单个服务加压，持续验证故障切换韧性</h3>
+      <p>起因是 2020 年 10 月的一次真实事故：Uber Delivery 订单跟踪的数据库集群在某区域故障，恰逢一周最忙时段，约一半订单数小时无法分配；值班团队执行区域级故障切换，结果承接区域随即过载，本来用于止损的动作反而制造了更大的故障。此后 Uber 发现传统做法都走不通——全公司范围的生产演练保真度高但协调成本极高、只能避开高峰；预发环境 + 合成流量则环境昂贵、难以与生产同步、保真度低且写请求副作用难兜底。</p>
+      <p>Muttloader 的核心机制是「把活流量集中到更少的实例上」：它复用服务网格负载均衡器 Muttley 的流量排空（drain）能力，把请求从不健康实例挪走、使剩余实例负载上升，从而在真实生产流量下对单个服务施压。系统只需输入待测服务与负载目标（通常是 CPU 利用率），由 Traffic Shifter 负责转移流量、Health Monitor 负责监控健康度；测试前还会按流量规模、波动性、合规要求、跨 AZ/跨区域容量分布、网络拓扑能否安全改道等六项标准过滤服务。</p>
+      <p class="why"><strong>为什么重要：</strong>它把「灾难演练」从昂贵的一次性活动变成可持续、可自动化的常规操作，而且明确了一条原则——安全的压测本身就是产品的一部分，前置过滤和实时健康监控不是附加项。对任何做多区域高可用架构的团队，这是比「搭个 staging 压测」更贴近真实故障模式的思路。</p>
+    </article>
+  </section>
+
+  <!-- 3. 工具推荐 -->
+  <section>
+    <h2><span class="num">03</span> 工具推荐</h2>
+    <div class="tool-grid">
+
+      <div class="tool-card">
+        <div class="tool-icon">⌘</div>
+        <div class="tool-body">
+          <h4>CodeAny — 本地优先的多 Agent 工作台（MIT 开源）</h4>
+          <p>定位是本地优先的多 Agent 工作台：支持 项目/对话/Bot 多种模式，可导入本地电脑、云服务器上的 Claude、Codex、Antigravity 等 Agent，多设备同步；同一对话框里可在多个 Agent 间切换且上下文连续，还支持 Bot 私聊/群聊、定时任务，以及浏览器/终端/文件树/Git diff 侧边栏插件。客户端用 GPUI 写成，原生 UI、资源占用低，内置轻量代码编辑器，支持多 Window / 多 Workspace 并行。</p>
+          <p>跨设备组网支持云端中继、本地直连、SSH、headless 脚本接入，数据都留在自己设备上。适合想把多个编码 Agent 统一到一个工作台、又在意隐私与本地控制的开发者。<a class="src" href="https://x.com/idoubicc/status/2128721792844087478" target="_blank" rel="noopener">来源: idoubi</a></p>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">▚</div>
+        <div class="tool-body">
+          <h4>Rex — 让世界上任意一台机器「像本地一样」</h4>
+          <p>Mitchell Hashimoto 的新产品 Rex 正式公开发布，口号是「Make any machine in the world feel like localhost」。提供 macOS / iOS 客户端（Windows / Linux 仍在测试），以及面向 Linux、FreeBSD、Windows 的服务端。对被推荐者形容为「设计细节极好」的 TUI 工具，适合需要把远程/云端机器无缝接入本地工作流的场景。<a class="src" href="https://x.com/dingyi/status/2128673710693601782" target="_blank" rel="noopener">来源: Ding</a></p>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">✦</div>
+        <div class="tool-body">
+          <h4>Gemini API — 会话中途系统指令（mid-conversation system instructions）</h4>
+          <p>Gemini API 新增了 <code>system_input</code> 步骤，允许在任意一轮对话中修改系统指令、增删工具，而之前的轮次仍保持缓存。可实现的用法包括：会话中途切换「计划 → 构建」等 SI 权威、按需挂载新出现的 MCP server、用户登录后再解锁「写邮件」这类工具、故障时临时下线工具再恢复、以及根据会话中发现的情况施加限制。目前以 Preview 形式在 Gemini 4 Carbon / Neon / Hydrogen 上提供。<a class="src" href="https://x.com/_philschmid/status/2128766079128473762" target="_blank" rel="noopener">来源: Philipp Schmid</a></p>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">◈</div>
+        <div class="tool-body">
+          <h4>Milvus HNSW 调参速查</h4>
+          <p>当向量与图能装进内存、且追求低延迟高召回（实时推荐、RAG 检索）时，HNSW 是好的起点。三个关键参数：<code>M</code> 决定图的连接密度（越大召回越高、内存越多、建索引越慢）；<code>efConstruction</code> 决定建图时考察的候选邻居数量（越大图质量越好、越慢）；<code>ef</code> 决定查询时的搜索广度（越大召回越高、延迟越高），且 <code>ef</code> 可在不重建索引的情况下调整。理解这三者的取舍，比盲目调默认值更能控制「召回 vs 延迟 vs 内存」的平衡。<a class="src" href="https://x.com/milvusio/status/2128701287185453365" target="_blank" rel="noopener">来源: Milvus</a></p>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">▦</div>
+        <div class="tool-body">
+          <h4>Datasette — 新的建表/改表/插行 UI，零安装即可试</h4>
+          <p>Simon Willison 演示了 Datasette 新增的 create table / alter table / insert row / update row 图形界面，以及如何配置外键和多对多关系。整段演示从 <code>uvx --pre datasette sightings.db --create --root</code> 一行命令开始，无需预先安装即可跑起来。适合快速把 SQLite 数据变成可浏览、可编辑的轻量数据应用。<a class="src" href="https://x.com/simonw/status/2128653093068042563" target="_blank" rel="noopener">来源: Simon Willison</a></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. 实践指南 -->
+  <section>
+    <h2><span class="num">04</span> 实践指南</h2>
+
+    <div class="guide">
+      <h3>① 用 Claude Code Prompt Hooks 处理「软规则」</h3>
+      <p class="lead">场景：有些规则是机械可判定的（如「有没有碰生产数据」），有些则无法用简单布尔逻辑表达。后者适合交给 Prompt Hook。</p>
+      <p>Claude Code 的 Hook 不必是 shell 脚本：把 <code>type</code> 设为 <code>"prompt"</code>，一个小模型（默认是后台的小模型）会读取工具调用与你的规则句，返回 <code>{ ok, reason }</code>。在 <code>PreToolUse</code> 上设置 <code>continueOnBlock: true</code>，当判定不通过时，<code>reason</code> 会作为工具错误回传给 Claude，让它自行调整，而不是直接结束这一轮；在 <code>Stop</code> 上返回 <code>ok: false</code>，则 <code>reason</code> 会成为 Claude 的下一条指令。</p>
+      <pre><span class="c"># 作者的实际用法</span>
+PreToolUse (Bash): <span class="s">"Block anything that deletes or rewrites shared data"</span>
+Stop:              <span class="s">"Did Claude run the tests after its last edit?"</span></pre>
+      <p>这让「规则要不要拦住、拦住后怎么纠正」变成一个模型可读、可解释的判定环节，比纯正则更灵活，也比放任 Agent 自由发挥更可控。<a class="src" href="https://x.com/adocomplete/status/2128928384361394413" target="_blank" rel="noopener">来源: Ado</a></p>
+    </div>
+
+    <div class="guide">
+      <h3>② 代码库非结构化文本的减法：4 步盲评消融法精简 AGENTS.md / 注释 / 架构文档</h3>
+      <p class="lead">场景：项目越久，<code>AGENTS.md</code>、Skills、Cursor rules、架构说明文档越写越长，塞满了越来越多的上下文。Grok Bot 团队（SpaceXSI）的 lauren / poteto 提出一个反直觉判断：这些面向 Agent 的非结构化文字正在变成技术债，你以为在帮模型，跑评测却可能发现它反而拉低表现。</p>
+      <ol>
+        <li><strong>盘点与分类：</strong>列出仓库里所有文档、规则、Skill 文件及字节大小，把每条主张归为三类——重复代码/类型信息的直接删除；能机器强制的先转成 linter、编译器检查、类型化 API 或测试，再删掉文字；只有自动化兜不住、且足够精简的判断准则，才作为保留候选。</li>
+        <li><strong>裁剪并落成硬约束：</strong>把能机器校验的规则迁进 CI、lint 和测试，清掉失效文字，把根目录指令压缩到只剩自动化检查覆盖不了的部分。</li>
+        <li><strong>盲评消融评测：</strong>在决定保留任何剩余指令或 Skill 前，先用实验证明它配得上所占的上下文窗口——挑 1~2 个真实任务做对照，盲评有无该文本时的效果。</li>
+        <li><strong>实测验证：</strong>删完以后再跑真实测试，确认删除确实没有影响，而不是拍脑袋清理。</li>
+      </ol>
+      <p>核心思路：<strong>约束应尽量写进代码结构，让代码本身足够清晰，而不是靠文字反复叮嘱。</strong>代码能被自动化测试和检查验证，而非结构化文档一旦有幻觉，反而可能错误地引导后续的 Agent。<a class="src" href="https://x.com/shao__meng/status/2128661666682614256" target="_blank" rel="noopener">来源: meng shao</a> <a class="src" href="https://x.com/vikingmute/status/2128750533855043964" target="_blank" rel="noopener">来源: Viking</a></p>
+    </div>
+
+    <div class="guide">
+      <h3>③ PR 合并风险三分路：把「无缺陷」与「可合并」区分开</h3>
+      <p class="lead">场景：一次 code review 可以「没找到缺陷」却仍然批准了一个高风险改动。Qodo 的 Itamar Friedman 建议用三个独立信号评估合并风险，而不是只看有没有 finding。</p>
+      <ul>
+        <li><strong>Blast radius（影响半径）：</strong>这次改动一旦出问题，会波及多大范围；</li>
+        <li><strong>Behavioral complexity（行为复杂度）：</strong>改动改变了多少行为路径、边界条件与隐式契约；</li>
+        <li><strong>Potential damage（潜在损害）：</strong>若出问题，后果有多严重（数据、资金、可用性）。</li>
+      </ul>
+      <p>基于这三个信号做「三车道」路由：常规、低风险的 PR 走自动批准；不确定或影响重大的改动升级给人工审查。配合简洁的风险说明、可重复的风险检查与不同的审查策略，可以把 review 的注意力集中到真正需要人的地方。<a class="src" href="https://www.youtube.com/watch?v=u97zh6Rx8to" target="_blank" rel="noopener">来源: AI Engineer</a></p>
+    </div>
+  </section>
+
+  <!-- 5. 参考链接汇总 -->
+  <section>
+    <h2><span class="num">05</span> 参考链接汇总</h2>
+    <div class="sources">
+      <ol>
+        <li><span class="feed">Hugging Face</span> — 推出 Containers，OCI/Docker 镜像与模型同库 · <a href="https://x.com/huggingface/status/2128879369602867696" target="_blank" rel="noopener">x.com/huggingface</a></li>
+        <li><span class="feed">GitHub</span> — 重写命令面板，键盘优先导航与搜索 · <a href="https://x.com/github/status/2128966394305708259" target="_blank" rel="noopener">x.com/github</a></li>
+        <li><span class="feed">InfoQ</span> — Firefox 159 默认启用 CSS 滚动驱动动画 · <a href="https://www.infoq.com/news/2026/12/firefox-159-scroll-animations/" target="_blank" rel="noopener">infoq.com</a></li>
+        <li><span class="feed">前端充电宝</span> — Expo 开源为 AI Agent 设计的全平台框架 Exact · <a href="https://mp.weixin.qq.com/s?__biz=MzU2MTIyNDUwMA==&mid=2247537336&idx=1&sn=4ff0e003f7ef29b87d081314f5d03ab2" target="_blank" rel="noopener">mp.weixin.qq.com</a></li>
+        <li><span class="feed">ollama / Hugging Face</span> — Qwen4-35B-A3B 上 Ollama、transformers、llama.cpp · <a href="https://x.com/ollama/status/2128693037203419444" target="_blank" rel="noopener">x.com/ollama</a> · <a href="https://x.com/huggingface/status/2128682577812914188" target="_blank" rel="noopener">x.com/huggingface</a></li>
+        <li><span class="feed">Vercel News</span> — Vercel CLI 支持 OIDC Token Exchange（WIF） · <a href="https://vercel.com/changelog/vercel-cli-supports-oidc-token-exchange" target="_blank" rel="noopener">vercel.com</a></li>
+        <li><span class="feed">Replit / Guillermo Rauch</span> — 后量子加密默认开启与 P-384 证书加速铺开 · <a href="https://x.com/Replit/status/2128927066573939148" target="_blank" rel="noopener">x.com/Replit</a> · <a href="https://x.com/rauchg/status/2128958956806803699" target="_blank" rel="noopener">x.com/rauchg</a></li>
+        <li><span class="feed">Vercel News</span> — Vercel Connect 支持 Jira Webhook 事件 · <a href="https://vercel.com/changelog/vercel-connect-adds-jira-webhook-events" target="_blank" rel="noopener">vercel.com</a></li>
+        <li><span class="feed">InfoQ</span> — Uber AutoClean 清理 100 万行陈旧代码与 16000 个 feature flag · <a href="https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/" target="_blank" rel="noopener">infoq.com</a></li>
+        <li><span class="feed">meng shao（转 Uber Engineering）</span> — Muttloader 在生产环境加压验证故障切换韧性 · <a href="https://x.com/shao__meng/status/2128665431250817154" target="_blank" rel="noopener">x.com/shao__meng</a></li>
+        <li><span class="feed">Ado</span> — Claude Code Prompt Hooks（提示词钩子）用法 · <a href="https://x.com/adocomplete/status/2128928384361394413" target="_blank" rel="noopener">x.com/adocomplete</a> · <a href="https://x.com/adocomplete/status/2128928382641750119" target="_blank" rel="noopener">Part 2</a></li>
+        <li><span class="feed">meng shao / Viking / 歸藏</span> — 代码库非结构化文本的 4 步清理与盲评消融法 · <a href="https://x.com/shao__meng/status/2128661666682614256" target="_blank" rel="noopener">x.com/shao__meng</a> · <a href="https://x.com/vikingmute/status/2128750533855043964" target="_blank" rel="noopener">x.com/vikingmute</a></li>
+        <li><span class="feed">AI Engineer</span> — Should This Merge? PR 合并风险三分路 · <a href="https://www.youtube.com/watch?v=u97zh6Rx8to" target="_blank" rel="noopener">youtube.com</a></li>
+        <li><span class="feed">idoubi</span> — CodeAny 本地优先多 Agent 工作台 · <a href="https://x.com/idoubicc/status/2128721792844087478" target="_blank" rel="noopener">x.com/idoubicc</a></li>
+        <li><span class="feed">Ding</span> — Rex：让任意机器像本地一样 · <a href="https://x.com/dingyi/status/2128673710693601782" target="_blank" rel="noopener">x.com/dingyi</a></li>
+        <li><span class="feed">Philipp Schmid</span> — Gemini API 会话中途系统指令 · <a href="https://x.com/_philschmid/status/2128766079128473762" target="_blank" rel="noopener">x.com/_philschmid</a></li>
+        <li><span class="feed">Milvus</span> — HNSW 何时使用与参数调优 · <a href="https://x.com/milvusio/status/2128701287185453365" target="_blank" rel="noopener">x.com/milvusio</a></li>
+        <li><span class="feed">Simon Willison</span> — Datasette 新建/修改表与行编辑 UI · <a href="https://x.com/simonw/status/2128653093068042563" target="_blank" rel="noopener">x.com/simonw</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    由 tech-daily-generator 生成 · role = developer_practice · 数据窗口 2026-12-04 00:18 ~ 2026-12-05 00:18 · 共筛选自 500 条新闻
+  </footer>
+
+</div>
+</body>
+</html>
