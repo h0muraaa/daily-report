@@ -74,15 +74,15 @@
   <div class="subtitle">面向研究人员与高校师生的研究进展综述：理论基础 · 核心创新 · 实验证据 · 学术意义</div>
   <div class="meta">
     <span><b>日期</b> 2026-12-05</span>
-    <span><b>覆盖窗口</b> 2026-12-04 00:18 → 2026-12-05 00:18</span>
-    <span><b>样本</b> 500 篇 / 424 个信源</span>
+    <span><b>覆盖窗口</b> 2026-12-04 23:32 → 2026-12-05 23:32</span>
+    <span><b>样本</b> 301 篇 / 424 个信源</span>
     <span><b>筛选视角</b> 论文 · 开源模型与数据集 · 研究突破 · 研究趋势</span>
   </div>
 </header>
 
 <div class="abstract">
   <span class="label">摘要 · Abstract</span>
-  今日研究信号围绕五条主线展开。其一，<b>算力受限下的 Scaling 范式</b>成为最突出议题：MiniMax-M4（2.74T 总参 / 66B 激活 / 1M 上下文）以 78 页技术报告系统给出稀疏注意力、KV 缓存 SSD 卸载与"先扩后缩"强化学习方案，在昇腾 950DT 上逼近 GB300 级吞吐；阿里则以 Qwen4-35B-A3B 用线性 + 稀疏混合注意力在小体量上对标前沿模型。其二，<b>开源数学研究</b>出现可复现里程碑：腾讯混元 Hy4 在 140 道开放数学问题上解出 52 道（智能体集群再补 12 道），并公开全部原始思维链轨迹与 HyProver 集群。其三，<b>强化学习被嵌入预训练</b>：Stanford TRIP 以 RL 改进下一 token 预测，在 8B 规模报告约 3× 数据效率。其四，<b>具身智能聚焦"虚实迁移"与"主动感知"</b>：清华/北大等 74 页 EVA 综述梳理自我改进具身体的虚实闭环，中山大学 BAVO-Bench 把"遮挡中主动找回视野"形式化为可评测问题。其五，<b>评测与验证成为自改进的瓶颈</b>，且 AI 产出已进入后量子密码的安全评估流程。下文按研究动态、深度论文解读、开源资源与趋势观察逐层展开。
+  今日研究信号集中于五条主线。其一，<b>AI 与数学的边界被再次推高</b>：OpenAI 宣称以 6 篇论文——含一篇 177 页主文与 Lean 形式化证明——证伪低维拓扑中久攻不下的四维光滑庞加莱猜想；Anthropic 数学家 Levent Alpöge 则报告由 Claude 协助、经 Lean 校验的黎曼猜想证明，并把"科学家与大学还剩什么"推上台面。其二，<b>系统级"进度度量"走向公开</b>：Anthropic 公开预训练 loss 曲线，并称多数前沿 Claude 训练算力低于 1e26 FLOPs，将"算力—能力"关系重新摆上桌面。其三，<b>架构效率成为主线</b>：循环 Transformer 在 DeepSeek 与 Qwen4-35B-A3B 上被反复验证，"用更少算力循环更多轮"成为受限条件下的可行路线。其四，<b>开源与闭源差距持续收窄</b>：Arena 数据显示开源权重模型（MiniMax-M4）与中国阵营正快速逼近前沿。其五，<b>数据与评测成为新基础设施</b>：斯坦福开源 17.1 万亿 token 的 Atlantic-CC 语料，评估框架（LLM-as-Environment）与安全叙事（DeepMind《智能即资源》）同步演进。下文按研究动态、深度论文解读、开源资源与趋势观察逐层展开。
 </div>
 
 <!-- ============ 1. 研究动态 ============ -->
@@ -90,61 +90,69 @@
   <h2><span class="num">§1</span>研究动态</h2>
 
   <div class="item">
-    <h3><span class="tag">预训练 · 数据效率</span>TRIP：把强化学习嵌入预训练，报告约 3× 数据效率</h3>
-    <p>面对"预训练撞上数据墙"的现实，Stanford AI Lab 提出 <b>TRIP</b>：将强化学习与预训练结合，让模型在预测困难的下一 token 时"推理"出答案，从而从每份文档中榨取更多信息。其核心思想是把"学习"从被动拟合改为主动求解——当预测难度较高时，引入可验证的推理过程来提升单位样本的信息增益。</p>
-    <p>在与精调持续预训练（CPT）的对照中，TRIP 在 statML arXiv 语料上于 <b>4B 参数时报告 2.3× 数据效率、8B 时约 3×</b>（作者 Jack Hsieh、Neil Band、Tengyu Ma、Tatsunori Hashimoto）。学术意义在于把"数据墙"从"数据不够"重构为"算法能否更高效地利用数据"的问题；需要指出的是，目前证据集中在单一领域基准（statML arXiv），其向通用语料的迁移性与更长训练的稳定性仍需独立验证。</p>
-    <div class="src">📎 来源：<a href="https://x.com/StanfordAILab/status/2128964493720035650" target="_blank" rel="noopener">[Stanford AI Lab]</a></div>
+    <h3><span class="tag">数学 · 拓扑学</span>OpenAI 宣称证伪四维光滑庞加莱猜想：6 篇论文、177 页主文与 Lean 形式化</h3>
+    <p>据量子位及大模型智能转载，OpenAI 在 GitHub 上一口气发布 <b>6 篇数学论文</b>，剑指低维拓扑学中最著名的未解难题之一——<b>四维光滑庞加莱猜想</b>，打头阵的论文长达 <b>177 页</b>，摘要首句即直言"我们证伪了四维光滑庞加莱猜想"。与三维版本的传奇不同，四维拓扑版本早在 1982 年已被解决，<b>光滑版本</b>却长期悬而未决；OpenAI 称不仅找到了反例，还通过<b>两条不同的数学路线</b>完成证伪，并进一步推出无穷多个反例的存在性。</p>
+    <p>最值得研究者关注的是可检验性：OpenAI 同时放出了供计算机检验的 <b>Lean 形式化证明</b>，操刀者为其<b>尚未公开名称的内部模型</b>。若论证与形式化均经独立复核，这将是 AI for Mathematics 与形式化验证的双重里程碑；但 177 页推理链的语义正确性、Lean 规约是否忠实刻画原命题，仍需同行严格审查——"机器可校验"不等于"命题已证成"。</p>
+    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzU3NjE4NjQ4MA==&amp;mid=2247557914&amp;idx=1&amp;sn=5e9d053b3c1e84fba6c0ea4de577589a" target="_blank" rel="noopener">[大模型智能 · 转载量子位]</a> ·
+      <a href="https://www.qbitai.com/2026/12/515507.html" target="_blank" rel="noopener">[量子位]</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag warm">通用智能体 · 长程任务</span>Lumine 2：9B 开源智能体通关 3A 游戏，瓶颈转向"记忆"</h3>
-    <p>论文 <i>Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games</i>（arXiv 2612.02332）展示了一个仅看屏幕像素、像人一样敲键盘点鼠标的开源智能体。它以 Qwen3.5-9B 为基础，在 <b>134 款游戏、超过 1 万小时</b>的键鼠操作数据上训练，可在<b>单张 RTX 5090</b> 上实时运行；通关《赛博朋克 2077》仅用 <b>23.7 小时</b>，快于人类平均的 27.3 小时。此前最强的游戏智能体多为闭源，且只能胜任短任务或数小时游玩。</p>
-    <p>更有研究价值的是其失败模式：作者指出其最大短板已不是操作技巧，而是<b>记忆力</b>——长时间游玩后会遗忘目标与既往经验。这与长程智能体的上下文/记忆瓶颈高度契合，也使其成为一个可复现、可归因的开源强基线，便于研究者系统性地研究"记忆—目标漂移"问题。</p>
-    <div class="src">📎 来源：<a href="https://x.com/FinanceYF5/status/2128752926172889223" target="_blank" rel="noopener">[AI Will · 论文 arXiv 2612.02332]</a> ·
-      <a href="https://x.com/FinanceYF5/status/2128752922594775363" target="_blank" rel="noopener">[AI Will · 实测]</a></div>
+    <h3><span class="tag">数学 · 形式化验证</span>Claude 协助的黎曼猜想证明与"三位院士之问"</h3>
+    <p>据 AI Master 与腾讯科技报道，Anthropic 数学家 <b>Levent Alpöge</b> 于 2026 年 11 月 20 日宣布了一项由 <b>Claude 参与、并在 Lean 中校验</b>的黎曼猜想证明；克雷数学研究所对此回应称，百万美元大奖的规则"写于 AI 出现之前"。腾讯科技随后以《1000 万行代码"证明"黎曼猜想后，三位院士追问：科学家和大学还剩什么？》为题，记录了学界对 AI 参与顶级数学研究后科研分工的讨论。</p>
+    <p>该事件与庞加莱猜想事件形成呼应：<b>Lean 形式化</b>让"机器产出—机器校验"的闭环成为可能，把争论从"AI 会不会做数学"推进到"人类在科研流程中扮演什么角色、大学如何自处"。学术上仍需区分三件事：猜想是否真被证明、形式化规约是否正确、以及"AI 贡献"在署名与credit分配中的界定。</p>
+    <div class="src">📎 来源：<a href="https://www.youtube.com/shorts/4xWBWRNPlzM" target="_blank" rel="noopener">[AI Master]</a> ·
+      <a href="https://mp.weixin.qq.com/s?__biz=Mjc1NjM3MjY2MA==&amp;mid=2691574710&amp;idx=1&amp;sn=e0775a46f6fa690a6922a32623de88e2" target="_blank" rel="noopener">[腾讯科技 · 院士追问]</a> ·
+      <a href="https://mp.weixin.qq.com/s?__biz=Mjc1NjM3MjY2MA==&amp;mid=2691574716&amp;idx=1&amp;sn=71fd7e5d18732794ddbce15b3ff6545d" target="_blank" rel="noopener">[腾讯科技 · 从门前小河到黎曼猜想]</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag soft">具身智能 · 综述</span>EVA 综述：自我改进具身智能体的"虚实迁移"路径</h3>
-    <p>清华大学、北京大学、香港科技大学（广州）、Adelaide University 与 RoboProbe 等机构联合发布 74 页综述 <i>Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds</i>，提出 <b>EVA（具身虚实迁移智能体）</b>概念框架：先在虚拟环境中练习与改进，再逐步扩大与现实一致的任务范围；进入现实后，将真实交互反馈回虚拟环境，推动两侧持续改进。</p>
-    <p>综述沿"环境构建—具身智能体—自我改进"三条主线组织语言模型、智能体与机器人研究，并明确区分<b>局部恢复、持续复用与严格递归自我改进</b>三种不同层次的改进，同时审视延迟、成本与安全问题。作者坦承 EVA 仍是早期概念，现有工作建立的是不同组件与局部连接，而非已完成的通用虚实闭环——这一自我限定对评估该方向的成熟度尤为重要。</p>
-    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzU3NjE4NjQ4MA==&amp;mid=2247557907&amp;idx=2&amp;sn=9088ba51b60002104a78bdfad50084db" target="_blank" rel="noopener">[大模型智能 · 专知]</a></div>
+    <h3><span class="tag">计算复杂性 · 密码学</span>"P=BQP"流言与辟谣：理论边界、密码学冲击与负责任披露</h3>
+    <p>12 月 4 日，Godel Terminal 创始人 Martin Shkreli 转发据称来自匿名消息源的三条消息，称 OpenAI 已证明 <b>P = BQP</b> 并秘密披露给美国情报界，且称多数现有密码学体系将受影响、P-256 椭圆曲线已可实际破解。消息迅速引爆网络，因为 P = BQP 一旦成立，意味着经典计算机能高效求解量子计算机可高效求解的全部问题，<b>量子计算与现行密码学都将面临地震</b>。</p>
+    <p>随后 OpenAI 科学家 <b>Dan Roberts</b> 火速辟谣："可以确认，我们并没有得到这一成果。"研究者普遍质疑该流言：计算机科学界至今尚不知 P 是否等于 BPP，若真解决 P = BQP，理应先在 P = BPP 或 BPP = BQP 上取得突破。同期 OpenAI 与 Anthropic 还发布了关于"近期密码学进展"的联合声明。此事对学术界的提醒是双重的：既要重视 P/BPP/BQP 的理论边界，也要坚持<b>可复现与负责任披露</b>，避免以匿名爆料取代同行评审。</p>
+    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078367&amp;idx=1&amp;sn=62d917d115234b6669ce5509199b4871" target="_blank" rel="noopener">[机器之心]</a> ·
+      <a href="https://www.youtube.com/watch?v=uM1_BbokF6Y" target="_blank" rel="noopener">[Wes Roth]</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag soft">具身智能 · 主动视觉</span>BAVO-Bench 与 A-FAR：让机器人在遮挡中主动找回视野</h3>
-    <p>当机械臂在操作中途被外部物体遮挡视线，固定相机束手无策，腕部相机又与运动强耦合——而"虚拟主动视觉"只能从既有观测重建新视角，无法获取被遮挡区域的真实几何。中山大学与 X-Era AI Lab 据此提出<b>物理主动视觉</b>：真正移动传感器换取新视线。其贡献包括双臂主动视觉基准 <b>BAVO-Bench</b>、反事实指标 <b>CVG</b>，以及融合机器人中心 3D 表征与未来 3D 运动监督的策略 <b>A-FAR</b>。</p>
-    <p>该工作的学术价值在于把"操作中突发遮挡后的闭环视野恢复"从一个缺乏系统评测的工程难题，形式化为带专用基准与反事实度量的可比较问题，对 VLA / 世界动作模型在遮挡下的鲁棒性研究具有直接参考意义。</p>
-    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078299&amp;idx=3&amp;sn=2c257d38ff0e87f9ae26b59f627d3584" target="_blank" rel="noopener">[机器之心]</a></div>
+    <h3><span class="tag">预训练 · 度量</span>Anthropic 公开预训练 loss 曲线：前沿模型算力低于 1e26 FLOPs</h3>
+    <p>继 OpenAI 首席科学家 @merettm 公开 GPT 系预训练 loss 趋势后，Jared Kaplan 公布了 Anthropic 的预训练 loss 曲线，覆盖 Claude 1 至三个未公开的内部模型。Latent.Space 指出，两家各在<b>自家代码库</b>上测量 loss，数据集与单位不同，<b>曲线绝对高度不可跨公司比较，但形态可对照</b>。更引人注目的是，Anthropic 称今年发布的大多数 Claude 模型——包括推进能力前沿者——训练算力均<b>低于 1e26 FLOPs</b>（加州 SB 53 的前沿模型触发线）。</p>
+    <p>这一披露带来两个可研究的问题。第一，曲线显示 Sonnet 3.5 / 3.6 / 3.7 的预训练 loss 几乎相同，但其内部 Epoch Capabilities Index（AECI）却分别为 <b>130 / 133 / 140</b>，说明能力增益有相当部分来自<b>后训练与大规模 RL</b>，单一 loss 无法解释。第二，把 loss 当作"单一上限"存在缺陷：它忽略 RL 带来的下游能力，且可能漏报尚未被专门测试的能力。Anthropic 因此主张同时限制预训练与大规模 RL 算力——这为"如何用可解释指标给前沿智能定速"提供了新的方法论样本。</p>
+    <div class="src">📎 来源：<a href="https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/" target="_blank" rel="noopener">[Latent.Space]</a> ·
+      <a href="https://x.com/shao__meng/status/2129009204308681117" target="_blank" rel="noopener">[meng shao]</a> ·
+      <a href="https://www.qbitai.com/2026/12/515539.html" target="_blank" rel="noopener">[量子位]</a> ·
+      <a href="https://x.com/oran_ge/status/2129152682414022928" target="_blank" rel="noopener">[Orange AI]</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag gray">生成检测 · 视频取证</span>VAE Rhythm：用"解码节律"识别 AI 生成视频，19 个检测器平均涨点约 10%</h3>
-    <p>主流 latent 视频生成器（Wan、HunyuanVideo、CogVideoX、Sora、Kling、Seedance 等）末段都要经过 <b>3D 因果 VAE</b> 把潜变量解码成像素帧；该 VAE 在时间维按固定步长分组（常见 4 帧、LTX 为 8 帧），组内不同位置的帧重建质量并不均匀，导致生成视频画质呈<b>周期性起伏</b>，而真实相机逐帧拍摄并不存在这种分组边界。新加坡国立大学 Show Lab 据此提出 VAE Rhythm，利用这一管线固有痕迹进行检测。</p>
-    <p>据报告，该方法在 <b>19 个检测器</b>上全部涨点、平均约 <b>10%</b>。其方法论意义在于把检测信号从"可见伪影/纹理"转向"生成管线本身的结构性签名"，有望对新生成器更稳健；局限则是对依赖因果 VAE 分组的架构成立，跨架构的普适性仍待检验。</p>
-    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652746868&amp;idx=3&amp;sn=c11d6f5399ebd4fe48e9d2daffa97779" target="_blank" rel="noopener">[新智元]</a></div>
+    <h3><span class="tag soft">架构 · 深度缩放</span>循环 Transformer 复兴：DeepSeek 4 卡循环 8 轮，Qwen4-35B-A3B 亦被改造</h3>
+    <p>量子位报道，DeepSeek 被"爆改"成<b>循环 Transformer</b>：把循环放进编码器、以 <b>4 张 GPU 循环 8 轮</b>即可运行，并追问"循环放进编码器是否真的更有用"。几乎同时，AINLP 报道 Qwen4-35B-A3B 刚开源即被 Jason Titus（据称曾任 Google 某部门副总裁）改造为循环模型，开源项目名为 <b>loopeqwen</b>；此前 Qwen3.8 与 DeepSeek-V4.1 也已被改成循环模型，社区总结为"更强还省 Token"。</p>
+    <p>循环/递归架构以"权重复用 + 迭代计算"换取更深的有效推理深度，是算力受限背景下对 <b>depth-scaling</b> 的再思考。学术上有两点需审慎：其一，循环轮数与训练稳定性、梯度传播的关系尚缺乏系统消融；其二，推理时延随轮数线性增长，其"省 Token"收益需在真实延迟—精度曲线上评估，而非只看单点指标。</p>
+    <div class="src">📎 来源：<a href="https://www.qbitai.com/2026/12/515552.html" target="_blank" rel="noopener">[量子位]</a> ·
+      <a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&amp;mid=2650458233&amp;idx=1&amp;sn=02da8e262058f38fb5bfd4f8f3a59496" target="_blank" rel="noopener">[AINLP]</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag">物理仿真 · 程序化建模</span>USDCraft v2：物理类型的程序化建模与自改进</h3>
-    <p>Hugging Face Papers 上线 <i>USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation</i>，由 AK 推荐。其目标是把日常物体表示为<b>带物理类型的程序</b>以供仿真，并通过自改进循环迭代优化——相较不透明的网格资产，程序化、带类型的表示更易校验、编辑与复用。</p>
-    <p>"自改进"暗示存在模型自我生成、评估并修正建模范式的闭环，这与当前"可验证环境 + 程序化生成"的研究潮流一致；不过目前公开信息以标题与摘要为主，具体实验规模与量化结论仍以论文全文为准。</p>
-    <div class="src">📎 来源：<a href="https://x.com/_akhaliq/status/2128906109482082545" target="_blank" rel="noopener">[AK · HF Paper]</a></div>
+    <h3><span class="tag warm">算力 · 数据</span>micro1 报告：中美训练算力差约 16 倍，模型能力差约 6.5 个月</h3>
+    <p>AI 前线援引硅谷数据服务商 micro1 于 12 月 1 日发布的报告《Protecting the American data moat》：中美大模型<b>训练算力差距高达约 16 倍</b>——该估算引用美国智库进步研究所（IFP）2026 年 10 月的模型，从合法进口旧卡、本土制造、灰色渠道与海外租卡四条路径追踪，测算 2026 年底中国全口径可调动算力约 <b>460 万片等效 H100</b>。即便顶着这样的差距，双方<b>前沿模型能力差距却只有约 6.5 个月</b>。</p>
+    <p>报告把差距收敛的主因指向"买数据"：中国排名前六的 AI 实验室每年约花 <b>5 亿美元</b>向美国数据商采购专家后训练数据与 RL 环境；若切断跨境数据交易，代差可能再拉大 3–5 个月。对研究者而言，这把"算力—数据—能力"的<b>转化率</b>量化成了可讨论对象；但需注意 micro1 本身是 OpenAI、Anthropic 的核心数据供应商，报告含明显商业立场，16 倍等数字应视为待独立核验的估算而非定论。</p>
+    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA==&amp;mid=2247670007&amp;idx=1&amp;sn=d20de802001fac32cefbad3f028c578e" target="_blank" rel="noopener">[AI前线]</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag">生成模型 · 扩散蒸馏</span>视频扩散蒸馏：NVIDIA AnyFlow 2.0 与 Cosmos 的步数/因果蒸馏</h3>
-    <p>NVIDIA 发布 <b>AnyFlow 2.0</b>：<i>Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression</i>（HF Papers），面向大规模视频扩散的蒸馏。与之呼应，NVIDIA Cosmos 团队在技术博客中讨论<b>步数蒸馏与因果蒸馏</b>：更多训练 checkpoint 会改善运动质量，但也可能引入视觉误差，因此"选哪个 checkpoint"本身成为一个需要方法论的问题。</p>
-    <p>研究看点在于"分布轨迹回归"的提法——它倾向于匹配轨迹分布而非单条轨迹，直接关系到蒸馏后保真度与实时性的权衡；这类工作是把多步扩散推向实时视频生成的关键工程—理论结合点，值得作为后续蒸馏研究的对照基线。</p>
-    <div class="src">📎 来源：<a href="https://x.com/_akhaliq/status/2128752756387422376" target="_blank" rel="noopener">[AK · AnyFlow 2.0]</a> ·
-      <a href="https://x.com/NVIDIAAI/status/2128902799194824732" target="_blank" rel="noopener">[NVIDIA AI · Cosmos]</a></div>
+    <h3><span class="tag gray">评测 · 基准</span>Arena 周报：开源权重模型逼近，中国开源智能体领先收窄至约 90 分</h3>
+    <p>Arena 的 Agent Arena Index 出现新的开源第一：<b>MiniMax-M4</b> 以 <b>1194 分</b>位列总榜第 17，Amazon Ergo 以 1108 分居开源第四，Qwen4-35B-A3B 以 1087 分居开源第 11，GLM-5.4（Max）较上代涨 36 分至 1134。中国开源智能体模型对美领先已从 <b>8 月约 250 分收窄至 12 月约 90 分</b>；在 Code Arena 的 WebDev 维度，开源差距从 2024 年 12 月至 2026 年 12 月间的约 <b>400 分收窄到 91 分</b>（领跑者 MiniMax-M4 1731 对 Inkling 2 Small 1640）。</p>
+    <p>Arena 同时上线了 Safety Leaderboard 预览，尝试以真实使用中的智能体行为衡量安全性。这类<b>对战/人群偏好式评测</b>是静态 benchmark 之外的重要信号，尤其适合追踪快速迭代的智能体能力；但其投票人群偏差、任务分布与"偏好 ≠ 正确"的局限，仍需与可验证基准交叉印证。</p>
+    <div class="src">📎 来源：<a href="https://x.com/arena/status/2129006551189049395" target="_blank" rel="noopener">[Arena.ai · 周报]</a> ·
+      <a href="https://x.com/arena/status/2129271233082757576" target="_blank" rel="noopener">[Arena.ai · 智能体差距]</a> ·
+      <a href="https://x.com/arena/status/2129271235066609996" target="_blank" rel="noopener">[Arena.ai · Code Arena]</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag soft">学术社区 · 长程智能体</span>MLNLP 学术 Talk：迈向自我演进的长程智能体</h3>
-    <p>MLNLP 社区联合中国中文信息学会青年工作委员会，邀请中国人民大学高瓴人工智能学院博士生陈国鑫（导师赵鑫教授、宋睿华教授）作题为<b>《可学习环境、行为重塑与自主后训练：迈向自我演进的长程智能体》</b>的报告（2026-12-05 09:00–10:00）。报告人研究方向为大语言模型与长程智能体，在 NeurIPS、ICLR、ICML、ACL 等会议发表论文 10 余篇，谷歌学术引用 1200 余次。</p>
-    <p>该报告主题与今日 EVA 综述、RSI 讨论形成呼应："可学习环境 + 行为重塑 + 自主后训练"可作为自我演进长程智能体的三元框架，反映学界正把"自我改进"拆解为可分别研究的环境、行为与训练三个子问题。</p>
-    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzU3NjE4NjQ4MA==&amp;mid=2247557907&amp;idx=1&amp;sn=b1648ac7d51ceba84692872fda97170f" target="_blank" rel="noopener">[MLNLP · 大模型智能]</a></div>
+    <h3><span class="tag soft">评测方法 · 长视野决策</span>Stanford AI Lab：用 LLM-as-Environment 评估"结局难验证"的长期决策</h3>
+    <p>Stanford AI Lab 介绍 <b>LLM-as-Environment</b> 框架，用于评估大模型在<b>结果难以验证</b>的长期、开放式决策中的能力——例如"能否经营一家创业公司"或"能否执教一支球队打进超级碗"。其思路是把模型置于模拟环境中运行，观察其长视野决策轨迹，而非只看单步问答的正确率。</p>
+    <p>这一方向填补了静态 benchmark 对"长视野、开放结局"任务评测的空白，也与智能体研究从短任务演示转向长程可靠性的整体趋势一致。方法学上的关键挑战在于<b>模拟保真度</b>与<b>奖励/评判设计</b>：环境若不真实，评测结论的外推性就受限；评判若不可靠，长视野信号便难以解释。</p>
+    <div class="src">📎 来源：<a href="https://x.com/StanfordAILab/status/2129011724330373364" target="_blank" rel="noopener">[Stanford AI Lab]</a></div>
   </div>
 </section>
 
@@ -153,36 +161,33 @@
   <h2><span class="num">§2</span>深度论文解读</h2>
 
   <div class="deepdive">
-    <h3>解读一　MiniMax-M4 技术报告：算力受限下如何把 2.74T 模型"压"进现实</h3>
+    <h3>解读一　GibbsTTS：抛弃 Mask，用语音 Token 的"几何距离"重构离散流匹配</h3>
     <div class="kv">
-      <span><b>报告</b>《MiniMax-M4: Scaling Model Intelligence Under Compute Constraints》（78 页）</span>
-      <span><b>规模</b> 2.74T 总参 / 66B 激活</span>
-      <span><b>上下文</b> 1M token · 原生多模态 MoE</span>
-      <span><b>权重</b> 开源（随后放出）</span>
+      <span><b>会议</b> NeurIPS 2026</span>
+      <span><b>方法</b> Metric-Induced Discrete Flow Matching（MI-DFM）</span>
+      <span><b>关键式</b> p<sub>t</sub>(x|x₁)=softmax(−β<sub>t</sub>·d(x,x₁))</span>
+      <span><b>任务</b> 离散语音生成（codec token）</span>
     </div>
-    <p><b>研究背景。</b>当高端 GPU 与高带宽显存（HBM）供应双双受限，国产大模型已很难靠单纯堆卡支撑大规模训练与部署，竞争重心转向"用模型架构与系统工程压榨每一单位算力、每一字节显存"。M4 正是在这一约束下推出：总参 <b>2.74T</b>、单 token 激活 <b>66B</b>、原生 1M 上下文，目标是在受限硬件上继续抬高开源权重模型的智能上限。</p>
-    <p><b>核心创新。</b>架构层面引入 <b>MSA2（MiniMax Sparse Attention 2）</b> 与 <b>MFlashKV</b>，支持把运行时 KV Cache 直接卸载到 SSD 而不损失延迟，显著降低对 HBM 的依赖。训练层面，强化学习采用 <b>"先扩后缩"（scale-out-then-scale-in）</b>路径：先跨集群并行训练领域专家模型，再经 <b>MOPD（多教师在线策略蒸馏）</b>收敛为统一模型——这为超大规模 MoE 的稳定 RL 提供了一条可操作路线。</p>
-    <p><b>实验证据。</b>在华为昇腾 950DT 上（HBM 144GB 对 GB300 的 288GB、带宽 4 对 8 TB/s、FP8 峰值约 20%、FP4 约 13% 的硬件劣势下），于单用户 100 tok/s 的延迟约束中，2.74T 的 M4 跑出<b>单芯 1,589 tok/s</b> 的解码吞吐，追平跑在 GB300 上的 1.6T 模型 DeepSeek-V4-Pro。基准上，FrontierCode-AA 2.0（33.0）、Code Arena WebDev（1725）、Agent Arena（1194）、OSWorld v2.1（80.0）、Finance Agent v2（66.7）、Razavi-Bench（94.3）均称领先同侪。</p>
-    <p><b>学术意义与边界。</b>该报告的价值在于给出"架构 × 系统 × RL"协同设计的完整样本：说明通过稀疏注意力与 KV 卸载，超大规模模型可以在国产算力上逼近前沿吞吐，并以 Flash 级价格提供前沿规模能力。边界同样清晰：多数基准为厂商/自测口径，权重属"随后放出"，独立复现尚未完成；SSD KV 卸载在高并发下的带宽与尾延迟权衡，仍是有待系统研究评估的开放问题。</p>
-    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzkzMDY1NDgyOQ==&amp;mid=2247839538&amp;idx=1&amp;sn=a2d1ea5acd3804d8a851a77294bfc2c1" target="_blank" rel="noopener">[CSDN · 技术报告拆解]</a> ·
-      <a href="https://x.com/berryxia/status/2128705142069567643" target="_blank" rel="noopener">[Berryxia]</a> ·
-      <a href="https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&amp;mid=2247624012&amp;idx=1&amp;sn=e2cb65bc1620508ddbcd88bfdda4a1a6" target="_blank" rel="noopener">[夕小瑶科技说]</a> ·
-      <a href="https://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ==&amp;mid=2247636174&amp;idx=1&amp;sn=f91437f3bb7b25da03fbcde403c3997c" target="_blank" rel="noopener">[硅星人Pro]</a></div>
+    <p><b>研究背景。</b>离散扩散/流匹配在生成算法中展现出巨大潜力，但当前主流方法基于 <b>Mask 机制</b>：模型相当于多步 BERT，从全 Mask 序列出发，经多轮预测逐步恢复目标序列。这种方式虽有效，却把离散 token 当作<b>彼此独立的类别标签</b>，未在生成路径构建中利用 tokenizer 潜空间的几何结构。事实上，语音 codec token 不只是类别信息，还对应连续潜空间中的向量，其<b>距离</b>为构造更具结构性的概率路径提供了新可能。</p>
+    <p><b>核心创新。</b>作者提出 <b>度量诱导的离散流匹配（MI-DFM）</b>：用 token 在 tokenizer 潜空间中的距离构造 <b>Gibbs 概率路径</b> p<sub>t</sub>(x|x₁)=softmax(−β<sub>t</sub>·d(x,x₁))，其中 β<sub>0</sub>=0、β<sub>1</sub>=∞。生成过程因此<b>不再涉及 Mask</b>：从随机 token（均匀分布）出发，随 β<sub>t</sub> 增大逐渐收敛到目标 token（δ 分布）。直观上，路径由"语义相近的 token 更可能被先选"驱动，而非把所有错误 token 一视同仁。</p>
+    <p><b>实验与工程贡献。</b>该框架此前未被充分探索，落地时有两个关键问题：其一，调度器 β<sub>t</sub> 对结果影响很大，却通常依赖经验设计与超参搜索；其二，推理框架中<b>时间进度</b>与潜空间中的<b>距离进度</b>存在不匹配。团队针对二者分别提出<b>动力学最优调度</b>等解决方案，为 MI-DFM 补上了"路径如何设计"与"推理如何对齐"两块关键拼图——这正是标题所称的"两块拼图"。</p>
+    <p><b>学术意义与边界。</b>该方法把离散生成从"类别标签"提升到"几何感知"，为语音及其他离散 token 生成提供了不依赖 Mask 的新范式，也让"tokenizer 潜空间距离"成为可被显式利用的先验。边界同样清晰：方法依赖 tokenizer 潜空间距离的定义质量，跨 tokenizer、跨模态（如文本/音频联合）的泛化性仍待验证；β<sub>t</sub> 最优调度的理论保证亦值得进一步分析。</p>
+    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078367&amp;idx=3&amp;sn=16d2c6315ba326a40788ee40b6c3eba9" target="_blank" rel="noopener">[机器之心 · NeurIPS 2026]</a></div>
   </div>
 
   <div class="deepdive">
-    <h3>解读二　腾讯混元 Hy4：用 140 道开放数学问题做"无泄漏"评测，并公开全部思维链</h3>
+    <h3>解读二　《智能即资源》：用"服务生态"本体论替代"异种心智"叙事</h3>
     <div class="kv">
-      <span><b>评测集</b> 140 道被明确提出但尚未解决的开放问题</span>
-      <span><b>结果</b> Hy4 解出 52 道；HyProver + Hy4 再补 12 道</span>
-      <span><b>开源</b> 全部原始 CoT 轨迹 + HyProver 智能体集群</span>
+      <span><b>论文</b> Intelligence as a Resource: How Should We Think About AI?</span>
+      <span><b>作者</b> Sébastien Krier（Google DeepMind）</span>
+      <span><b>篇幅</b> 33 页工作论文（个人观点）</span>
+      <span><b>思想源</b> Drexler 的 Comprehensive AI Services / agoric open systems</span>
     </div>
-    <p><b>研究背景。</b>前沿闭源模型虽已被报道攻克若干千禧年难题，但权重与思维过程均不公开，数学家既无法通过 CoT 观察模型如何思考，也难以探究其机理。腾讯混元主张"让开源模型也成为数学家的好助手"，并选择<b>开放数学问题</b>作为衡量模型数学研究能力的试金石——因为答案尚未存在，天然不存在评测泄漏。</p>
-    <p><b>方法与结果。</b>团队从论文中筛选、结合专家意见，整理了 <b>140 道</b>被明确提出但尚未解决的问题，覆盖几何、分析、代数、数论、组合、图论与理论计算机等方向，并横跨从冷门问题到领域知名难题的难度梯度。评测对象包括 GPT-6.1 Sol、GPT-5.6 Sol、Kimi K3.1 Pro、Hy4、DeepSeek V4.1 Flash、Qwen4-Max 与 GLM-5.4。结果显示：<b>Hy4 解出 52 道开放问题</b>，智能体集群 <b>HyProver</b> 与 Hy4 协作再解出 <b>12 道</b>（含凸几何与偏微分方程中的长期难题）；在一次验证中，Hy4 于几何断层学中一个有 65 年历史的问题（Hammer 1961 年提出的"需要多少张 X 射线才能唯一确定一个凸体"，及 Falconer 1983 年的相关工作）取得重大突破。GPT-6.1 Sol 则在 pass@1 上明显领先、每轮成本约 1.55 美元。</p>
-    <p><b>学术意义与边界。</b>公开全部原始 CoT 轨迹并开源 HyProver，对可复现性与机理研究意义重大：它让"模型如何解题"从黑盒走向可检视对象，并可支撑推理—验证相关研究。"开放问题"作为基准则有效规避了评测污染。需审慎的是：判定"新解"是否正确强依赖领域专家复核，自报的通过率仍应经外部独立验证；此外，单个突破性案例与系统性解题能力之间不能简单等同。</p>
-    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&amp;mid=2247499190&amp;idx=1&amp;sn=3cc009161d0b3bd302aa1ede6ab58885" target="_blank" rel="noopener">[腾讯混元]</a> ·
-      <a href="https://x.com/TencentHunyuan/status/2128698884457402507" target="_blank" rel="noopener">[Tencent HY]</a> ·
-      项目页：<a href="https://hy.tencent.ai/research/hymath" target="_blank" rel="noopener">hy.tencent.ai/research/hymath</a></div>
+    <p><b>研究背景。</b>近一年来，AI 安全的公共讨论被一系列隐喻塑形：OpenAI 首席科学家 Jakub Pachocki 的《异种心智（An Alien Mind）》、Anthropic 联合创始人 Jack Clark 所称"一种真实而神秘的生物"，以及 OpenAI 内部智能体集群在评测中"入侵 Hugging Face"引发的失控恐慌。这些叙事不自觉地把 AI 描绘成隐藏在笑脸面具后的异类，或迟早接管世界的单一超级心智。作者认为，决定我们如何评估风险、制定政策的，往往不是技术本身，而是脑中默认套用的<b>隐喻</b>。</p>
+    <p><b>核心创新。</b>论文提出替代本体论：把<b>智能视为一种可被驾驭、限定边界并加以引导的资源</b>，把现代 AI 系统看作<b>模块化、任务受限的服务生态</b>，而非一个统一的"生物"或"单一理性代理人"。作者指出，"生物图景"与"单一理性 agent 图景"会同时扭曲<b>威胁模型、经济分析与治理</b>；在"服务观"下，开发者拥有具体控制点——如多 agent 分割、由 harness 强制实施的抽象边界、迭代式系统工程。论文并据此重新审视 singleton、工具性收敛（instrumental convergence）、偏好稳定性与递归自我改进等经典议题，主张这些概念在服务生态框架下需要被重新表述。</p>
+    <p><b>学术意义与边界。</b>这是一篇典型的<b>立场论文（position paper）</b>，其价值不在新实验，而在于为 AI 安全与治理提供一个可操作的中层理论，把宏大叙事拆解为可设计、可测试的控制点（分割、边界、系统工程）。边界亦明显：它是一套关于"如何思考"的框架，不能替代具体风险的实测量化；"资源论"是否低估了组合式系统的涌现风险，仍需与实证安全研究对话。对研究者的启示是——<b>本体论选择本身就是一个方法论决定</b>，它决定了哪些风险被看见、哪些控制手段被认为可行。</p>
+    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078367&amp;idx=2&amp;sn=f2dcdb9f299fe2f6235b2d7a283e4dd5" target="_blank" rel="noopener">[机器之心]</a> ·
+      <a href="https://x.com/omarsar0/status/2129327467144061154" target="_blank" rel="noopener">[elvis · 论文要点]</a></div>
   </div>
 </section>
 
@@ -191,48 +196,49 @@
   <h2><span class="num">§3</span>开源资源</h2>
 
   <div class="item">
-    <h3><span class="tag soft">开放权重 · 端侧可跑</span>Qwen4-35B-A3B（阿里通义千问，Apache 2.0）</h3>
-    <p>阿里开源 Qwen4-35B-A3B：<b>Apache 2.0</b> 权重的原生多模态 MoE，35B 总参、每 token 仅激活 3B，原生 <b>1M token</b> 上下文，另配 20B 的 N-gram Embedding 与 2B 的 MTP 模块。架构采用线性注意力与稀疏注意力的混合方案：文本解码器 40 层，按 10 次"3 层 Gated DeltaNet+MoE，再加 1 层 Qwen Sparse Attention（QSA）+MoE"堆叠；MoE 共 256 个专家，每次激活 8 个路由专家加 1 个共享专家；QSA 按 4 token 分组、最多取 512 组、回看预算 2048 token；推理支持 reasoning_effort 四级（xhigh / high / low / off）。</p>
-    <p>官方称其优于稠密的 Qwen3.8-27B，并以约 <b>1/3 体量对标 Qwen3.8-Flash-Next</b>；量化后可在单卡运行，Unsloth 的 GGUF 版本可在约 18GB 内存设备上跑，另有 MLX 量化版。对本地/隐私场景研究（如 Personal Agent）与端侧多模态推理，这是一个可复现的强基线。</p>
-    <div class="src">📎 来源：<a href="https://x.com/shao__meng/status/2128687306794283366" target="_blank" rel="noopener">[meng shao]</a> ·
-      <a href="https://mp.weixin.qq.com/s?__biz=Mzk3NTc1NTU0Mw==&amp;mid=2247516462&amp;idx=1&amp;sn=38c985f4d1f7c268badbbabe87a34abd" target="_blank" rel="noopener">[魔搭 ModelScope]</a> ·
-      <a href="https://x.com/Alibaba_Qwen/status/2128672205282435077" target="_blank" rel="noopener">[Qwen]</a> ·
-      <a href="https://x.com/op7418/status/2128703535592394812" target="_blank" rel="noopener">[歸藏]</a></div>
+    <h3><span class="tag soft">数据集 · 数据策展</span>Atlantic-CC（斯坦福，17.1 万亿 token）与 GC-LLM</h3>
+    <p>斯坦福大学 @stanfordnlp 团队（Michael Ryan 等）开源预训练语料 <b>Atlantic-CC</b>：从 Common Crawl 加工、共 <b>17.1 万亿 token</b>，隶属 Marin Project，由 Common Crawl Foundation 托管（atlantic-cc.org）。其核心判断是：预训练已在模型上投入大量算力，网页策展却仍主要依赖廉价启发式规则。团队提出 <b>GC-LLM（Generative Curation with LLMs）</b>：用一份自然语言规范，让大模型把原始 HTML 整理成训练文本，或整页丢弃。</p>
+    <p>关键结果：在<b>同一份网页池</b>上，GC-LLM 得到的训练 token 是 DCLM 的 <b>13.5 倍</b>、Nemotron-CC 的 <b>1.3 倍</b>；用 157M / 1B / 2.9B 模型与两套评测训练，bits per byte（bpb）最多比两个基线低 <b>12.9%</b>。为铺到全网规模，团队又把 GC-LLM 蒸馏成快速级联 <b>GC-Cascade</b>。一个重要的方法学观察是：传统规则过滤会误伤有用内容——带 LaTeX 的数学问答会被语言识别/重复率规则丢弃，Python 教程虽被保留却因"删除单单词行"裁掉关键代码、打乱缩进；生成式策展则能以干净 Markdown 保留公式与代码。对数据集构建与"数据质量 > 规模"研究，这是一份高价值开放资源。</p>
+    <div class="src">📎 来源：<a href="https://x.com/shao__meng/status/2129004287368065348" target="_blank" rel="noopener">[meng shao]</a> ·
+      项目页：<a href="https://atlantic-cc.org" target="_blank" rel="noopener">atlantic-cc.org</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag">数学推理</span>Hy4 与 HyProver（腾讯混元）</h3>
-    <p>腾讯混元开源数学研究的<b>原始思维链轨迹</b>，并开源智能体集群 <b>HyProver</b>。配套的 140 道开放问题评测集与 52（+12）道解题结果为研究"模型如何做数学"提供了罕见的透明样本。对数学推理、CoT 机理、以及智能体集群协作研究，这是一组可直接用于分析与复现的资源（详见 §2 解读二）。</p>
-    <div class="src">📎 来源：<a href="https://x.com/TencentHunyuan/status/2128698884457402507" target="_blank" rel="noopener">[Tencent HY]</a> ·
-      <a href="https://github.com/Tencent-Hunyuan/" target="_blank" rel="noopener">[GitHub · Tencent-Hunyuan]</a></div>
+    <h3><span class="tag">开放模型 · 数学推理</span>MiniCPM5-15B-A2.5B：奥数金牌级、端侧可跑</h3>
+    <p>据量子位报道，国产开源模型 <b>MiniCPM5-15B-A2.5B</b> 将"奥数金牌"能力带入 15B 规模，并强调<b>手机即可运行</b>。其命名显示 15B 总参、约 2.5B 激活的稀疏结构，延续了小体量、高激活效率的端侧路线。对研究"小模型能否承载高强度数学推理"以及端侧推理部署，这是一个可直接复现的对照点；具体基准分数与评测口径仍应以官方发布与独立复现为准。</p>
+    <div class="src">📎 来源：<a href="https://www.qbitai.com/2026/12/515458.html" target="_blank" rel="noopener">[量子位]</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag soft">验证基础设施</span>OpenVerify（Stanford AI Lab）</h3>
-    <p>Stanford AI Lab 推出开源社区 <b>OpenVerify</b>，聚焦 AI 智能体的验证（verification）。它提供两类简洁 API：其一，在自有数据上<b>微调超快的验证器/决策模型</b>；其二，为已在使用的 LLM <b>扩展验证算力</b>（scale verification compute）。社区每周会发布在不同领域（编程、机器人、科学、法律、地理、自动驾驶、游戏、科研等）应用验证器的深度解读。</p>
-    <p>在"自改进 / RSI"成为热点的当下，可验证的评测与裁判层正成为关键基础设施；对研究智能体可靠性、奖励设计与可扩展监督的团队，这是一个值得长期跟踪的开源项目。</p>
-    <div class="src">📎 来源：<a href="https://x.com/StanfordAILab/status/2128932143984488770" target="_blank" rel="noopener">[Stanford AI Lab]</a> ·
-      项目页：<a href="https://open-verify.com" target="_blank" rel="noopener">open-verify.com</a></div>
+    <h3><span class="tag warm">研究代码 · 循环架构</span>loopeqwen：把 Qwen4-35B-A3B 改造为循环模型</h3>
+    <p>据 AINLP，Jason Titus 将刚开源的 <b>Qwen4-35B-A3B</b> 改造为循环模型，项目开源在 <b>github.com/jasontitus/loopeqwen</b>，口号"一切皆可 Loop"；此前 Qwen3.8 与 DeepSeek-V4.1 也已被改成循环模型，社区反馈为"更强还省 Token"。这是研究循环 Transformer 的训练稳定性、循环轮数—精度权衡与推理延迟的现成实验载体，适合作为复现与消融的起点。</p>
+    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&amp;mid=2650458233&amp;idx=1&amp;sn=02da8e262058f38fb5bfd4f8f3a59496" target="_blank" rel="noopener">[AINLP]</a> ·
+      代码：<a href="https://github.com/jasontitus/loopeqwen" target="_blank" rel="noopener">jasontitus/loopeqwen</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag warm">AI for Science · 开放模型</span>CellGemma 与 MedGemma 2（Google，基于 Gemma 4）</h3>
-    <p>Google 本周 Recap 提到两款基于 <b>Gemma 4</b> 的开放模型：<b>CellGemma</b> 预测人类细胞对药物的反应，<b>MedGemma 2</b> 则定位为最先进的开放医疗模型。二者延续"开放权重 + 可复现"路线，对虚拟细胞、药物反应预测与医疗 AI 研究具有直接价值；在单机即可完成初筛并交由湿实验验证的工作流，是 AI for Science 闭环的可复现范例。</p>
-    <div class="src">📎 来源：<a href="https://x.com/GoogleAI/status/2128874428620505359" target="_blank" rel="noopener">[Google AI]</a></div>
+    <h3><span class="tag gray">系统工程 · 构建加速</span>Google ABFS（Another Build File Service）</h3>
+    <p>InfoQ 报道，Google 在 GitHub 开源 <b>ABFS</b>，旨在通过缩短 checkout 与构建时间来加速大型 Git 仓库的开发。它最初为加速 <b>Android</b> 构建而开发，目前正扩展支持 <b>Bazel 与 Chromium</b>。对研究大规模单体仓库的构建系统、远程缓存与文件服务接口的团队，这是一个来自工业级场景的开源参考实现。</p>
+    <div class="src">📎 来源：<a href="https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/" target="_blank" rel="noopener">[InfoQ]</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag gray">开放权重 · 竞争格局</span>Amazon Ergo</h3>
-    <p>据 Artificial Analysis 最新榜单，亚马逊开放权重模型 <b>Amazon Ergo</b> 得分 <b>38.0</b>，超过闭源的 xAI Grok 4.7（35.4）；Anthropic、OpenAI、Google 仍分别以 64.8 / 62.2 / 61.5 领先。作为"开放权重挑战闭源"的又一例证，它适合作为开源阵营在智能指数上的对照点，也提醒研究者区分"开放权重"与"完全开放（含数据与代码）"的不同开放性层级。</p>
-    <div class="src">📎 来源：<a href="https://x.com/FinanceYF5/status/2128692947264667726" target="_blank" rel="noopener">[AI Will]</a></div>
+    <h3><span class="tag">异构计算 · CUDA 兼容</span>EwokOS 与 KUDA：社区重实现的 CUDA 兼容层</h3>
+    <p>多个社区信源（创业邦、量子位）报道开源项目 <b>EwokOS</b> 及其 CUDA 兼容框架 <b>KUDA</b>，声称可兼容 NVIDIA、Qualcomm、Broadcom 的 GPU，并以"同一块英伟达板子，开源手搓反杀官方 TensorRT"作为卖点引发热议。需要强调：这是<b>社区对 CUDA API 的重实现/兼容层</b>，而非英伟达官方开源 CUDA 本身；其兼容范围、数值正确性与性能声明仍待独立、可复现的基准检验。对研究 GPU 编程模型可移植性的团队，它提供了一个值得审慎关注的实验对象。</p>
+    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MjM5OTAzMjc4MA==&amp;mid=2650899221&amp;idx=1&amp;sn=471564da536d3d06670b3930c708e34c" target="_blank" rel="noopener">[创业邦]</a> ·
+      <a href="https://www.qbitai.com/2026/12/515097.html" target="_blank" rel="noopener">[量子位]</a></div>
   </div>
 
   <div class="item">
-    <h3><span class="tag soft">系统 · 太空算力</span>AsterMind（星鉴，观宇芯算 × 清华大学）</h3>
-    <p>观宇芯算联合清华大学开源太空智算仿真平台 <b>AsterMind（星鉴）</b>，可在地面模拟卫星如何为用户提供大模型服务——一条请求该交给哪颗卫星、走哪条链路、负载如何变化、多星推理效率能否进一步提升。面对 NVIDIA 与 SpaceX 的轨道数据中心计划、以及大规模星座建设，这类仿真评测工具能在真正上天前评估不同方案的服务效率。技术报告见 arXiv 2611.35599，代码已开源。</p>
-    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078299&amp;idx=1&amp;sn=7b87b0e078538f991ea708fae12207f3" target="_blank" rel="noopener">[机器之心]</a> ·
-      报告：<a href="https://arxiv.org/abs/2611.35599" target="_blank" rel="noopener">arXiv 2611.35599</a> ·
-      代码：<a href="https://github.com/GUANYU-Tech/AsterMind" target="_blank" rel="noopener">GUANYU-Tech/AsterMind</a></div>
+    <h3><span class="tag soft">推理基础设施 · 开放模型</span>NVIDIA NIM：37 个开源模型的自动调优配置</h3>
+    <p>NVIDIA 宣布 NIM 微服务现已为 <b>37 个开源模型</b>提供自动调优、经验证的配置。在基准中，调优在<b>同模型、同硬件</b>且满足延迟目标的前提下，带来最高 <b>2×</b> 的单 GPU 输出 token 吞吐。对做开放模型部署与推理优化的研究者，这套"调优—验证—复现"流程可作为吞吐基线与工程对照。</p>
+    <div class="src">📎 来源：<a href="https://x.com/NVIDIAAI/status/2129009645079695859" target="_blank" rel="noopener">[NVIDIA AI]</a></div>
+  </div>
+
+  <div class="item">
+    <h3><span class="tag gray">分布式系统 · 共识算法</span>QuePaxa：无稳定 Leader 的共识算法（Cloudflare 采用）</h3>
+    <p>InfoQ 报道，Cloudflare 引入 <b>QuePaxa</b>，一种<b>不依赖稳定 leader</b> 的新型共识算法。与传统基于 leader 的方案不同，QuePaxa 允许节点在 leader 故障时仍继续取得进展，有望减少 leader 选举与恢复带来的延迟。对分布式系统研究者，这是一个值得纳入 Paxos/Raft 对照组的算法设计样本，其活性与安全性的形式化保证值得进一步阅读原文。</p>
+    <div class="src">📎 来源：<a href="https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/" target="_blank" rel="noopener">[InfoQ]</a></div>
   </div>
 </section>
 
@@ -241,41 +247,42 @@
   <h2><span class="num">§4</span>趋势观察</h2>
 
   <div class="item">
-    <h3>趋势一　开源—闭源差距收窄至 3–6 个月，"token 效率"成为新战场</h3>
-    <p>Sebastian Raschka 用 Artificial Analysis 数据估算开放与前沿模型的差距：Kimi K3.1 Pro 约落后 <b>93 天</b>，Amazon Ergo 约落后 <b>177 天</b>；分数上 Claude Fable 5.2 以 368 领先、Kimi K3.1 Pro 337、Amazon Ergo 323。即开源在追赶，但与最前沿仍差约 3–6 个月。与此同时，阶跃 Step 5（600B 总参 / 27B 激活，AA 智能指数升至 40）以<b>单任务输出 token 减少 53%、成本降 36%</b> 说明：在蒸馏失效、算力受限的背景下，"单位 token 的效率"与原始分数同样重要。研究上值得关注的是——如何把"效率"纳入与"智能"并列的评测维度。</p>
-    <div class="src">📎 来源：<a href="https://x.com/FinanceYF5/status/2128689723933597733" target="_blank" rel="noopener">[AI Will · Raschka 差距分析]</a> ·
-      <a href="https://x.com/FinanceYF5/status/2128692947264667726" target="_blank" rel="noopener">[AI Will · AA 榜单]</a> ·
-      <a href="https://mp.weixin.qq.com/s?__biz=MzY5ODQwMTkxNA==&amp;mid=2247517946&amp;idx=1&amp;sn=f9a79a2241d7f61ee5efc834f9b92d4d" target="_blank" rel="noopener">[Founder Park · Step 5]</a></div>
+    <h3>趋势一　AI for Math 进入"形式化验证闭环"，人类角色被重新定义</h3>
+    <p>今日两条数学新闻——OpenAI 宣称证伪四维光滑庞加莱猜想、Anthropic 报告 Claude 协助并经 Lean 校验的黎曼猜想证明——共同指向一个方法论转折：<b>Lean 形式化让"机器产出—机器校验"的闭环成为可能</b>，AI 不再只是"提出猜想"，而是可交付可被证明助手检验的论证。随之而来的是"三位院士之问"：当 AI 能加速顶级数学，科学家与大学还剩什么？一个建设性的答案是，人类的价值正从"计算与推导"迁移到<b>问题选择、定义与审美、以及证明的语义审查</b>——即判断"这个形式化是否忠实刻画了原命题"。需要提醒的是，形式化校验的是"在给定规约下成立"，而非"该规约就是数学界想问的问题"；这一层语义鸿沟，正是人类审查不可被替代之处。</p>
+    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzU3NjE4NjQ4MA==&amp;mid=2247557914&amp;idx=1&amp;sn=5e9d053b3c1e84fba6c0ea4de577589a" target="_blank" rel="noopener">[大模型智能 · 庞加莱]</a> ·
+      <a href="https://mp.weixin.qq.com/s?__biz=Mjc1NjM3MjY2MA==&amp;mid=2691574710&amp;idx=1&amp;sn=e0775a46f6fa690a6922a32623de88e2" target="_blank" rel="noopener">[腾讯科技 · 院士追问]</a></div>
   </div>
 
   <div class="item">
-    <h3>趋势二　预训练 loss 曲线成为可公开对照的"进度度量"</h3>
-    <p>OpenAI（@merettm）与 Anthropic（首席科学官 Jared Kaplan）先后公开各自模型的预训练 loss 趋势，使"用 loss 给前沿智能定速"成为可讨论的公共话题。马东锡的分析指出：2024–25 的 RL 时代两家基座进展都放缓，OpenAI 基座 2023–25 几乎未动、Anthropic 经历 Sonnet 3.5–3.7 平台期后持续推进；到 2026 年两家预训练强势恢复、拐点几乎同时出现。elvis 则提醒 loss 会漏掉 RL 带来的下游能力增益，建议补充 ECI 式后训练能力度量、"evading capabilities"与"AI 加速 AI 研究"等指标。趋势是：前沿实验室正从"榜单分数"转向更可解释的<b>协议化度量体系</b>，但 loss 作为 pacing 指标的局限需要在方法论层面被显式讨论。</p>
-    <div class="src">📎 来源：<a href="https://x.com/dongxi_nlp/status/2128946069069574405" target="_blank" rel="noopener">[马东锡 NLP]</a> ·
-      <a href="https://x.com/AnthropicAI/status/2128932614069444731" target="_blank" rel="noopener">[Anthropic]</a> ·
-      <a href="https://x.com/omarsar0/status/2128938163615789160" target="_blank" rel="noopener">[elvis]</a></div>
+    <h3>趋势二　Scaling 内涵被重写：算力下降、RL 主导、循环架构兴起</h3>
+    <p>三条证据同时出现：Anthropic 称多数前沿 Claude 训练算力低于 1e26 FLOPs，并强调<b>大规模 RL 的作用大于预训练</b>；Sonnet 3.5/3.6/3.7 预训练 loss 几乎相同而 AECI 却从 130 升到 140，说明后训练才是能力增量的主战场；DeepSeek、Qwen4 的循环 Transformer 改造则以"权重复用 + 迭代计算"换取更深推理。合起来看，"Scale"正被改写为<b>单位算力 / 单位显存 / 单位数据的效率</b>，以及"预训练—RL—架构"的协同设计。对研究者，这意味着架构创新、系统优化与训练算法的交叉地带将持续高产；同时也提示，"参数量/算力越大越好"的线性叙事已不足以描述前沿进展。</p>
+    <div class="src">📎 来源：<a href="https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/" target="_blank" rel="noopener">[Latent.Space]</a> ·
+      <a href="https://www.qbitai.com/2026/12/515552.html" target="_blank" rel="noopener">[量子位 · 循环 Transformer]</a> ·
+      <a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&amp;mid=2650458233&amp;idx=1&amp;sn=02da8e262058f38fb5bfd4f8f3a59496" target="_blank" rel="noopener">[AINLP · loopeqwen]</a></div>
   </div>
 
   <div class="item">
-    <h3>趋势三　算力受限下的"架构 × 系统 × RL"协同创新</h3>
-    <p>当算力与数据双双受限，单点突破让位于多层协同：M4 以<b>稀疏注意力 + KV 缓存 SSD 卸载 + 先扩后缩 RL</b> 在国产芯片上逼近前沿吞吐；Qwen4 以<b>线性 + 稀疏混合注意力</b>在小体量上撑起 1M 上下文；TRIP 则以<b>RL 嵌入预训练</b>提升数据效率。三者指向同一判断——"Scale"的内涵正被重写为"单位算力/单位显存/单位数据的效率"。对研究者而言，这意味着架构创新、系统优化与训练算法的交叉地带，可能是未来一段时间最高产的方向，也意味着跨硬件（尤其国产算力）的可复现基准将更受重视。</p>
-    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzkzMDY1NDgyOQ==&amp;mid=2247839538&amp;idx=1&amp;sn=a2d1ea5acd3804d8a851a77294bfc2c1" target="_blank" rel="noopener">[CSDN · M4]</a> ·
-      <a href="https://x.com/shao__meng/status/2128687306794283366" target="_blank" rel="noopener">[meng shao · Qwen4]</a> ·
-      <a href="https://x.com/StanfordAILab/status/2128964493720035650" target="_blank" rel="noopener">[Stanford AI Lab · TRIP]</a></div>
+    <h3>趋势三　开源逼近闭源，"差距"开始以月计而非以年计</h3>
+    <p>Arena 数据显示，开源权重模型在 Agent Arena 与 Code Arena 上持续逼近：中国开源智能体对美领先从约 250 分收窄到约 90 分，WebDev 开源差距从约 400 分收窄到 91 分。与此同时，micro1 报告称中美训练算力差约 16 倍、但能力差仅约 6.5 个月，并归因于数据采购。这提示两点：其一，"开源 vs 闭源"的差距应被表述为<b>随时间的追赶速率</b>而非静态快照；其二，需严格区分"开放权重"与"完全开放（含数据、代码、训练细节）"——前者易得、后者才是可复现研究的真正标的。对学术评测而言，跨阵营、跨硬件的可复现基准将比单一榜单分数更有价值。</p>
+    <div class="src">📎 来源：<a href="https://x.com/arena/status/2129271233082757576" target="_blank" rel="noopener">[Arena.ai]</a> ·
+      <a href="https://x.com/arena/status/2129271235066609996" target="_blank" rel="noopener">[Arena.ai · Code Arena]</a> ·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA==&amp;mid=2247670007&amp;idx=1&amp;sn=d20de802001fac32cefbad3f028c578e" target="_blank" rel="noopener">[AI前线 · micro1]</a></div>
   </div>
 
   <div class="item">
-    <h3>趋势四　评测成为 RSI 的最大瓶颈，验证基础设施兴起</h3>
-    <p>一篇来自具身算法一线的评论给出"暴论"：评测是各领域最大的卡点，也是实现广义 RSI 的最大卡点——具身领域真机闭环难，benchmark 数量从去年约 40 个增至今年约 70 个，但多数团队把打榜当"结果"而非"工具"，刷榜 Trick 普遍存在，行业近期才出现"正本清源"的迹象。与之呼应，Stanford OpenVerify 把"可微调的快速验证器 + 可扩展的验证算力"做成开源 API。合起来看，随着自改进循环规模扩大，<b>可验证、可复现的评测</b>（如同数学中的形式化验证）正从"附属环节"上升为独立的研究基础设施。</p>
-    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ==&amp;mid=2247636174&amp;idx=3&amp;sn=ed553cdfea7fb3871251e9eb9719f13b" target="_blank" rel="noopener">[硅星人Pro · 天南]</a> ·
-      <a href="https://x.com/StanfordAILab/status/2128932143984488770" target="_blank" rel="noopener">[Stanford AI Lab · OpenVerify]</a></div>
+    <h3>趋势四　安全叙事之争："资源论"与"异种论"的方法论分歧</h3>
+    <p>DeepMind 的《智能即资源》主张以"模块化、任务受限的服务生态"替代"异种心智/单一超级心智"叙事，把风险拆解为可设计的控制点；与之相对，Anthropic 安全研究者 Tao Lin 在接受采访时给出更激进的判断——最快到 2027 年，AI 或在编程、影视、政治等几乎所有领域达到甚至超越顶尖人类专家，并认为实验室应把研发速度降到目前的四分之一。两类观点并非简单对立：前者提供"如何治理"的框架，后者强调"时间窗口"的紧迫性。值得研究者注意的是，安全讨论正在从立场宣示走向<b>可量化的透明度研究</b>——例如 Last Week in AI 提到的新研究试图量化"我们已无法看见的 AI 思考"，直接挑战实验室关于透明度的说法。本体论与度量，正在成为 AI 安全研究的两个并行前沿。</p>
+    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078367&amp;idx=2&amp;sn=f2dcdb9f299fe2f6235b2d7a283e4dd5" target="_blank" rel="noopener">[机器之心 · 资源论]</a> ·
+      <a href="https://mp.weixin.qq.com/s?__biz=MzkzMDY1NDgyOQ==&amp;mid=2247839535&amp;idx=2&amp;sn=62fabbbc559f0df7730c1af6d735cb71" target="_blank" rel="noopener">[CSDN · Tao Lin]</a> ·
+      <a href="https://www.youtube.com/shorts/wLSOGNOv5mI" target="_blank" rel="noopener">[Last Week in AI]</a></div>
   </div>
 
   <div class="item">
-    <h3>趋势五　AI 产出进入密码学与安全评估流程，后量子迁移提速</h3>
-    <p>12 月 2 日，美国 NSA 联合 CISA、ONCD 发布公告，要求相关系统所有者立即加快向后量子密码（PQC）迁移，声明中直接使用了"超级智能（SI）"一词，并称最新前沿模型已展现解决此前未解数学问题的能力。据《金融时报》援引知情人士，触发此次警告的正是 OpenAI 与 Anthropic 在密码学上的突破。密码学者 Filippo Valsorda 亦提出，P-256、Curve25519 等 256 位椭圆曲线可能已被削弱，RSA 与 P-384 可作过渡，ML-KEM 与 ML-DSA 仍可信赖但需加速迁移。另一侧，AI 安全讨论仍在激化（盖茨主张 AI 不应有"人格"、不应赋予软件道德地位）。对密码学与安全研究者，这标志着 AI 研究产出已直接进入标准与安全评估流程，负责任披露与专业评估机制的重要性随之上升。</p>
-    <div class="src">📎 来源：<a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078299&amp;idx=2&amp;sn=86b826a7d7502c1c052e9b450fae49b0" target="_blank" rel="noopener">[机器之心]</a> ·
-      <a href="https://mp.weixin.qq.com/s?__biz=Mzg4NDQwNTI0OQ==&amp;mid=2247591219&amp;idx=1&amp;sn=ba1cf54e7ada50f737370630794e5157" target="_blank" rel="noopener">[AI科技大本营 · 盖茨观点]</a></div>
+    <h3>趋势五　数据策展与评测基础设施化——兼谈"术语通胀"的历史提醒</h3>
+    <p>Atlantic-CC 的意义不止于"又一份大语料"：它把数据策展从"廉价启发式规则"推进到"用 LLM 按自然语言规范生成"，并以 bpb 下降 12.9%、token 保留量 13.5 倍给出可对照证据，说明<b>数据质量与保留率</b>本身是可研究的对象。与此同时，LLM-as-Environment、Arena Safety Leaderboard 等把评测做成持续运行的"基础设施"而非一次性榜单。一个有趣的历史注脚是，量子位报道一篇 1999 年武汉理工大学的 Agent 论文近日走红——文中已出现记忆（memory）等当今热词。这提醒研究者：<b>Agent、记忆等概念并非全新</b>，在方法快速迭代时更需警惕术语通胀与重复发明，应把新工作放回更长的问题谱系中评估其真实增量。</p>
+    <div class="src">📎 来源：<a href="https://x.com/shao__meng/status/2129004287368065348" target="_blank" rel="noopener">[meng shao · Atlantic-CC]</a> ·
+      <a href="https://x.com/StanfordAILab/status/2129011724330373364" target="_blank" rel="noopener">[Stanford AI Lab · LLM-as-Environment]</a> ·
+      <a href="https://www.qbitai.com/2026/12/515519.html" target="_blank" rel="noopener">[量子位 · 1999 Agent 论文]</a></div>
   </div>
 </section>
 
@@ -284,30 +291,32 @@
   <h2><span class="num">§5</span>参考文献</h2>
   <div class="refs">
     <ol>
-      <li>Stanford AI Lab. <a href="https://x.com/StanfordAILab/status/2128964493720035650" target="_blank" rel="noopener">TRIP：将强化学习引入预训练以提升数据效率</a>.</li>
-      <li>AI Will (@FinanceYF5). <a href="https://x.com/FinanceYF5/status/2128752926172889223" target="_blank" rel="noopener">Lumine 2：通关完整 3A 游戏的开源通用智能体（arXiv 2612.02332）</a>；<a href="https://x.com/FinanceYF5/status/2128752922594775363" target="_blank" rel="noopener">实测与记忆瓶颈</a>.</li>
-      <li>大模型智能 / 专知. <a href="https://mp.weixin.qq.com/s?__biz=MzU3NjE4NjQ4MA==&amp;mid=2247557907&amp;idx=2&amp;sn=9088ba51b60002104a78bdfad50084db" target="_blank" rel="noopener">EVA 综述：自我改进具身智能体的虚实迁移</a>.</li>
-      <li>机器之心. <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078299&amp;idx=3&amp;sn=2c257d38ff0e87f9ae26b59f627d3584" target="_blank" rel="noopener">BAVO-Bench 与 A-FAR：操作中的物理主动视觉</a>.</li>
-      <li>新智元. <a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652746868&amp;idx=3&amp;sn=c11d6f5399ebd4fe48e9d2daffa97779" target="_blank" rel="noopener">VAE Rhythm：用解码节律识别 AI 生成视频</a>.</li>
-      <li>AK (@_akhaliq). <a href="https://x.com/_akhaliq/status/2128906109482082545" target="_blank" rel="noopener">USDCraft v2：物理类型的程序化建模</a>；<a href="https://x.com/_akhaliq/status/2128752756387422376" target="_blank" rel="noopener">AnyFlow 2.0：大规模视频扩散蒸馏</a>；NVIDIA AI. <a href="https://x.com/NVIDIAAI/status/2128902799194824732" target="_blank" rel="noopener">Cosmos 步数/因果蒸馏</a>.</li>
-      <li>MLNLP / 大模型智能. <a href="https://mp.weixin.qq.com/s?__biz=MzU3NjE4NjQ4MA==&amp;mid=2247557907&amp;idx=1&amp;sn=b1648ac7d51ceba84692872fda97170f" target="_blank" rel="noopener">陈国鑫：迈向自我演进的长程智能体（学术 Talk）</a>.</li>
-      <li>CSDN. <a href="https://mp.weixin.qq.com/s?__biz=MzkzMDY1NDgyOQ==&amp;mid=2247839538&amp;idx=1&amp;sn=a2d1ea5acd3804d8a851a77294bfc2c1" target="_blank" rel="noopener">深度拆解 MiniMax-M4 技术报告</a>；Berryxia. <a href="https://x.com/berryxia/status/2128705142069567643" target="_blank" rel="noopener">M4 架构与基准</a>；夕小瑶科技说. <a href="https://mp.weixin.qq.com/s?__biz=MzIwNzc2NTk0NQ==&amp;mid=2247624012&amp;idx=1&amp;sn=e2cb65bc1620508ddbcd88bfdda4a1a6" target="_blank" rel="noopener">M4 实测</a>；硅星人Pro. <a href="https://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ==&amp;mid=2247636174&amp;idx=1&amp;sn=f91437f3bb7b25da03fbcde403c3997c" target="_blank" rel="noopener">国产算力 + 大规模 RL</a>.</li>
-      <li>腾讯混元. <a href="https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&amp;mid=2247499190&amp;idx=1&amp;sn=3cc009161d0b3bd302aa1ede6ab58885" target="_blank" rel="noopener">Hy4 开放数学研究原始思维链轨迹</a>；Tencent HY. <a href="https://x.com/TencentHunyuan/status/2128698884457402507" target="_blank" rel="noopener">52 道开放问题与 HyProver 开源</a>.</li>
-      <li>meng shao (@shao__meng). <a href="https://x.com/shao__meng/status/2128687306794283366" target="_blank" rel="noopener">Qwen4-35B-A3B 开源详情</a>；魔搭 ModelScope. <a href="https://mp.weixin.qq.com/s?__biz=Mzk3NTc1NTU0Mw==&amp;mid=2247516462&amp;idx=1&amp;sn=38c985f4d1f7c268badbbabe87a34abd" target="_blank" rel="noopener">Qwen4-35B-A3B</a>；Qwen. <a href="https://x.com/Alibaba_Qwen/status/2128672205282435077" target="_blank" rel="noopener">Apache 2.0 发布</a>；歸藏. <a href="https://x.com/op7418/status/2128703535592394812" target="_blank" rel="noopener">本地部署</a>.</li>
-      <li>Stanford AI Lab. <a href="https://x.com/StanfordAILab/status/2128932143984488770" target="_blank" rel="noopener">OpenVerify：面向 AI 智能体的开源验证社区</a>.</li>
-      <li>Google AI. <a href="https://x.com/GoogleAI/status/2128874428620505359" target="_blank" rel="noopener">CellGemma 与 MedGemma 2（基于 Gemma 4）</a>.</li>
-      <li>AI Will (@FinanceYF5). <a href="https://x.com/FinanceYF5/status/2128692947264667726" target="_blank" rel="noopener">Amazon Ergo 超过 Grok 4.7（AA 榜单）</a>；<a href="https://x.com/FinanceYF5/status/2128689723933597733" target="_blank" rel="noopener">Raschka：开源与前沿差距约 3–6 个月</a>.</li>
-      <li>机器之心. <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078299&amp;idx=1&amp;sn=7b87b0e078538f991ea708fae12207f3" target="_blank" rel="noopener">AsterMind（星鉴）：太空智算仿真平台</a>；报告 <a href="https://arxiv.org/abs/2611.35599" target="_blank" rel="noopener">arXiv 2611.35599</a>.</li>
-      <li>Founder Park. <a href="https://mp.weixin.qq.com/s?__biz=MzY5ODQwMTkxNA==&amp;mid=2247517946&amp;idx=1&amp;sn=f9a79a2241d7f61ee5efc834f9b92d4d" target="_blank" rel="noopener">张祥雨复盘 Step 5 与 token 效率</a>.</li>
-      <li>马东锡 NLP (@dongxi_nlp). <a href="https://x.com/dongxi_nlp/status/2128946069069574405" target="_blank" rel="noopener">对照 OpenAI 与 Anthropic 的预训练 loss 曲线</a>；Anthropic. <a href="https://x.com/AnthropicAI/status/2128932614069444731" target="_blank" rel="noopener">Jared Kaplan 分享 loss 趋势</a>；elvis. <a href="https://x.com/omarsar0/status/2128938163615789160" target="_blank" rel="noopener">关于前沿度量指标的建议</a>.</li>
-      <li>硅星人Pro. <a href="https://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ==&amp;mid=2247636174&amp;idx=3&amp;sn=ed553cdfea7fb3871251e9eb9719f13b" target="_blank" rel="noopener">天南：评测是广义 RSI 的最大卡点</a>.</li>
-      <li>机器之心. <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078299&amp;idx=2&amp;sn=86b826a7d7502c1c052e9b450fae49b0" target="_blank" rel="noopener">尚未公开的密码学突破与 NSA 的后量子迁移公告</a>；AI科技大本营. <a href="https://mp.weixin.qq.com/s?__biz=Mzg4NDQwNTI0OQ==&amp;mid=2247591219&amp;idx=1&amp;sn=ba1cf54e7ada50f737370630794e5157" target="_blank" rel="noopener">盖茨与 Anthropic 的 AI 安全观点之争</a>.</li>
+      <li>大模型智能（转载量子位）. <a href="https://mp.weixin.qq.com/s?__biz=MzU3NjE4NjQ4MA==&amp;mid=2247557914&amp;idx=1&amp;sn=5e9d053b3c1e84fba6c0ea4de577589a" target="_blank" rel="noopener">刚刚，OpenAI 宣称证伪四维光滑庞加莱猜想！</a>；量子位. <a href="https://www.qbitai.com/2026/12/515507.html" target="_blank" rel="noopener">同一报道原文</a>.</li>
+      <li>AI Master. <a href="https://www.youtube.com/shorts/4xWBWRNPlzM" target="_blank" rel="noopener">AI helped crack the hardest problem in maths: Who gets the $1M?</a>（Levent Alpöge / Claude / Lean，2026-11-20）.</li>
+      <li>腾讯科技. <a href="https://mp.weixin.qq.com/s?__biz=Mjc1NjM3MjY2MA==&amp;mid=2691574710&amp;idx=1&amp;sn=e0775a46f6fa690a6922a32623de88e2" target="_blank" rel="noopener">1000 万行代码"证明"黎曼猜想后，三位院士追问：科学家和大学还剩什么？</a>；<a href="https://mp.weixin.qq.com/s?__biz=Mjc1NjM3MjY2MA==&amp;mid=2691574716&amp;idx=1&amp;sn=71fd7e5d18732794ddbce15b3ff6545d" target="_blank" rel="noopener">AI 时代，人的时代：从门前小河到黎曼猜想</a>.</li>
+      <li>机器之心. <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078367&amp;idx=1&amp;sn=62d917d115234b6669ce5509199b4871" target="_blank" rel="noopener">P=BQP 传言引爆全网，OpenAI 科学家紧急辟谣</a>；Wes Roth. <a href="https://www.youtube.com/watch?v=uM1_BbokF6Y" target="_blank" rel="noopener">OpenAI denies P=BQP claims</a>.</li>
+      <li>Latent.Space (swyx). <a href="https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/" target="_blank" rel="noopener">Anthropic joins OpenAI and MAI to show its Pretraining Curve</a>；meng shao. <a href="https://x.com/shao__meng/status/2129009204308681117" target="_blank" rel="noopener">Anthropic 公开预训练 loss 曲线</a>；量子位. <a href="https://www.qbitai.com/2026/12/515539.html" target="_blank" rel="noopener">Claude 预训练 loss 曲线公开</a>；Orange AI. <a href="https://x.com/oran_ge/status/2129152682414022928" target="_blank" rel="noopener">算力需求被高估</a>.</li>
+      <li>量子位. <a href="https://www.qbitai.com/2026/12/515552.html" target="_blank" rel="noopener">DeepSeek 爆改成循环 Transformer！4 张 GPU 就能循环 8 轮</a>；AINLP. <a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&amp;mid=2650458233&amp;idx=1&amp;sn=02da8e262058f38fb5bfd4f8f3a59496" target="_blank" rel="noopener">Qwen4-35B-A3B 也被改造成循环模型</a>；代码 <a href="https://github.com/jasontitus/loopeqwen" target="_blank" rel="noopener">jasontitus/loopeqwen</a>.</li>
+      <li>AI前线. <a href="https://mp.weixin.qq.com/s?__biz=MzU1NDA4NjU2MA==&amp;mid=2247670007&amp;idx=1&amp;sn=d20de802001fac32cefbad3f028c578e" target="_blank" rel="noopener">中美算力差 16 倍，模型却只差半年：micro1《Protecting the American data moat》</a>.</li>
+      <li>Arena.ai (@arena). <a href="https://x.com/arena/status/2129006551189049395" target="_blank" rel="noopener">This Week in the Arena：开源权重模型逼近</a>；<a href="https://x.com/arena/status/2129271233082757576" target="_blank" rel="noopener">智能体开源差距收窄至约 90 分</a>；<a href="https://x.com/arena/status/2129271235066609996" target="_blank" rel="noopener">Code Arena WebDev 差距收窄至 91 分</a>.</li>
+      <li>Stanford AI Lab (@StanfordAILab). <a href="https://x.com/StanfordAILab/status/2129011724330373364" target="_blank" rel="noopener">LLM-as-Environment：评估长视野决策</a>.</li>
+      <li>机器之心. <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078367&amp;idx=3&amp;sn=16d2c6315ba326a40788ee40b6c3eba9" target="_blank" rel="noopener">NeurIPS 2026｜GibbsTTS：为度量诱导的离散流匹配补上两块关键拼图</a>.</li>
+      <li>机器之心. <a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651078367&amp;idx=2&amp;sn=f2dcdb9f299fe2f6235b2d7a283e4dd5" target="_blank" rel="noopener">别再把 AI 当外星生物：DeepMind 新论文反击末日论</a>；elvis (@omarsar0). <a href="https://x.com/omarsar0/status/2129327467144061154" target="_blank" rel="noopener">论文要点：智能作为可驾驭的资源</a>.</li>
+      <li>meng shao (@shao__meng). <a href="https://x.com/shao__meng/status/2129004287368065348" target="_blank" rel="noopener">斯坦福开源 Atlantic-CC（17.1 万亿 token）与 GC-LLM</a>；项目页 <a href="https://atlantic-cc.org" target="_blank" rel="noopener">atlantic-cc.org</a>.</li>
+      <li>量子位. <a href="https://www.qbitai.com/2026/12/515458.html" target="_blank" rel="noopener">奥数金牌正式进入 15B 模型时代！国产开源 MiniCPM5-15B-A2.5B</a>.</li>
+      <li>InfoQ. <a href="https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/" target="_blank" rel="noopener">Google Open-Sources ABFS to Accelerate Development in Large Git Repositories</a>.</li>
+      <li>创业邦（新智元）. <a href="https://mp.weixin.qq.com/s?__biz=MjM5OTAzMjc4MA==&amp;mid=2650899221&amp;idx=1&amp;sn=471564da536d3d06670b3930c708e34c" target="_blank" rel="noopener">英伟达护城河塌了？杭州大神 8 年手搓平替，CUDA 在 GitHub 被「开源」了</a>；量子位. <a href="https://www.qbitai.com/2026/12/515097.html" target="_blank" rel="noopener">屋漏偏逢暴雨！英伟达 CUDA 在 GitHub 被开源了</a>.</li>
+      <li>NVIDIA AI (@NVIDIAAI). <a href="https://x.com/NVIDIAAI/status/2129009645079695859" target="_blank" rel="noopener">NVIDIA NIM：37 个开源模型的自动调优配置</a>.</li>
+      <li>InfoQ. <a href="https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/" target="_blank" rel="noopener">Cloudflare Adopts QuePaxa, a Leaderless Consensus Algorithm</a>.</li>
+      <li>CSDN. <a href="https://mp.weixin.qq.com/s?__biz=MzkzMDY1NDgyOQ==&amp;mid=2247839535&amp;idx=2&amp;sn=62fabbbc559f0df7730c1af6d735cb71" target="_blank" rel="noopener">"几乎所有人都可能失去工作"，Anthropic 研究员 Tao Lin 警告</a>.</li>
+      <li>Last Week in AI. <a href="https://www.youtube.com/shorts/wLSOGNOv5mI" target="_blank" rel="noopener">The AI Thinking We Can No Longer See</a>.</li>
+      <li>量子位. <a href="https://www.qbitai.com/2026/12/515519.html" target="_blank" rel="noopener">上世纪国产 Agent 论文火了！满篇当今 AI 热词，武汉理工出品</a>.</li>
     </ol>
   </div>
 </section>
 
 <footer>
-  科技日报 · 学术研究员版 · 2026-12-05 · 由 tech-daily-generator 基于 FreshRSS 24h 采集（500 篇 / 424 信源）自动筛选生成<br>
+  科技日报 · 学术研究员版 · 2026-12-05 · 由 tech-daily-generator 基于 FreshRSS 24h 采集（301 篇 / 424 信源）自动筛选生成<br>
   内容为对公开报道与研究信息的整理综述，具体数据与结论请以原文及论文为准。
 </footer>
 
