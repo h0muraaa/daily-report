@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发者实践版 · 科技日报 · 2026-12-08</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2230;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-2: #7ee787;
+    --warn: #ffa657;
+    --keyword: #ff7b72;
+    --string: #a5d6ff;
+    --comment: #6e7681;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'Courier New', monospace;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Header */
+  header {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #161b22 0%, #1b2433 100%);
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--warn));
+  }
+  header h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    color: #f0f6fc;
+    letter-spacing: 0.5px;
+  }
+  header h1 .tag {
+    color: var(--accent-2);
+    font-size: 14px;
+    border: 1px solid var(--accent-2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  header .meta {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  header .meta span { color: var(--accent); }
+  .prompt-line { color: var(--comment); font-size: 13px; margin-top: 14px; }
+  .prompt-line .caret { color: var(--accent-2); }
+
+  /* Section */
+  section { margin-bottom: 44px; }
+  .sec-title {
+    font-size: 20px;
+    color: #f0f6fc;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title .num {
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .sec-title .hint { font-size: 12px; color: var(--muted); font-weight: normal; }
+
+  /* Card list */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #f0f6fc;
+    line-height: 1.5;
+  }
+  .card h3 .rank {
+    display: inline-block;
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: var(--accent);
+    color: #0d1117;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .card p { margin: 8px 0; color: var(--text); }
+  .card .why {
+    color: var(--accent-2);
+    font-size: 13.5px;
+    border-left: 2px solid var(--accent-2);
+    padding-left: 12px;
+    margin: 10px 0 6px;
+  }
+  .card .why::before { content: "// "; color: var(--comment); }
+
+  /* Source link */
+  .src {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+  .src a {
+    color: var(--string);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .src::before { content: "📎 "; }
+
+  /* Deep dive */
+  .deep {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+  }
+  .deep h3 { margin: 0 0 12px; font-size: 18px; color: #f0f6fc; }
+  .deep p { margin: 10px 0; }
+  .deep .kicker {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--warn);
+    border: 1px solid var(--warn);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 12px;
+  }
+  .deep ul { margin: 10px 0; padding-left: 22px; }
+  .deep li { margin: 5px 0; }
+  code.inline {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 13px;
+    color: var(--string);
+  }
+  .codeblock {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+    color: var(--text);
+  }
+  .codeblock .k { color: var(--keyword); }
+  .codeblock .s { color: var(--string); }
+  .codeblock .c { color: var(--comment); }
+
+  /* tool grid */
+  .tool-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .tool {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .tool h4 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+  .tool p { margin: 6px 0; font-size: 14px; }
+
+  /* practice list */
+  .practice {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .practice h4 { margin: 0 0 8px; font-size: 15px; color: var(--warn); }
+  .practice p { margin: 6px 0; font-size: 14px; }
+
+  /* sources */
+  .sources {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+  }
+  .sources ol { margin: 0; padding-left: 22px; }
+  .sources li { margin: 8px 0; font-size: 13.5px; color: var(--text); }
+  .sources a { color: var(--string); text-decoration: none; }
+  .sources a:hover { color: var(--accent); text-decoration: underline; }
+  .sources .feed { color: var(--muted); font-size: 12px; }
+
+  footer {
+    text-align: center;
+    color: var(--comment);
+    font-size: 12px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  footer .blink { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>科技日报 · 开发者实践版 <span class="tag">&lt;/dev&gt;</span></h1>
+    <div class="meta">
+      📅 <span>2026-12-08</span> &nbsp;|&nbsp; 数据窗口 <span>2026-12-07 05:50 → 2026-12-08 05:50</span><br>
+      📊 采集 <span>544</span> 条 / <span>424</span> 个信息源 &nbsp;|&nbsp; 面向 <span>程序员 · 工程师</span>
+    </div>
+    <div class="prompt-line">$ reader@daily-report:~ <span class="caret">▊</span> cat developer_practice.md --today</div>
+  </header>
+
+  <!-- ============ 1. 今日技术热榜 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">01</span> 今日技术热榜 <span class="hint">// 8 项开发者相关动态</span></div>
+
+    <div class="card">
+      <h3><span class="rank">1</span>SGLang 宣布 v1.0：约 95% 合并 PR 已由 Agent 产出，进入「AI-driven development」</h3>
+      <p>SGLang 峰会上 Ying Sheng 宣布项目进入 v1.0，但真正的信号是开发模式本身的变化：自 10 月起约 95% 的合并 PR 由 Agent 完成，仓库里沉淀了 36 个可复用的 coding Agent Skills，还配有自动化 review Agent 和追踪失败的 CI。约 20 万行代码由 Agent 完成重构，自动化优化产出的 Megakernel 带来约 2.1× 加速。团队同时拉起包含 NVIDIA、AMD、Intel、Google、Meta、Cloudflare 等的 SGLang Consortium，强调「人负责提问题、定优先级、看出哪里不对」，集体知识在 AI 能执行之后反而更值钱。</p>
+      <div class="why">看点：一个高活跃开源项目把 Agent 深度嵌入 PR / Review / CI 全链路，是观察「人机协作研发」落地形态的一手样本。</div>
+      <div class="src"><a href="https://x.com/shao__meng/status/2130144705665237039" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">2</span>GitHub Copilot Fusion 登顶 Coding Agent Index，成本仅为 Opus 方案约 1/3</h3>
+      <p>GitHub 发布 Copilot Fusion：面对一个可能包含数百次模型调用的长任务，它逐轮判断哪些是「读文件、跑测试、修 import」这类常规调用、哪些是决定成败的关键调用，然后分别为其选择模型、工作流与推理强度，避免用最强模型处理琐事、也不用弱模型硬扛难题。在独立的 Artificial Analysis Coding Agent Index 上，Copilot Fusion Max 排名第一，单任务成本约为 Claude Code + Opus 5.5(max) 的三分之一；Terminal-Bench 4.1 解析率达 71.2%，领先前沿模型约 5.4 个百分点。</p>
+      <div class="why">看点：核心工程难点不是「用哪个模型」，而是「如何低成本地逐轮区分难易」，值得所有自建 agent 编排的人参考。</div>
+      <div class="src"><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noopener">[来源: The GitHub Blog]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">3</span>JetBrains Rider 2026.3.1：一键为 AI Agent 配 Unity、内置 Chrome DevTools for Agents、WSL 原生模式跑单元测试</h3>
+      <p>Rider 2026.3.1 发布，三处与「让 Agent 干活」直接相关：支持为 Junie、Claude Code、Codex、GitHub Copilot CLI 等一键配置 Unity 工具链，让 Agent 能在 Unity 中自检产出；内置 Chrome DevTools Connect，方便 Agent 调试前端；并支持在轻量的 Native 模式下为 WSL 运行单元测试。更新可通过 Toolbox App、IDE 内或 Ubuntu snap 包获取。</p>
+      <div class="why">看点：IDE 厂商开始把「Agent 可用的调试/测试能力」当作原生卖点，而不是外挂插件。</div>
+      <div class="src"><a href="https://blog.jetbrains.com/dotnet/2026/12/07/rider-263-1/" target="_blank" rel="noopener">[来源: The JetBrains Blog]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">4</span>Hugging Face 新增原生 Containers 仓库类型：OCI 标准、按块去重、拉取快 4 倍以上</h3>
+      <p>Hugging Face 引入新的原生仓库类型 Containers。针对「AI Docker 镜像动辄数 GB、改一个依赖或换模型权重就要重推全文」的痛点，它借助 HF 原生存储 Xet 按块去重，只推送变更部分；同时是标准 OCI registry，与模型、数据集放在一起，配合其 CDN 拉取通常比其它 registry 快 4 倍以上。已由 vLLM、PyTorch 在 CI/CD 中 beta 验证后向所有人开放，RL 环境、agent 沙箱、eval harness 可随模型一起分发、秒级拉取。</p>
+      <div class="why">看点：把「模型权重 + 运行镜像 + 评测环境」收敛到一个可去重的分发层，对 ML 平台的构建与部署流水线影响直接。</div>
+      <div class="src"><a href="https://x.com/Thom_Wolf/status/2129985173005492675" target="_blank" rel="noopener">[来源: Thomas Wolf(@Thom_Wolf)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">5</span>AWS 重发 Amplify：打包托管 Postgres、认证与 PostgREST 兼容 Data API，主打 Agent 驱动部署</h3>
+      <p>AWS 将 Amplify 重新发布为一个统一服务：捆绑 Web 托管、托管 PostgreSQL、认证，以及兼容 PostgREST 的 Data API，采用固定月费套餐。明确面向开发者和编码 Agent，新增「按分支隔离的数据库」、本地后端，以及可回滚到最近 50 次部署中任意一次的能力。社区对其「到达上限即暂停」的计费模型和潜在锁定仍有质疑。</p>
+      <div class="why">看点：后端 BaaS 正围绕 Agent 重新设计（分支级环境 + 可回滚），但计费/锁定细节值得在下手前核清。</div>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">6</span>Google 发布 A2UI 1.0：Agent 可返回交互式界面，新增双向函数调用</h3>
+      <p>Google 发布 A2UI 1.0，一个让 AI Agent 返回「可交互界面」而非纯文本的开源协议。1.0 版本增加了双向函数调用、混合组件目录和内置无障碍支持，并提供 React、Angular、Lit、Flutter、SwiftUI 的渲染器。批评者关注其安全性，同时 Python SDK 目前缺少对新函数调用的辅助封装。</p>
+      <div class="why">看点：如果你的 Agent 产品需要把结构化输出直接渲染成可操作 UI，这是值得评估的协议层方案，但需自行补齐安全与 SDK 缺口。</div>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/google-a2ui-1/" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">7</span>Vercel Workflow SDK 新增持久化限流 experimental_rateLimit()</h3>
+      <p>Workflow SDK 新增实验性 <code class="inline">experimental_rateLimit()</code>：同一项目/环境下所有 workflow 运行共享同一个 key 的额度，即使同时启动上千次运行也不会一起打爆下游 API。典型用法是在真正发请求的步骤前调用它——需要等待的调用会让该次运行挂起（类似 <code class="inline">sleep()</code>），等待期间不消耗算力；<code class="inline">limit: 60, period: "1m"</code> 即每个 key 每秒最多放行一次。</p>
+      <div class="why">看点：把「限流」做成持久化、可在运行中挂起的原语，是从根上消解惊群/超限问题的干净做法。</div>
+      <div class="src"><a href="https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits" target="_blank" rel="noopener">[来源: Vercel News]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">8</span>AI SDK 直接暴露模型能力查询：本地类型化 lookup，按模型 ID 查支持的端点</h3>
+      <p>AI SDK 现在从各 provider 包中直接导出模型能力查询：给定模型 ID，即可查清它是否支持图像输入、tool calling、结构化输出等能力。lookup 是类型化（typed）且在本地运行的，每个 provider 各自导出自己的版本。这让「运行时凭字符串猜模型能力」变成可静态检查、可编译期报错的确定性查询。</p>
+      <div class="why">看点：多模型编排里最易踩的坑是「以为某模型支持某种输入」，把能力查询前移到类型系统能显著减少线上 400。</div>
+      <div class="src"><a href="https://x.com/aisdk/status/2130001035972542618" target="_blank" rel="noopener">[来源: AI SDK(@aisdk)]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 深度技术解读 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">02</span> 深度技术解读 <span class="hint">// 2 个值得读源码/动手的话题</span></div>
+
+    <div class="deep">
+      <span class="kicker">DEEP DIVE #1 · 系统编程</span>
+      <h3>用约 250 行 Go 从零实现一个容器运行时</h3>
+      <p>当你执行 <code class="inline">docker run alpine sh</code> 时，看起来像启动了一台迷你虚拟机：新的主机名、独立的文件系统、shell 成了 PID 1、系统其余部分仿佛消失。但底下并没有虚拟机——那只是一个在宿主机上的普通进程，只是被几项 Linux 内核特性限制了「能看到什么、能用多少」。Docker、containerd、runc 本质上都是围绕这些系统调用搭的工具，剥到最里层不过一把 syscall。</p>
+      <p>这篇 freeCodeCamp 教程带你用大约 250 行 Go 亲手实现一个容器运行时，核心是四块内核能力：</p>
+      <ul>
+        <li><strong>namespaces</strong>：隔离 PID / 网络 / 挂载 / 主机名等视图，让进程「以为」自己独占系统；</li>
+        <li><strong>pivot_root</strong>：切换进程的根文件系统，把宿主机的其余目录挡在视野之外；</li>
+        <li><strong>overlay filesystem</strong>：用分层叠加实现镜像的「只读底层 + 可写上层」，这也是镜像层复用的基础；</li>
+        <li><strong>cgroups</strong>：限制 CPU、内存等资源用量。</li>
+      </ul>
+      <p>把这几块拼起来后，<code class="inline">docker run</code> 那种「像开了一台小机器」的错觉就变成了可解释的机制。对一线工程师而言，动手写一遍是理解 OOM、PID 1 僵死、挂载泄漏等线上问题最快的路径。</p>
+      <div class="codeblock">
+<span class="c">// 伪代码示意：一个最小容器进程的骨架</span>
+cmd := exec.Command("/proc/self/exe", <span class="s">"init"</span>)
+cmd.SysProcAttr = &amp;syscall.SysProcAttr{
+    Cloneflags: syscall.CLONE_NEWUTS |  <span class="c">// hostname</span>
+                syscall.CLONE_NEWPID |  <span class="c">// 进程号空间</span>
+                syscall.CLONE_NEWNS,     <span class="c">// 挂载点</span>
+}
+<span class="c">// init 中：pivot_root() 切换根目录 → 启动目标程序</span>
+</div>
+      <div class="src"><a href="https://www.freecodecamp.org/news/how-to-build-a-container-runtime-in-go/" target="_blank" rel="noopener">[来源: freeCodeCamp Programming Tutorials]</a></div>
+    </div>
+
+    <div class="deep">
+      <span class="kicker">DEEP DIVE #2 · Agent 工程</span>
+      <h3>「迁移做完了」的假象：用 ast-grep 静态分析规则给 Agent 迁移收口</h3>
+      <p>Justin Poehnelt（Helen’s Foundry）在分享里指出一个极具普遍性的陷阱：由 Agent 驱动的大规模迁移，可以做到「编译通过、测试通过」，却仍然留下两套互不兼容的实现方式——例如一半代码用了新范式、一半还在旧路径，被吞掉的错误在迁移中悄悄存活下来。测试覆盖不到的地方，就成了迁移的「隐性尾巴」。</p>
+      <p>他的方法围绕「静态分析规则 + 不断收缩的忽略列表 + 临时技能」三者展开：</p>
+      <ul>
+        <li><strong>用 ast-grep 规则锁定必须消失的模式</strong>，把「是否迁移干净」变成可机检的硬约束，而不是靠人肉 review；</li>
+        <li><strong>ignore list 只减不增</strong>：每修完一处就从忽略列表移除，形成持续的收口进度；</li>
+        <li><strong>一次性 skill 用完即弃</strong>：针对某类改动临时写约束，完成后就丢，避免长期维护负担；</li>
+        <li>通过 benchmark 对比规则、skills、linter 对 Agent「走捷径、改公共接口、绕测试、成本」的不同影响，目标是<strong>保住原始业务逻辑的完整迁移</strong>。</li>
+      </ul>
+      <p>核心洞见：对 Agent 而言，「通过测试」不等于「迁移完成」。用静态分析把语义约束编码成不可绕过的门禁，才是收口的可靠手段。</p>
+      <div class="src"><a href="https://www.youtube.com/watch?v=BLXKd0IUqM8" target="_blank" rel="noopener">[来源: AI Engineer]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 工具推荐 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">03</span> 工具推荐 <span class="hint">// 可直接落地的库 / 插件 / CLI</span></div>
+
+    <div class="tool-grid">
+      <div class="tool">
+        <h4>▸ LLM CLI（Simon Willison）— 带推理显示、任意 OpenAI 端点</h4>
+        <p>今年两个最重要的特性来自 LLM 0.32：一是推理支持，可把模型的 reasoning token 以灰色文本打到 stderr，同时被记录并可从 Python API 取用；二是 <code class="inline">llm openai endpoint</code> 命令，用一条命令就能对任意 OpenAI 兼容端点跑提示词。配合 <code class="inline">uvx</code> 连安装都省了，还能与 Datasette 深度集成做数据探查。</p>
+        <div class="src"><a href="https://simonwillison.net/2026/Dec/7/llm/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ Hibernate Debugger（IntelliJ IDEA Ultimate 2026.3 插件）— 别再 grep SQL 日志</h4>
+        <p>当接口跑了太多查询或返回异常数据时，SQL 日志需要你手动把语句、参数、事务和调用代码对上号。该插件在调试控制台把这些信息聚合在一起：可把一条语句回溯到调用方，或用捕获到的真实参数重放语句再验证修复；对 AI Agent 同样友好——捕获的输出让 Agent 能拿建议对照「实际跑了什么」。它独立于 logger 设置和第三方库捕获语句与参数，无需开 verbose SQL 日志。</p>
+        <div class="src"><a href="https://blog.jetbrains.com/idea/2026/12/stop-grepping-sql-logs-ask-the-hibernate-debugger-instead/" target="_blank" rel="noopener">[来源: IntelliJ IDEA Blog]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ datasette-llm 0.3a0 — 给 Datasette 配置默认模型与权限</h4>
+        <p>新版本引入 <code class="inline">manage-llm-models</code> 权限：具备该权限的用户可在 <code class="inline">/-/llm</code> 页面为不同用途选择默认模型、设置允许/屏蔽的模型；<code class="inline">datasette.yaml</code> 中的设置优先级更高。改动写入 Datasette 内部数据库，页面还展示「谁改了什么」的历史记录。</p>
+        <div class="src"><a href="https://simonwillison.net/2026/Dec/7/datasette-llm-2/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ LangSmith MCP 追踪 — 监控工具调用延迟/错误</h4>
+        <p>LangSmith 现在可以直接追踪 MCP：理解 Agent 如何与你的工具交互，监控使用量，追踪延迟与错误，并在一处评估工具性能，用于构建更可靠的 MCP server。</p>
+        <div class="src"><a href="https://x.com/LangChain/status/2129999815551353213" target="_blank" rel="noopener">[来源: LangChain(@LangChainAI)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ Chrome DevTools for Agents（内置 Rider 2026.3.1）— 让 Agent 自己调前端</h4>
+        <p>随 Rider 2026.3.1 一同发布的内置能力：把 Chrome DevTools Connect 直接带给 AI Agent，Agent 可在调试前端时读取运行时信息、检查页面，而不必由人代劳截图与手工核对。</p>
+        <div class="src"><a href="https://blog.jetbrains.com/dotnet/2026/12/07/rider-263-1/" target="_blank" rel="noopener">[来源: The JetBrains Blog]</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 实践指南 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">04</span> 实践指南 <span class="hint">// 5 条可落地的最佳实践</span></div>
+
+    <div class="practice">
+      <h4>① 成本优化：把「逐轮区分难易」当成一等工程问题</h4>
+      <p>Copilot Fusion 的经验值得照搬：长任务里绝大多数模型调用是常规的（读文件、跑测试、修 import），少数才决定成败。不要「一刀切用最强模型」或「一律用便宜模型」，而是在编排层判断每一轮该用哪个模型、哪套工作流、多高的推理强度——关键是这个判断本身要便宜到「省下的比判定的多」。可先用日志统计调用分布，再据此设计路由规则。</p>
+      <div class="src"><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noopener">[来源: The GitHub Blog]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>② 抗惊群：用持久化限流代替「应用层 sleep + 重试」</h4>
+      <p>批量任务同时起跑时最容易打爆下游。Vercel Workflow SDK 的 <code class="inline">experimental_rateLimit()</code> 提供了干净范式：所有运行共享同一 key 的额度，需要等待的调用挂起而非空转（不耗算力）。即便不用该 SDK，也可以借鉴「把限流做成运行时可挂起的原语，而非在业务代码里散落 sleep/retry」这一设计。</p>
+      <div class="src"><a href="https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits" target="_blank" rel="noopener">[来源: Vercel News]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>③ 测试选型：Playwright 已成第一梯队，进入 CI/CD 前先看稳定性</h4>
+      <p>JetBrains 2026 开发者生态调查（约 2000 名测试相关从业者）显示：Playwright 使用率一年翻倍以上，达 39.1%（2025 为 18.9%），超过 JUnit（30.1%）与 pytest（29.3%），Selenium 降至 23.7%、Cypress 降至 8.7%。如果你在做端到端测试选型，Playwright 已是默认参考项；文章还对比了三者并给出在 CI/CD 中稳定运行的要点，值得在做大规模迁移前通读。</p>
+      <div class="src"><a href="https://blog.jetbrains.com/teamcity/2026/12/test-automation-frameworks/" target="_blank" rel="noopener">[来源: The JetBrains Blog]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>④ Agent 凭据安全：用 Object Capabilities（OCAP）收窄权限</h4>
+      <p>Edera 的分享指出，传统「广泛的环境权限」模型在 Agent 场景下极易被 prompt injection 利用，导致 OAuth token 等凭据泄漏。OCAP 的思路是把权限直接绑定到「可转移的 capability 对象」上，而不是默认授予宽泛的 ambient 权限，从而简化隔离边界。对在跑 agentic runtime 的团队，这是比「事后打补丁」更结构化的防护方向。</p>
+      <div class="src"><a href="https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>⑤ 学习路径：从「会用 Agent」到「会造 Agent Harness」</h4>
+      <p>两门新课程值得加入清单：DeepLearning.AI 的 <em>Agent Harness Engineering</em> 短课，配套 Practice Build 环境——你在里面提示编码 Agent 搭建 harness，另一个 AI 向导在旁边给建议、加油；Hugging Face 的 <em>Training Agents Course</em> 用 8 个单元（SFT→蒸馏→GRPO RL→多轮环境→harness 与规模化→结课项目微调 Qwen3.5-2B）讲清后训练。HF 也提醒：frontier 模型 + 现成 harness 够用就别急着自训，仅在数据不能出本机、调用过频导致 token 费堆高、或任务很窄时才值得自训小模型。</p>
+      <div class="src"><a href="https://x.com/AndrewYNg/status/2130005290460541181" target="_blank" rel="noopener">[来源: Andrew Ng]</a> &nbsp;·&nbsp; <a href="https://x.com/shao__meng/status/2130106994854080800" target="_blank" rel="noopener">[来源: meng shao]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. 参考链接汇总 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">05</span> 参考链接汇总 <span class="hint">// Sources</span></div>
+    <div class="sources">
+      <ol>
+        <li><a href="https://x.com/shao__meng/status/2130144705665237039" target="_blank" rel="noopener">SGLang Summit 开场：Ying Sheng 宣布 v1.0</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+        <li><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noopener">Copilot Fusion: #1 among coding agents, at one-third the cost</a> <span class="feed">— The GitHub Blog</span></li>
+        <li><a href="https://blog.jetbrains.com/dotnet/2026/12/07/rider-263-1/" target="_blank" rel="noopener">Rider 2026.3.1 Is Here: Unity for AI Agents, Chrome DevTools for Agents…</a> <span class="feed">— The JetBrains Blog</span></li>
+        <li><a href="https://x.com/Thom_Wolf/status/2129985173005492675" target="_blank" rel="noopener">We're adding a new native repo type to Hugging Face: Containers</a> <span class="feed">— Thomas Wolf(@Thom_Wolf)</span></li>
+        <li><a href="https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/" target="_blank" rel="noopener">AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://www.infoq.com/news/2026/12/google-a2ui-1/" target="_blank" rel="noopener">Google Releases A2UI 1.0 with Bidirectional Function Calls for Agent-Driven Interfaces</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits" target="_blank" rel="noopener">Workflow SDK adds durable rate limits</a> <span class="feed">— Vercel News</span></li>
+        <li><a href="https://x.com/aisdk/status/2130001035972542618" target="_blank" rel="noopener">AI SDK now exposes model capabilities directly from provider packages</a> <span class="feed">— AI SDK(@aisdk)</span></li>
+        <li><a href="https://www.freecodecamp.org/news/how-to-build-a-container-runtime-in-go/" target="_blank" rel="noopener">How to Build a Container Runtime in Go</a> <span class="feed">— freeCodeCamp</span></li>
+        <li><a href="https://www.youtube.com/watch?v=BLXKd0IUqM8" target="_blank" rel="noopener">One Rule, One Throwaway Skill: Agent Migrations with ast-grep</a> <span class="feed">— AI Engineer</span></li>
+        <li><a href="https://simonwillison.net/2026/Dec/7/llm/" target="_blank" rel="noopener">The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette</a> <span class="feed">— Simon Willison's Weblog</span></li>
+        <li><a href="https://blog.jetbrains.com/idea/2026/12/stop-grepping-sql-logs-ask-the-hibernate-debugger-instead/" target="_blank" rel="noopener">Stop Grepping SQL logs – Ask the Hibernate Debugger Instead</a> <span class="feed">— IntelliJ IDEA Blog</span></li>
+        <li><a href="https://simonwillison.net/2026/Dec/7/datasette-llm-2/" target="_blank" rel="noopener">datasette-llm 0.3a0</a> <span class="feed">— Simon Willison's Weblog</span></li>
+        <li><a href="https://x.com/LangChain/status/2129999815551353213" target="_blank" rel="noopener">Trace your MCPs with LangSmith</a> <span class="feed">— LangChain(@LangChainAI)</span></li>
+        <li><a href="https://blog.jetbrains.com/teamcity/2026/12/test-automation-frameworks/" target="_blank" rel="noopener">Test Automation Frameworks in 2026: What The Survey Data Shows</a> <span class="feed">— The JetBrains Blog</span></li>
+        <li><a href="https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/" target="_blank" rel="noopener">Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://x.com/AndrewYNg/status/2130005290460541181" target="_blank" rel="noopener">We just launched “Agent Harness Engineering”, a short course</a> <span class="feed">— Andrew Ng(@AndrewYNg)</span></li>
+        <li><a href="https://x.com/shao__meng/status/2130106994854080800" target="_blank" rel="noopener">Hugging Face 推出 Training Agents Course</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <span class="blink">▊</span> developer_practice · 由 tech-daily-generator 基于 544 条/424 源生成 · 2026-12-08
+    <br>内容仅供技术参考，请以原始链接为准。
+  </footer>
+
+</div>
+</body>
+</html>
