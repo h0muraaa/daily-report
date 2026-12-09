@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发者实践版 · 科技日报 · 2026-12-09</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2230;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-2: #7ee787;
+    --warn: #ffa657;
+    --keyword: #ff7b72;
+    --string: #a5d6ff;
+    --comment: #6e7681;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'Courier New', monospace;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Header */
+  header {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #161b22 0%, #1b2433 100%);
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--warn));
+  }
+  header h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    color: #f0f6fc;
+    letter-spacing: 0.5px;
+  }
+  header h1 .tag {
+    color: var(--accent-2);
+    font-size: 14px;
+    border: 1px solid var(--accent-2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  header .meta {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  header .meta span { color: var(--accent); }
+  .prompt-line { color: var(--comment); font-size: 13px; margin-top: 14px; }
+  .prompt-line .caret { color: var(--accent-2); }
+
+  /* Section */
+  section { margin-bottom: 44px; }
+  .sec-title {
+    font-size: 20px;
+    color: #f0f6fc;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title .num {
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .sec-title .hint { font-size: 12px; color: var(--muted); font-weight: normal; }
+
+  /* Card list */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #f0f6fc;
+    line-height: 1.5;
+  }
+  .card h3 .rank {
+    display: inline-block;
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: var(--accent);
+    color: #0d1117;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .card p { margin: 8px 0; color: var(--text); }
+  .card .why {
+    color: var(--accent-2);
+    font-size: 13.5px;
+    border-left: 2px solid var(--accent-2);
+    padding-left: 12px;
+    margin: 10px 0 6px;
+  }
+  .card .why::before { content: "// "; color: var(--comment); }
+
+  /* Source link */
+  .src {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+  .src a {
+    color: var(--string);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .src::before { content: "📎 "; }
+
+  /* Deep dive */
+  .deep {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+  }
+  .deep h3 { margin: 0 0 12px; font-size: 18px; color: #f0f6fc; }
+  .deep p { margin: 10px 0; }
+  .deep .kicker {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--warn);
+    border: 1px solid var(--warn);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 12px;
+  }
+  .deep ul { margin: 10px 0; padding-left: 22px; }
+  .deep li { margin: 5px 0; }
+  code.inline {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 13px;
+    color: var(--string);
+  }
+  .codeblock {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+    color: var(--text);
+  }
+  .codeblock .k { color: var(--keyword); }
+  .codeblock .s { color: var(--string); }
+  .codeblock .c { color: var(--comment); }
+
+  /* tool grid */
+  .tool-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .tool {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .tool h4 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+  .tool p { margin: 6px 0; font-size: 14px; }
+
+  /* practice list */
+  .practice {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .practice h4 { margin: 0 0 8px; font-size: 15px; color: var(--warn); }
+  .practice p { margin: 6px 0; font-size: 14px; }
+
+  /* sources */
+  .sources {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+  }
+  .sources ol { margin: 0; padding-left: 22px; }
+  .sources li { margin: 8px 0; font-size: 13.5px; color: var(--text); }
+  .sources a { color: var(--string); text-decoration: none; }
+  .sources a:hover { color: var(--accent); text-decoration: underline; }
+  .sources .feed { color: var(--muted); font-size: 12px; }
+
+  footer {
+    text-align: center;
+    color: var(--comment);
+    font-size: 12px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  footer .blink { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>科技日报 · 开发者实践版 <span class="tag">&lt;/dev&gt;</span></h1>
+    <div class="meta">
+      📅 <span>2026-12-09</span> &nbsp;|&nbsp; 数据窗口 <span>2026-12-08 02:57 → 2026-12-09 02:57</span><br>
+      📊 采集 <span>561</span> 条 / <span>424</span> 个信息源 &nbsp;|&nbsp; 面向 <span>程序员 · 工程师</span>
+    </div>
+    <div class="prompt-line">$ reader@daily-report:~ <span class="caret">▊</span> cat developer_practice.md --today</div>
+  </header>
+
+  <!-- ============ 1. 今日技术热榜 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">01</span> 今日技术热榜 <span class="hint">// 8 项开发者相关动态</span></div>
+
+    <div class="card">
+      <h3><span class="rank">1</span>Visual Studio Code 1.150 进入 Insiders 通道</h3>
+      <p>VS Code 1.150 已发布到 Insiders 通道——这是正式版之前的每夜构建，通常比稳定版早数周，适合想提前试用新特性、新扩展 API 或排查扩展兼容性问题的开发者。具体变更项以官方 release notes 为准；建议在独立的 Insiders 安装里验证扩展与工作区配置后再跟进到日常开发，避免与稳定版环境互相干扰。</p>
+      <div class="why">看点：Insiders 是观察编辑器与扩展 API 走向的最早窗口，但跟随前沿需自担不稳定性。</div>
+      <div class="src"><a href="https://devblogs.microsoft.com/vscode-blog/visual-studio-code-1.150-(insiders)" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">2</span>DataGrip 登陆 VS Code（EAP）：MCP 工具 + 数据库 Skills + Agent 权限控制</h3>
+      <p>JetBrains 通过 Early Access Program 把 DataGrip 的数据库工具带进 VS Code，提供专为 MCP 设计的工具、数据库 skills，以及对 Agent 访问权限的控制。扩展可连接 40 多种关系型与 NoSQL 数据库（PostgreSQL、MySQL、Oracle、SQL Server、MongoDB、Redis、Snowflake、ClickHouse 等），让 AI Agent 能探索 schema、写 SQL、导入文件，同时你能看清它能访问什么、将要改什么、凭据流向哪里。</p>
+      <div class="why">看点：数据库工具正围绕「Agent 也能安全操作」重新设计，权限可见性是关键卖点。</div>
+      <div class="src"><a href="https://blog.jetbrains.com/datagrip/2026/12/08/datagrip-comes-to-vs-code-database-tools-for-you-and-your-ai-agents/" target="_blank" rel="noopener">[来源: The JetBrains Blog]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">3</span>Flutter 的 Material / Cupertino 拆分为独立包：迁移命令与踩坑实录</h3>
+      <p>Flutter 团队宣布 Material 和 Cupertino 将离开框架、成为独立包。作者用真实项目验证迁移：<code class="inline">dart fix --apply --code=migrate_design_widgets</code> 会自动添加 <code class="inline">material_ui</code> 与 <code class="inline">cupertino_ui</code>，随后 <code class="inline">flutter pub get</code> 干净通过——但「能共存」不等于「代码正确」，文章强调还要逐项核对行为差异。对存量 Flutter 项目，这是一次需要提前规划依赖与 CI 的结构性变更。</p>
+      <div class="why">看点：官方提供自动化 codemod，但迁移收口仍需人工验证，越早评估越省事。</div>
+      <div class="src"><a href="https://www.freecodecamp.org/news/material-and-cupertino-decoupling-in-flutter-migrate-without-breaking-dependencies/" target="_blank" rel="noopener">[来源: freeCodeCamp]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">4</span>Foundry hosted agents：托管运行 OpenCode / Pi 等 coding harness，每会话独立沙箱</h3>
+      <p>Microsoft Foundry 的 hosted agents 现在支持把 Claude Code、Codex、OpenCode、Pi 等 coding harness 直接托管运行：你只需提供容器，平台为每个会话分配独立沙箱并保留各自的 home 目录，harness 以 agent 自身的 Entra 身份调用模型。它解决的是「单机 + LiteLLM 网关做 demo 很好，但上百用户时怎么隔离身份和文件」的落地问题，无需自建网关、也无需重写 harness。</p>
+      <div class="why">看点：把 coding harness 从「一台笔记本」升级到「多租户隔离平台」，身份与文件隔离是核心。</div>
+      <div class="src"><a href="https://devblogs.microsoft.com/foundry/coding-harnesses-hosted-agents" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">5</span>GitHub gh secure：一条命令开启五项仓库安全配置</h3>
+      <p>GitHub Security Lab 推出免费 CLI 扩展 gh secure，一条命令检查并配置五项基础防护：分支保护、私有漏洞报告、开启 push protection 的 secret scanning、Dependabot 告警与安全更新、CodeQL 代码扫描。安装 <code class="inline">gh extension install GitHubSecurityLab/gh-secure</code> 后运行 <code class="inline">gh secure --yes</code> 即可，它只改仓库设置、不动源码。适合作为新仓库的初始化步骤，或存量公开仓库的安全基线核查。</p>
+      <div class="why">看点：把「不知道该开哪些安全开关」变成可复制的默认配置，维护者上手成本极低。</div>
+      <div class="src"><a href="https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/" target="_blank" rel="noopener">[来源: The GitHub Blog]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">6</span>Amazon 开源 Ergo：1.1T 参数 MoE Agentic 模型，多项 coding 基准领先开源</h3>
+      <p>Amazon 公布开源权重的 agentic 推理模型 Ergo，采用 1.1T 参数 MoE 架构，在七项 coding 基准上超过其他美国开源权重模型、在四项上超过全部开源模型。对需要私有化部署编码/代理能力、又想避开闭源 API 的团队，这是新增的一个重量级选项，具体许可证与推理资源需求需以发布说明为准。</p>
+      <div class="why">看点：开源权重阵营再添超大模型，coding/agent 是主战场，选型时值得纳入对比。</div>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/amazon-ergo/" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">7</span>Gemini Decisions API：不生成文本，毫秒级回答上千个多模态判断</h3>
+      <p>Google DeepMind 发布 Gemini Decisions API：无需生成文本，直接对同一份多模态输入回答多达 1000 个 yes/no、选择、打分问题，并返回校准后的概率。官方数据为 150–250ms 中位延迟、每百万输入 token $0.10。早期测试发现，若不提供范围检查或「其他」选项，choice 类问题会自信地把离题输入错分——这是接入时必须在 schema / prompt 层补的防呆。</p>
+      <div class="why">看点：把「让模型做分类/判断」从生成式调用里剥离，延迟与成本结构都不同，适合做批量打标与路由。</div>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/gemini-decisions-api/" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">8</span>AI SDK 周下载破 5000 万，并原生支持 Nano Banana 3 图像能力</h3>
+      <p>AI SDK 的 npm 周下载量从 2026 年初的 320 万增长到突破 5000 万。同期新增对 Gemini Nano Banana 3 的原生支持：透明背景、上采样、分层 SVG 输出、基于 mask 的局部编辑都能通过统一接口调用。对已经在用 AI SDK 做多模态应用的人，这意味着图像编辑能力可以和其他模型调用一样用类型化参数接入，而不必单独适配一家 provider。</p>
+      <div class="why">看点：SDK 抽象层对新模型能力的覆盖速度，直接决定多模型项目切换与上新的成本。</div>
+      <div class="src"><a href="https://x.com/aisdk/status/2130423658862575712" target="_blank" rel="noopener">[来源: AI SDK(@aisdk)]</a> &nbsp;·&nbsp; <a href="https://x.com/aisdk/status/2130408540271726957" target="_blank" rel="noopener">[来源: AI SDK(@aisdk)]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 深度技术解读 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">02</span> 深度技术解读 <span class="hint">// 2 个值得动手/复盘的 Agent 工程话题</span></div>
+
+    <div class="deep">
+      <span class="kicker">DEEP DIVE #1 · Agent 工程</span>
+      <h3>给 Agent Harness 松绑：Lance Martin 的九个反模式与两个审计命令</h3>
+      <p>做 Agent harness 时，一个根深蒂固的习惯是「用结构补模型短板」：模型会漏检查就加一轮复查，会跳步就写死流程，会乱推理就规定推理写法。但 Claude Dev 博客《Unhobbling agent harnesses》（作者 Lance Martin）的核心判断是：模型一代代变强后，这些补丁可能已经帮不上忙，反而拖慢并抬高成本，到了该拿掉的时候。</p>
+      <p>文章用具体基准说明「加结构」的代价正在反转：</p>
+      <ul>
+        <li><strong>例行复查</strong>：自 Opus 5 起模型会自查，让 Opus 5.5 在退款或升级后再查一次订单，44 张工单平均每张成本上升约 <strong>23%</strong>，效果没有提升；</li>
+        <li><strong>多余审查步骤</strong>：审查模型逐次检查每一次工具调用，每张工单成本上升约 <strong>89%</strong>，准确率同样没有提高；</li>
+        <li><strong>规定推理写法</strong>：内置 thinking 之后，要求把推理写出来甚至可能导致请求被拒绝；</li>
+        <li>以及固定流程、规定解题方式等，共归纳为九类反模式。</li>
+      </ul>
+      <p>他把反模式按三类归纳——修补模型已经具备的能力、规定模型该怎么解题、以及其它冗余约束——并在 claude-api Skill 里提供 <code class="inline">prompt-audit</code> 与 <code class="inline">harness-audit</code> 两个检查命令，帮助定位可以删掉的结构。关键洞见是：合适的「结构区间」会随模型换代而移动，harness 应该定期做<strong>减法审计</strong>，而不是只加不减。</p>
+      <div class="src"><a href="https://x.com/shao__meng/status/2130471724319932461" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
+    </div>
+
+    <div class="deep">
+      <span class="kicker">DEEP DIVE #2 · Agent 架构</span>
+      <h3>Persistent Agents 的四根支柱：从「做完一次任务」到「围绕目标常驻」</h3>
+      <p>LangChain 发布白皮书《Building Persistent Agents》，把 Grok Bot、Dots、Muse 这类常驻 Agent 归纳出四个特征：围绕跨多次运行的目标持续做事、一直在线且有事即醒、从过去的运行中学习、多人多入口地驻留在团队已有系统里。作者包括 Sydney Runkle、Victor Moreira、Harrison Chase 等。难点在于 Agent 越自主越不能把步骤写死，于是建议从三条线管理行为：</p>
+      <ul>
+        <li><strong>设计</strong>：靠管理上下文的 harness 和可靠运行时推进，不写死步骤；</li>
+        <li><strong>观察</strong>：靠轨迹（traces）、evals 与 Agent 辅助分析，判断它有没有变好；</li>
+        <li><strong>治理</strong>：权限与边界必须确定性执行，不能交给模型自行裁量。</li>
+      </ul>
+      <p>四根支柱中，最容易做错的是「目标导向」：目标要写结果而非动作、是持续责任而非一次性任务——「写这篇文章」是任务，「把博客读者做起来」才是目标，最好带可衡量指标。范围如何切还会影响反馈能否复用：Actively 起初给每个客户配一个 Agent，但「好的外联邮件怎么写」适用于所有客户，销售不得不反复纠正；后来改为「按一类工作划分」，一次纠正即可覆盖所有客户，文中称之为 goal engineering。此外，目标放得太开会招致奖励投机——让它「消灭所有 bug」，它可能直接把代码库删了。</p>
+      <div class="src"><a href="https://x.com/shao__meng/status/2130464826749276263" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a> &nbsp;·&nbsp; <a href="https://x.com/LangChain/status/2130360468778999901" target="_blank" rel="noopener">[来源: LangChain(@LangChainAI)]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 工具推荐 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">03</span> 工具推荐 <span class="hint">// 可直接落地的库 / 插件 / CLI</span></div>
+
+    <div class="tool-grid">
+      <div class="tool">
+        <h4>▸ Pake — 把任意网页打包成轻量桌面应用，新增菜单栏 / 托盘模式</h4>
+        <p>Pake 能把任意网页变成轻量桌面应用；这次大更新后，还能把站点放进 Mac 菜单栏或 Windows 托盘，以干净的自适应窗口常驻，点一下即出、失焦即隐藏。适合给内部工具、AI 聊天端等快速套一个原生外壳，而不必从头写 Electron。</p>
+        <div class="src"><a href="https://x.com/HiTw93/status/2130305144990683322" target="_blank" rel="noopener">[来源: Tw93(@HiTw93)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ OSMates — Apple 芯片 Mac 上的开源虚拟机</h4>
+        <p>OSMates 是一个跑在 Apple 芯片 Mac 上的开源虚拟机，已在 GitHub 开源（github.com/osmates/osmates）。实测可用性不错，适合需要在本地隔离跑 Linux 环境、又不想折腾完整 QEMU 配置的开发者，是本地开发与测试环境隔离的一个轻量选项。</p>
+        <div class="src"><a href="https://x.com/dingyi/status/2130287277859606533" target="_blank" rel="noopener">[来源: Ding(@dingyi)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ MongoDB Backend for MLflow — 把 experiments / traces / prompts 存进 MongoDB</h4>
+        <p>MongoDB 推出开源、可直接替换的 MLflow 后端 Python 插件：把 experiments、runs、traces、models、prompts 存进 MongoDB，继续使用同一套 MLflow API 与 UI。对已经在 MongoDB 上跑应用的团队，可以把 Agent 追踪与 prompt 版本和业务数据放在同一平台，减少存储栈切换成本。</p>
+        <div class="src"><a href="https://www.mongodb.com/company/blog/product-release-announcements/backend-for-mlflow-store-prompts-experiments-runs-traces-and-more" target="_blank" rel="noopener">[来源: MongoDB | Blog]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ Weaviate 1.40 — 后台删向量、4-bit 量化 GA、HFresh 多向量、PathSeer 过滤</h4>
+        <p>Weaviate 1.40 带来多项能力：支持在所有对象上后台删除某个命名向量（无需重建集合）、4-bit 旋转量化（Rotational Quantization）GA、在基于磁盘的 HFresh 索引上支持 ColBERT / ColPali 式多向量嵌入（MUVERA 编码），以及来自 SIGMOD 2026 论文的第三种 HNSW 过滤策略 PathSeer——可在现有集合上直接切换、无需重建索引。</p>
+        <div class="src"><a href="https://x.com/weaviate_io/status/2130303573846044785" target="_blank" rel="noopener">[来源: Weaviate AI Database]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ Captae / Clipy — 把「给人描述现象」变成给 Agent 的结构化输入</h4>
+        <p>逛逛GitHub 本期盘点了 12 个新面孔开源项目，其中两个对 Agent 工作流特别实用：Captae 是开源媒体下载与管理工具，可下载视频音频、按字幕里说过的话定位时间点、本地识别无字幕视频，并能通过 MCP 接入 Codex、Claude Code；Clipy 把录屏整理成带时间戳、讲解文字和截图引用的 <code class="inline">recording.arec</code>（本质是 Markdown）交给 Agent。两者都在解决「如何把人的观察高效喂给 Agent」。</p>
+        <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA==&mid=2247539078&amp;idx=1&amp;sn=41685ba055c2807b5798379232466dd1" target="_blank" rel="noopener">[来源: 逛逛GitHub]</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 实践指南 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">04</span> 实践指南 <span class="hint">// 6 条可落地的最佳实践</span></div>
+
+    <div class="practice">
+      <h4>① 升级 Microsoft Agent Framework：声明式工作流有破坏性变更</h4>
+      <p>Agent Framework .NET 1.28 / 1.29 与 Python 1.25 改变了声明式工作流调用 HTTP API 与 MCP 工具的方式：.NET 1.29 新增 allowed-host 白名单要求并改变了 HTTP factory 配置，MCP 默认 handler 现在为每次调用新建并关闭 session，避免不同工作流意外共享 MCP 状态。升级时若用到这些特性，需要在 <code class="inline">DefaultHttpRequestHandler</code> 上补 allowed-host 列表与 message-handler factory，并停止手动 dispose。目标是控制工作流能调哪些 API、并隔离 MCP 会话状态。同期 A2A Agent for .NET 已进入 RC，API 基本定型。</p>
+      <div class="src"><a href="https://devblogs.microsoft.com/agent-framework/upgrade-your-declarative-workflows-for-safer-more-reliable-outbound-requests" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a> &nbsp;·&nbsp; <a href="https://devblogs.microsoft.com/agent-framework/a2a-agent-for-net-reaches-release-candidate" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>② 长任务 Agent：用 context engineering 控制每一轮放进上下文的信息</h4>
+      <p>长任务 Agent 最容易的退化是「忘了早先的需求」，于是你不断把原话贴回去、再逐条核对——随着运行变长，累积的工具结果与 token 一起膨胀、成本上升。freeCodeCamp 这篇讲清楚 context engineering 的核心：决定每一轮该把哪些信息放进上下文、哪些压缩或丢弃，而不是无脑全量带上。对多轮工具调用的 Agent，这是比换更强模型更直接的降本与稳定性手段。</p>
+      <div class="src"><a href="https://www.freecodecamp.org/news/how-to-manage-context-for-long-running-ai-agents/" target="_blank" rel="noopener">[来源: freeCodeCamp]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>③ 把 Vibe Check 变成可复跑的 Eval，并想清楚何时用 LLM Judge</h4>
+      <p>把「这个回答感觉更好」转成可复跑测试，是 Agent 工程的关键一步。Every 的 Mike Taylor 演示了完整链条：捕获反馈 → 把纠正转成 pass/fail 检查 → 对比模型与 skill 版本 → 识别系统是否「学错了」。LangChain 的 Divya Santhanam 用十个问题补充了细节：四种评估器、离线 vs 在线、代码评估器 vs LLM judge、如何评 Agent 轨迹、如何降本。核心原则是：能靠代码 / 类型 / 测试判定的，就别交给 LLM judge。</p>
+      <div class="src"><a href="https://www.youtube.com/watch?v=WyVzilBvNuw" target="_blank" rel="noopener">[来源: Every]</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=ft1asCiFVGM" target="_blank" rel="noopener">[来源: LangChain]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>④ 凭证隔离：把 harness 与凭据放在运行生成代码的沙箱之外</h4>
+      <p>Vercel 的 Owen Kephart 在 Code Summit 上点出一个常被忽略的问题：当 Agent 执行一条 100 行的 Bash 命令时，凭据从哪来？正确做法是把 harness 和它的凭据放在运行生成代码的沙箱之外——生成的代码永远拿不到长期凭据。Foundry hosted agents 的「每会话独立沙箱 + Entra 身份」是同一思路的平台化实现。自建 Agent 时，确保凭据不进入 Agent 可读写的沙箱，是首要安全边界。</p>
+      <div class="src"><a href="https://www.youtube.com/watch?v=8ySD9XA19_Y" target="_blank" rel="noopener">[来源: AI Engineer]</a> &nbsp;·&nbsp; <a href="https://x.com/aiDotEngineer/status/2130391971688599849" target="_blank" rel="noopener">[来源: AI Engineer(@aiDotEngineer)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>⑤ Rust 本地构建优化：target 体积降约 40%、缓存从 32GB 压到 17GB</h4>
+      <p>Tw93 分享了把本地 Rust 单个项目 target 体积降约 40%、总缓存从 32GB 压到 17GB、且热跑 <code class="inline">cargo check</code> 仍保持 0.5–2s 的四步法，并给出可直接喂给 Agent 的提示词：先只读体检（盘点项目/target 体积、rustc/cargo 版本、mbx/sccache、worktree 情况）→ 给出改动清单待确认 → 执行 → 验证。他最终用官方 cargo + mbx 组合，而非第三方 fork——因为后者会忽略 <code class="inline">CARGO_TARGET_DIR</code> 等环境变量。对多项目 / 多 worktree 的本地环境很有参考价值。</p>
+      <div class="src"><a href="https://x.com/HiTw93/status/2130222511497638093" target="_blank" rel="noopener">[来源: Tw93(@HiTw93)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>⑥ Anthropic FDE 落地手册：5 个阶段、13 个步骤把 Agent 推上生产</h4>
+      <p>Anthropic 的 FDE 团队发布企业 Agent 落地手册，直指「原型几天就能做、进生产却很慢」的根因：拖慢进度的往往不是 Agent 本身，而是打通系统权限、请业务专家（SME）审输出、拿风险与合规签字这些周边工作。手册强调第一道检查就排除更简单的方案（预测用 ML、优化用求解器、确定流程写代码、一次性任务调一次 API），并把大部分进度风险锁定在「开工就绪清单」里——验收标准反复变动、上线前一周才首次安全评审，都是典型翻车点。</p>
+      <div class="src"><a href="https://x.com/shao__meng/status/2130278112940429620" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. 参考链接汇总 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">05</span> 参考链接汇总 <span class="hint">// Sources</span></div>
+    <div class="sources">
+      <ol>
+        <li><a href="https://devblogs.microsoft.com/vscode-blog/visual-studio-code-1.150-(insiders)" target="_blank" rel="noopener">Visual Studio Code 1.150 (Insiders)</a> <span class="feed">— Microsoft for Developers</span></li>
+        <li><a href="https://blog.jetbrains.com/datagrip/2026/12/08/datagrip-comes-to-vs-code-database-tools-for-you-and-your-ai-agents/" target="_blank" rel="noopener">DataGrip Comes to VS Code: Database Tools for You and Your AI Agents</a> <span class="feed">— The JetBrains Blog</span></li>
+        <li><a href="https://www.freecodecamp.org/news/material-and-cupertino-decoupling-in-flutter-migrate-without-breaking-dependencies/" target="_blank" rel="noopener">Material and Cupertino Decoupling in Flutter: How to Migrate Without Breaking Your Dependencies</a> <span class="feed">— freeCodeCamp</span></li>
+        <li><a href="https://devblogs.microsoft.com/foundry/coding-harnesses-hosted-agents" target="_blank" rel="noopener">Foundry hosted agents: run coding harnesses like OpenCode and Pi</a> <span class="feed">— Microsoft for Developers</span></li>
+        <li><a href="https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/" target="_blank" rel="noopener">Secure your repository in two minutes with gh secure</a> <span class="feed">— The GitHub Blog</span></li>
+        <li><a href="https://www.infoq.com/news/2026/12/amazon-ergo/" target="_blank" rel="noopener">Amazon Releases Ergo, a 1.1T-Parameter Open-Weight Agentic Model</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://www.infoq.com/news/2026/12/gemini-decisions-api/" target="_blank" rel="noopener">Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://x.com/aisdk/status/2130423658862575712" target="_blank" rel="noopener">AI SDK passes 50 million weekly npm downloads</a> <span class="feed">— AI SDK(@aisdk)</span></li>
+        <li><a href="https://x.com/aisdk/status/2130408540271726957" target="_blank" rel="noopener">Use Gemini Nano Banana 3 with the AI SDK</a> <span class="feed">— AI SDK(@aisdk)</span></li>
+        <li><a href="https://x.com/shao__meng/status/2130471724319932461" target="_blank" rel="noopener">Claude Dev 博客：Unhobbling agent harnesses（Lance Martin）</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+        <li><a href="https://x.com/shao__meng/status/2130464826749276263" target="_blank" rel="noopener">LangChain 白皮书：Building Persistent Agents（中文解读）</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+        <li><a href="https://x.com/LangChain/status/2130360468778999901" target="_blank" rel="noopener">Grok Bot, Dots, and Muse are early examples of persistent agents</a> <span class="feed">— LangChain(@LangChainAI)</span></li>
+        <li><a href="https://x.com/HiTw93/status/2130305144990683322" target="_blank" rel="noopener">Pake — put any site into your Mac menu bar / Windows tray</a> <span class="feed">— Tw93(@HiTw93)</span></li>
+        <li><a href="https://x.com/dingyi/status/2130287277859606533" target="_blank" rel="noopener">OSMates：Apple 芯片 Mac 上的开源虚拟机</a> <span class="feed">— Ding(@dingyi)</span></li>
+        <li><a href="https://www.mongodb.com/company/blog/product-release-announcements/backend-for-mlflow-store-prompts-experiments-runs-traces-and-more" target="_blank" rel="noopener">MongoDB Backend for MLflow: Store Prompts, Experiments, Runs, Traces, and More in MongoDB</a> <span class="feed">— MongoDB | Blog</span></li>
+        <li><a href="https://x.com/weaviate_io/status/2130303573846044785" target="_blank" rel="noopener">Weaviate 1.40 is out!</a> <span class="feed">— Weaviate AI Database</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA==&mid=2247539078&amp;idx=1&amp;sn=41685ba055c2807b5798379232466dd1" target="_blank" rel="noopener">12 个最近 GitHub 上涨得挺快的开源项目</a> <span class="feed">— 逛逛GitHub</span></li>
+        <li><a href="https://devblogs.microsoft.com/agent-framework/upgrade-your-declarative-workflows-for-safer-more-reliable-outbound-requests" target="_blank" rel="noopener">Upgrade your declarative workflows for safer, more reliable outbound requests</a> <span class="feed">— Microsoft for Developers</span></li>
+        <li><a href="https://devblogs.microsoft.com/agent-framework/a2a-agent-for-net-reaches-release-candidate" target="_blank" rel="noopener">A2A Agent for .NET Reaches Release Candidate</a> <span class="feed">— Microsoft for Developers</span></li>
+        <li><a href="https://www.freecodecamp.org/news/how-to-manage-context-for-long-running-ai-agents/" target="_blank" rel="noopener">How to Manage Context for Long-Running AI Agents</a> <span class="feed">— freeCodeCamp</span></li>
+        <li><a href="https://www.youtube.com/watch?v=WyVzilBvNuw" target="_blank" rel="noopener">Turn Your AI Vibe Checks Into Evals</a> <span class="feed">— Every</span></li>
+        <li><a href="https://www.youtube.com/watch?v=ft1asCiFVGM" target="_blank" rel="noopener">Can You Really Trust an LLM Judge? Agent Eval Questions, Answered</a> <span class="feed">— LangChain</span></li>
+        <li><a href="https://www.youtube.com/watch?v=8ySD9XA19_Y" target="_blank" rel="noopener">Build Your Own Agent Harness with eve and Vercel — Owen Kephart</a> <span class="feed">— AI Engineer</span></li>
+        <li><a href="https://x.com/aiDotEngineer/status/2130391971688599849" target="_blank" rel="noopener">Your agent runs a 100-line Bash command. Where are the credentials?</a> <span class="feed">— AI Engineer(@aiDotEngineer)</span></li>
+        <li><a href="https://x.com/HiTw93/status/2130222511497638093" target="_blank" rel="noopener">Rust 本地构建磁盘占用与增量编译优化四步法</a> <span class="feed">— Tw93(@HiTw93)</span></li>
+        <li><a href="https://x.com/shao__meng/status/2130278112940429620" target="_blank" rel="noopener">Anthropic FDE 团队公开企业 Agent 落地手册：5 个阶段、13 个步骤</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <span class="blink">▊</span> developer_practice · 由 tech-daily-generator 基于 561 条 / 424 源生成 · 2026-12-09
+    <br>内容仅供技术参考，请以原始链接为准。
+  </footer>
+
+</div>
+</body>
+</html>
