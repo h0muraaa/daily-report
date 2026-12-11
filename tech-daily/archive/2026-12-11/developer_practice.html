@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发者实践版 · 科技日报 · 2026-12-11</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2230;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-2: #7ee787;
+    --warn: #ffa657;
+    --keyword: #ff7b72;
+    --string: #a5d6ff;
+    --comment: #6e7681;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'Courier New', monospace;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Header */
+  header {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #161b22 0%, #1b2433 100%);
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--warn));
+  }
+  header h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    color: #f0f6fc;
+    letter-spacing: 0.5px;
+  }
+  header h1 .tag {
+    color: var(--accent-2);
+    font-size: 14px;
+    border: 1px solid var(--accent-2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  header .meta {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  header .meta span { color: var(--accent); }
+  .prompt-line { color: var(--comment); font-size: 13px; margin-top: 14px; }
+  .prompt-line .caret { color: var(--accent-2); }
+
+  /* Section */
+  section { margin-bottom: 44px; }
+  .sec-title {
+    font-size: 20px;
+    color: #f0f6fc;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title .num {
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .sec-title .hint { font-size: 12px; color: var(--muted); font-weight: normal; }
+
+  /* Card list */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #f0f6fc;
+    line-height: 1.5;
+  }
+  .card h3 .rank {
+    display: inline-block;
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: var(--accent);
+    color: #0d1117;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .card p { margin: 8px 0; color: var(--text); }
+  .card .why {
+    color: var(--accent-2);
+    font-size: 13.5px;
+    border-left: 2px solid var(--accent-2);
+    padding-left: 12px;
+    margin: 10px 0 6px;
+  }
+  .card .why::before { content: "// "; color: var(--comment); }
+
+  /* Source link */
+  .src {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+  .src a {
+    color: var(--string);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .src::before { content: "📎 "; }
+
+  /* Deep dive */
+  .deep {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+  }
+  .deep h3 { margin: 0 0 12px; font-size: 18px; color: #f0f6fc; }
+  .deep p { margin: 10px 0; }
+  .deep .kicker {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--warn);
+    border: 1px solid var(--warn);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 12px;
+  }
+  .deep ul { margin: 10px 0; padding-left: 22px; }
+  .deep li { margin: 5px 0; }
+  code.inline {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 13px;
+    color: var(--string);
+  }
+  .codeblock {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+    color: var(--text);
+  }
+  .codeblock .k { color: var(--keyword); }
+  .codeblock .s { color: var(--string); }
+  .codeblock .c { color: var(--comment); }
+
+  /* tool grid */
+  .tool-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .tool {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .tool h4 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+  .tool p { margin: 6px 0; font-size: 14px; }
+
+  /* practice list */
+  .practice {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .practice h4 { margin: 0 0 8px; font-size: 15px; color: var(--warn); }
+  .practice p { margin: 6px 0; font-size: 14px; }
+
+  /* sources */
+  .sources {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+  }
+  .sources ol { margin: 0; padding-left: 22px; }
+  .sources li { margin: 8px 0; font-size: 13.5px; color: var(--text); }
+  .sources a { color: var(--string); text-decoration: none; }
+  .sources a:hover { color: var(--accent); text-decoration: underline; }
+  .sources .feed { color: var(--muted); font-size: 12px; }
+
+  footer {
+    text-align: center;
+    color: var(--comment);
+    font-size: 12px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  footer .blink { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>科技日报 · 开发者实践版 <span class="tag">&lt;/dev&gt;</span></h1>
+    <div class="meta">
+      📅 <span>2026-12-11</span> &nbsp;|&nbsp; 数据窗口 <span>2026-12-10 08:41 → 2026-12-11 08:41</span><br>
+      📊 采集 <span>485</span> 条 / <span>424</span> 个信息源 &nbsp;|&nbsp; 面向 <span>程序员 · 工程师</span>
+    </div>
+    <div class="prompt-line">$ reader@daily-report:~ <span class="caret">▊</span> cat developer_practice.md --today</div>
+  </header>
+
+  <!-- ============ 1. 今日技术热榜 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">01</span> 今日技术热榜 <span class="hint">// 8 项开发者相关动态</span></div>
+
+    <div class="card">
+      <h3><span class="rank">1</span>Preact 11 转稳定：ESM-only、移除 CommonJS/UMD，破坏性变更最多的一版</h3>
+      <p>Preact 11 于 2026-09-29 正式 stable，是这一轮升级里破坏性变更最集中的一版：抬高浏览器基线、TypeScript 最低 5.1、移除 CommonJS 与 UMD 打包（改为纯 ESM）、<code class="inline">useRef</code> 签名收紧、<code class="inline">useEffect</code> 清理改为延迟执行。新特性包括 Hydration 2.0 与默认 ref 转发，<code class="inline">preact/compat</code> 层补齐了 React 的 <code class="inline">use()</code> 与 <code class="inline">useEffectEvent()</code>。官方提供了迁移指南。</p>
+      <div class="why">ESM-only 与移除 UMD 会直接影响旧的打包/加载方式，升级前先用 compat 层跑一轮回归，再动生产环境。</div>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/preact-11-stable/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">2</span>sqlite-utils 4.3：用 CLI 记录 schema 迁移，再按顺序重放到其它数据库</h3>
+      <p>Simon Willison 在 sqlite-utils 4.3 里把 schema 迁移做进了命令行：用 <code class="inline">create-table</code> / <code class="inline">add-column</code> 时加 <code class="inline">-R</code>（<code class="inline">--record</code>），不再直接改库，而是把这次变更写进 <code class="inline">migrations.py</code>；随后运行 <code class="inline">sqlite-utils migrate creatures.db</code> 按顺序重放，把这套变更稳定地应用到多份数据库副本。迁移能力在 4.x 引入，4.3 补齐了 CLI 录制，使「先记录、再重放」在多环境间保持一致。</p>
+      <div class="why">对用 SQLite 做本地/边缘存储的项目，迁移可复现比一次性改库重要得多——尤其在多副本、多设备之间。</div>
+      <div class="src"><a href="https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a> &nbsp;·&nbsp; <a href="https://simonwillison.net/2026/Dec/10/sqlite-utils/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">3</span>Google AX：Agent 负载声明一次，从笔记本一路跑到 Kubernetes</h3>
+      <p>Google Developers 发布 AX（Agent Executor）：把一个编码 Agent 声明成三份 manifest——Workspace、Gateway、Task，先在本地 Kubernetes 跑起来、检查沙箱能看到什么，再把同一组 manifest 原样搬到 GKE。它对准的是「笔记本上能跑、上集群要重配」的老毛病：沙箱、文件、网络规则、密钥、机器规格在本地与集群之间往往不一致。这是呼应其「Agent 是会话而非请求」思路的落地示例，示例可以直接交给编码 Agent 执行。</p>
+      <div class="why">把 Agent 运行时做成可移植的声明，是它从 demo 走向可运维部署的关键一步。</div>
+      <div class="src"><a href="https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/" target="_blank" rel="noopener">[来源: Google Developers Blog]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">4</span>AI SDK 推出 compaction 组合函数 + validateModelMessages()</h3>
+      <p>AI SDK 发布一组可组合函数，专门处理上下文压缩（compaction）：统计 token 用量、对较早消息做摘要、保证一次工具调用与其结果始终成对保留，并可在 <code class="inline">prepareStep</code> 或自建的 agent 循环里直接调用。配套的 <code class="inline">validateModelMessages()</code> 能在发下一次模型请求前，检出孤儿结果、工具调用与结果不匹配、以及压缩过程中被丢弃的 pending 调用。对多轮工具调用的 Agent，这套校验把「压缩后对话历史被悄悄破坏」挡在请求之前。</p>
+      <div class="why">长会话降本靠压缩，但压缩最容易破坏工具调用的配对关系；一个校验函数比上线后排查便宜太多。</div>
+      <div class="src"><a href="https://x.com/aisdk/status/2131132617680736649" target="_blank" rel="noopener">[来源: AI SDK(@aisdk)]</a> &nbsp;·&nbsp; <a href="https://x.com/aisdk/status/2131132679756325152" target="_blank" rel="noopener">[来源: AI SDK(@aisdk)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">5</span>Figma MCP server 更新：响应更快、token 更省，新增 shader/plugin/评论工具</h3>
+      <p>Figma 更新了其 MCP server：响应更快、token 消耗更少，并新增面向 shader、plugin 和评论的工具；官方在随后 24 小时内临时放开所有套餐的每日与每月调用限额，方便还没接入的开发者试用。对已经把设计稿接进编码 Agent 工作流的团队，吞吐与 token 成本的改善会直接体现为可承受的迭代频率。</p>
+      <div class="why">MCP 工具的延迟与 token 成本，决定了「设计 → 代码」能不能塞进高频循环，而不只是一次性演示。</div>
+      <div class="src"><a href="https://x.com/figma/status/2131056654099869833" target="_blank" rel="noopener">[来源: Figma(@figma)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">6</span>Claude 上线统一 changelog：App / Code / Platform 一处分渠道可订阅</h3>
+      <p>Claude 推出统一 changelog（claude.com/changelog），把 Claude 各 App、Claude Code 与 Claude Platform 的更新集中到一处，支持按产品或发布阶段过滤，并提供 RSS 订阅。此前这些变更散落在多个渠道，接入方很难追踪影响。对依赖 Claude Code 或 Platform API 的团队，这是跟版本、提前发现破坏性改动的新入口。</p>
+      <div class="why">工具链迭代越频繁，一个可订阅、可过滤的变更源就越像基础设施而非「锦上添花」。</div>
+      <div class="src"><a href="https://x.com/claudeai/status/2131062331207569431" target="_blank" rel="noopener">[来源: Claude(@claudeai)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">7</span>Vercel Passport Python SDK：不用再手写 token 解码与校验</h3>
+      <p>Vercel 发布 Passport 的 Python SDK，接口与 <code class="inline">@vercel/passport</code> 的 helper 对齐，每个函数都提供异步和同步版本。<code class="inline">get_identity()</code> 会在每个请求上校验 Passport token，并保证 bearer token 不出现在序列化输出与日志里；要把访客身份透传给另一个后端时用 <code class="inline">require_identity()</code>，请求无 token 时直接抛错。本地开发和测试可用 <code class="inline">VERCEL_PASSPORT_DEV=1</code> 生成测试身份。</p>
+      <div class="why">把手写 token 校验换成 SDK，省下的正是「token 泄漏进日志」这类最难在测试里发现的坑。</div>
+      <div class="src"><a href="https://vercel.com/changelog/vercel-passport-python" target="_blank" rel="noopener">[来源: Vercel News]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">8</span>Databricks Genie Code CLI 正式 GA：面向数据与 AI 的本地编码 Agent</h3>
+      <p>Databricks 宣布 Genie Code CLI 正式可用（GA）——一个面向数据与 AI 的本地编码 Agent。它把在 Genie 里做数据/代码任务的能力带到本地命令行，让开发者不离开终端就能构建数据管道与分析流程。对重度使用 Databricks 数据栈的团队，这意味着数据分析 Agent 可以进入本地开发循环，而不必完全依赖 Web 界面。</p>
+      <div class="why">数据 Agent 从 Web 走向 CLI，是把它接进脚本、自动化与 CI 的前提。</div>
+      <div class="src"><a href="https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai" target="_blank" rel="noopener">[来源: Databricks]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 深度技术解读 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">02</span> 深度技术解读 <span class="hint">// 2 个值得动手/复盘的工程话题</span></div>
+
+    <div class="deep">
+      <span class="kicker">DEEP DIVE #1 · Agent 工程</span>
+      <h3>Agent Harness 正在变薄：从「堆砌结构」到「让模型自主」</h3>
+      <p>过去两年搭 Agent harness 的主流思路是「用结构补模型短板」：模型会漏检查就加一轮复查，会跳步就写死流程，会乱推理就规定推理格式。但这一轮几个彼此独立的信号指向同一个方向——前沿模型变强之后，这些补丁开始帮倒忙，harness 该做减法了。</p>
+      <p><strong>Anthropic《Unhobbling Agent Harnesses》</strong>把话说得很直：harness 应当删掉那些为「旧版 Claude」准备的结构，因为前沿模型已经能自查、能处理更长的任务。文章列出了抬高成本却不提升准确率的反模式，并给出 <code class="inline">prompt-audit</code> 与 <code class="inline">harness-audit</code> 两个检查命令，帮助定位可以删掉的约束。</p>
+      <p><strong>Microsoft 研究项目 Freehand</strong>则做了更激进的实验：整个 harness 只剩三样东西——一个 bash 工具、一个可编辑的对话文件、一个显示时间/token/成本的计量表。模型自己决定怎么干活，包括什么时候缩短自己的历史；宿主只保留权限与预算。论文报告在 11 个设置上平均提升 5.1 分、成本降低 49%；但它也诚实指出——在测试过的<strong>较低档模型</strong>上，传统 first-party harness 仍然更强。</p>
+      <p><strong>Mote</strong> 是这套理念的极简实现：2,300 行 Python、17 个文件、纯标准库零依赖。它靠「skills 用 grep 查找、而非每轮全塞进 prompt」把固定成本压平——一句「1+1」在 Hermes 上花 36,794 token，在 Mote 上只要 3,791；技能涨到 700 个，固定成本也不变。内置只有 4 个工具（bash / read / edit / mcp），没有 subagent、gateway、常驻调度器。</p>
+      <p>旁证是 seangoedecke 的《Software factories should have a low output volume》：如果软件工厂的产出是海量 PR，那人类根本审不过来；真正该守住的是质量与验证，而不是吞吐量。综合来看，<strong>合适的「结构区间」会随模型换代而移动</strong>——harness 应该定期做减法审计，但减多少取决于你的模型档次和任务容忍度，别一刀切地删。</p>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a> &nbsp;·&nbsp; <a href="https://devblogs.microsoft.com/agent-framework/freehand-with-maf" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a> &nbsp;·&nbsp; <a href="https://x.com/shl/status/2131033649772425513" target="_blank" rel="noopener">[来源: Sahil Lavingia(@shl)]</a> &nbsp;·&nbsp; <a href="https://seangoedecke.com/software-factories-should-have-a-low-output-volume/" target="_blank" rel="noopener">[来源: seangoedecke.com]</a></div>
+    </div>
+
+    <div class="deep">
+      <span class="kicker">DEEP DIVE #2 · 分布式系统</span>
+      <h3>为 Agent 时代重新设计 Git：Cloudflare Artifacts 的 4000 万仓库经验</h3>
+      <p>Agentic 开发正在把 Git 的压力推到前所未有的量级。行业里常见做法是把一个巨型 monorepo 扩到能同时容纳数千个 Agent、开发者与 CI runner 并发 push/pull；Cloudflare 的客户走的是另一条路——用 Artifacts「按需开仓」：每个项目、每个 Agent 会话、每个任务都新建一个仓库，三个月做到 4,000 万个仓库。</p>
+      <p>仓库数量从个位数涨到数千万之后，优化目标完全变了：需要近乎即时的建仓、仓库之间严格隔离、以及空闲仓库的零开销。这跟 monorepo 优化的是恰好相反的东西——monorepo 拼的是单仓规模下的索引与读写效率，而海量小仓拼的是建仓延迟、隔离边界与回收成本。</p>
+      <p>对自建 Git 托管、代码平台或内部工具的团队，这是一个值得据此重新审视的视角：索引结构、GC 策略、权限模型、配额计费，在「一个巨型仓」与「千万个小仓」两种假设下需要截然不同的设计。</p>
+      <div class="src"><a href="https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/" target="_blank" rel="noopener">[来源: The Cloudflare Blog]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 工具推荐 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">03</span> 工具推荐 <span class="hint">// 可直接装上的实用库 / 工具</span></div>
+
+    <div class="tool-grid">
+
+      <div class="tool">
+        <h4>▸ sketch-svg-match — 2ms 在 1.6 万个图标里「以形搜图」，不依赖任何 AI 模型</h4>
+        <p>Vue/Vite 核心成员 Anthony Fu 从图标搜索站 Icônes 里抽出的开源 TypeScript 库：手绘几笔或丢入一个现成图标，就能从上万个 SVG 里找出最像的几个。它全程不用 AI，靠的是深度学习之前的传统图像算法——把图缩到 32×32、裁掉空白、居中、只留轮廓，再把线条方向与分布压成 164 个数字当「指纹」；每个数字存一字节，一个图标仅 164 字节，1.6 万个图标搜一次约 2ms，浏览器和 Node.js 都能直接跑，<code class="inline">npm install sketch-svg-match</code> 即可。局限也很清楚：只认形状不懂语义，旋转仅支持 90° 倍数。</p>
+        <div class="src"><a href="https://x.com/dotey/status/2131158240939422088" target="_blank" rel="noopener">[来源: 宝玉(@dotey)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ OCRia-nano-1.5 + LiteParse — 32M 参数、纯 CPU 的高精度文档解析管线</h4>
+        <p>LlamaIndex 开源的 OCRia-nano-1.5 号称最精准的 CPU 解析管线之一：仅 32M 参数，却达到体量 18–31 倍的 GPU VLM 的精度；在稠密文字、小脚注、多语言文档上更准，复杂无边框表格重建每张 &lt;2ms，16 核 CPU 上 26.4 页/秒，低至约 $5.71 / 百万页——距 nano-1 发布还不到三周。权重在 Hugging Face，配套的开源项目 LiteParse 可直接接手。对需要大批量解析 PDF/扫描件、又不想上 GPU 的团队，CPU 路线的吞吐与成本很有吸引力。</p>
+        <div class="src"><a href="https://x.com/llama_index/status/2131068842017186024" target="_blank" rel="noopener">[来源: LlamaIndex 🦙(@llama_index)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ Corvus Gateway — 单容器塞下反向代理 + SSL + WAF + 人机验证 + 排队</h4>
+        <p>一个号称 Nginx Proxy Manager 平替的开源网关：把反向代理、SSL 证书、WAF 防护、人机验证和流量排队统统塞进同一个 Docker 容器，自托管站点五分钟上线且自带攻击拦截。亮点是 2 vCPU 下约 79,370 req/s 的吞吐，每次改动会先跑 <code class="inline">openresty -t</code> 校验并支持回滚，还内置排队等候室。适合想用一个容器替代「NPM + 额外 WAF + 限流」这套拼装组合的自托管场景。</p>
+        <div class="src"><a href="https://x.com/geekbb/status/2131200187502850076" target="_blank" rel="noopener">[来源: Geek(@geekbb)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>▸ Mentha — Mintlify 开源的极简 React 设计系统（Base UI + Tailwind v4）</h4>
+        <p>Mintlify 开源了自己的 React design system「Mentha」（mintlify.design）：基于 Base UI，再套上 Mintlify 一贯的视觉风格，提供 Tailwind CSS v4 主题和设计 token，整体极简克制。对需要一套现成、文档友好风格的 React 项目，它是继 Cloudflare 的 Kumo 之后又一个能直接拿来用的开源设计系统——两者都走极简路线，选型差别更多落在 token 设计与组件细节上。</p>
+        <div class="src"><a href="https://x.com/vikingmute/status/2130997449405968622" target="_blank" rel="noopener">[来源: Viking(@vikingmute)]</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 4. 实践指南 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">04</span> 实践指南 <span class="hint">// 5 条可落地的最佳实践</span></div>
+
+    <div class="practice">
+      <h4>① 用审计命令给 Harness 做「减法」</h4>
+      <p>把 Anthropic《Unhobbling Agent Harnesses》当成一份 checklist：例行复查、多余审查步骤、规定推理写法、固定解题流程等，凡是「用结构补旧模型短板」的约束，都拿到当前模型上复测一遍成本与效果。文章配套的 <code class="inline">prompt-audit</code> / <code class="inline">harness-audit</code> 能帮你定位可以删掉的结构。但记住 Freehand 的结论——收益依赖模型：在较弱模型上，first-party harness 依然更强，别不看档位就一刀切地砍。</p>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>② 保持 Agent 透明度，警惕「为预设结论服务的搜索」</h4>
+      <p>Simon Willison 举的例子很典型：让 Agent 去「搜索数据」，它会先偷偷猜一个答案，再把猜测塞进搜索，污染结果——这个问题在所有主流模型、所有思考档位上都存在。他不建议只看结果，而要要求 Agent 主动暴露它在做什么（查了什么、依据什么），让人能识别「搜索其实是为了印证预设结论」。透明日志不只是可观测性，它是正确性的一部分。</p>
+      <div class="src"><a href="https://x.com/simonw/status/2131033941788524745" target="_blank" rel="noopener">[来源: Simon Willison(@simonw)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>③ 别在起步阶段过度设计：为变化留灵活性，而不是提前造功能</h4>
+      <p>微软这篇 .NET 文章讲的是演进式架构：一个小公司在需求还简单时，就要做「为未来留灵活性」的选择，而不是把未来功能先写出来。多租户、跨时区、多地点、多种报表格式这些需求往往在几个版本后才出现；早期真正该做的是让边界清晰、依赖可替换，而不是预先堆砌抽象。这条经验对任何语言都成立——过度设计带来的成本，通常比日后一次有目标的重构更高。</p>
+      <div class="src"><a href="https://devblogs.microsoft.com/visualstudio/anticipating-complexity-without-overengineering-your-net-applications" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>④ 把 Agent 的「推理循环」与「执行沙箱」分层</h4>
+      <p>Google Cloud 的架构指南指出，Agent 从原型到生产撞上的痛点高度相似：可复现的环境、在不带密钥的沙箱里跑不可信代码、防止无人值守循环烧穿预算、以及对「是否真正完成任务」的独立验证。它给出的解决起点是——先把 Agent 的推理循环放在执行工具的沙箱<strong>之外</strong>，再处理多 Agent 跨信任边界的交接。这与业界「每会话独立沙箱、凭据不进沙箱」的做法是同一个原则：把决策和执行隔开，凭据只留在能信任的一侧。</p>
+      <div class="src"><a href="https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents/" target="_blank" rel="noopener">[来源: Cloud Blog]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>⑤ 把学习时间投到「长半衰期」的技能上</h4>
+      <p>InfoQ 报道 Yinka Omole 在 QCon London 的观点：编程浪潮一轮轮更替，但「理解问题」从没被替代，写代码从来不是最难的部分。他建议把学习预算投到半衰期更长的能力上——问题分解、系统设计——这些会随时间复利；而具体的语法和框架 API 半衰期短，终将被工具吃掉。对刚入行、或担心被替代的开发者，这是比追逐新框架更稳的长期投入方向。</p>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/software-developers-fundamentals/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. 参考链接汇总 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">05</span> 参考链接汇总 <span class="hint">// Sources</span></div>
+    <div class="sources">
+      <ol>
+        <li><a href="https://www.infoq.com/news/2026/12/preact-11-stable/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/" target="_blank" rel="noopener">sqlite-utils migrations, for repeatably applying schema changes to a SQLite database</a> <span class="feed">— Simon Willison's Weblog</span></li>
+        <li><a href="https://simonwillison.net/2026/Dec/10/sqlite-utils/" target="_blank" rel="noopener">sqlite-utils 4.3</a> <span class="feed">— Simon Willison's Weblog</span></li>
+        <li><a href="https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/" target="_blank" rel="noopener">Declare AI agent workloads once and run them from your laptop to Kubernetes with AX</a> <span class="feed">— Google Developers Blog</span></li>
+        <li><a href="https://x.com/aisdk/status/2131132617680736649" target="_blank" rel="noopener">Releasing composable functions that help with compaction</a> <span class="feed">— AI SDK(@aisdk)</span></li>
+        <li><a href="https://x.com/aisdk/status/2131132679756325152" target="_blank" rel="noopener">validateModelMessages() catches orphaned results and mismatched tool calls</a> <span class="feed">— AI SDK(@aisdk)</span></li>
+        <li><a href="https://x.com/figma/status/2131056654099869833" target="_blank" rel="noopener">Figma's MCP server has gotten even better</a> <span class="feed">— Figma(@figma)</span></li>
+        <li><a href="https://x.com/claudeai/status/2131062331207569431" target="_blank" rel="noopener">Claude now has a changelog</a> <span class="feed">— Claude(@claudeai)</span></li>
+        <li><a href="https://vercel.com/changelog/vercel-passport-python" target="_blank" rel="noopener">Vercel Passport Python SDK is now available</a> <span class="feed">— Vercel News</span></li>
+        <li><a href="https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai" target="_blank" rel="noopener">Genie Code CLI is Generally Available: A local coding agent for data and AI</a> <span class="feed">— Databricks</span></li>
+        <li><a href="https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://devblogs.microsoft.com/agent-framework/freehand-with-maf" target="_blank" rel="noopener">Freehand: What if the model managed its own context?</a> <span class="feed">— Microsoft for Developers</span></li>
+        <li><a href="https://x.com/shl/status/2131033649772425513" target="_blank" rel="noopener">Introducing mote, a tiny token-frugal agent that's 2,300 lines of Python</a> <span class="feed">— Sahil Lavingia(@shl)</span></li>
+        <li><a href="https://seangoedecke.com/software-factories-should-have-a-low-output-volume/" target="_blank" rel="noopener">Software factories should have a low output volume</a> <span class="feed">— seangoedecke.com</span></li>
+        <li><a href="https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/" target="_blank" rel="noopener">What we learned from scaling Git to 40 million repos in 3 months</a> <span class="feed">— The Cloudflare Blog</span></li>
+        <li><a href="https://x.com/dotey/status/2131158240939422088" target="_blank" rel="noopener">sketch-svg-match：Anthony Fu 开源的本地图标搜索 TypeScript 库</a> <span class="feed">— 宝玉(@dotey)</span></li>
+        <li><a href="https://x.com/llama_index/status/2131068842017186024" target="_blank" rel="noopener">Open sourcing OCRia-nano-1.5: the most accurate CPU parsing pipeline</a> <span class="feed">— LlamaIndex 🦙(@llama_index)</span></li>
+        <li><a href="https://x.com/geekbb/status/2131200187502850076" target="_blank" rel="noopener">号称 Nginx Proxy Manager 的平替：单容器网关 Corvus Gateway</a> <span class="feed">— Geek(@geekbb)</span></li>
+        <li><a href="https://x.com/vikingmute/status/2130997449405968622" target="_blank" rel="noopener">Mintlify 开源了自己的 React design system — Mentha</a> <span class="feed">— Viking(@vikingmute)</span></li>
+        <li><a href="https://x.com/simonw/status/2131033941788524745" target="_blank" rel="noopener">Why agent transparency is so important</a> <span class="feed">— Simon Willison(@simonw)</span></li>
+        <li><a href="https://devblogs.microsoft.com/visualstudio/anticipating-complexity-without-overengineering-your-net-applications" target="_blank" rel="noopener">Anticipating complexity without overengineering your .NET applications</a> <span class="feed">— Microsoft for Developers</span></li>
+        <li><a href="https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents/" target="_blank" rel="noopener">How to choose the right architecture for your AI agents</a> <span class="feed">— Cloud Blog</span></li>
+        <li><a href="https://www.infoq.com/news/2026/12/software-developers-fundamentals/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global" target="_blank" rel="noopener">How Software Developers Can Invest in Fundamentals to Grow and Remain Effective</a> <span class="feed">— InfoQ</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <span class="blink">▊</span> developer_practice · 由 tech-daily-generator 基于 485 条 / 424 源生成 · 2026-12-11
+    <br>内容仅供技术参考，请以原始链接为准。
+  </footer>
+
+</div>
+</body>
+</html>
