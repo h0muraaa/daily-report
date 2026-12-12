@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发者实践版 · 科技日报 · 2026-12-12</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2230;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-2: #7ee787;
+    --warn: #ffa657;
+    --keyword: #ff7b72;
+    --string: #a5d6ff;
+    --comment: #6e7681;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'Courier New', monospace;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Header */
+  header {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #161b22 0%, #1b2433 100%);
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--warn));
+  }
+  header h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    color: #f0f6fc;
+    letter-spacing: 0.5px;
+  }
+  header h1 .tag {
+    color: var(--accent-2);
+    font-size: 14px;
+    border: 1px solid var(--accent-2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  header .meta {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  header .meta span { color: var(--accent); }
+  .prompt-line { color: var(--comment); font-size: 13px; margin-top: 14px; }
+  .prompt-line .caret { color: var(--accent-2); }
+
+  /* Section */
+  section { margin-bottom: 44px; }
+  .sec-title {
+    font-size: 20px;
+    color: #f0f6fc;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title .num {
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .sec-title .hint { font-size: 12px; color: var(--muted); font-weight: normal; }
+
+  /* Card list */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #f0f6fc;
+    line-height: 1.5;
+  }
+  .card h3 .rank {
+    display: inline-block;
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: var(--accent);
+    color: #0d1117;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .card p { margin: 8px 0; color: var(--text); }
+  .card .why {
+    color: var(--accent-2);
+    font-size: 13.5px;
+    border-left: 2px solid var(--accent-2);
+    padding-left: 12px;
+    margin: 10px 0 6px;
+  }
+  .card .why::before { content: "// "; color: var(--comment); }
+
+  /* Source link */
+  .src {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+  .src a {
+    color: var(--string);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .src::before { content: "📎 "; }
+
+  /* Deep dive */
+  .deep {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+  }
+  .deep h3 { margin: 0 0 12px; font-size: 18px; color: #f0f6fc; }
+  .deep p { margin: 10px 0; }
+  .deep .kicker {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--warn);
+    border: 1px solid var(--warn);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 12px;
+  }
+  .deep ul { margin: 10px 0; padding-left: 22px; }
+  .deep li { margin: 5px 0; }
+  code.inline {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 13px;
+    color: var(--string);
+  }
+  .codeblock {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+    color: var(--text);
+  }
+  .codeblock .k { color: var(--keyword); }
+  .codeblock .s { color: var(--string); }
+  .codeblock .c { color: var(--comment); }
+
+  /* tool grid */
+  .tool-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .tool {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .tool h4 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+  .tool p { margin: 6px 0; font-size: 14px; }
+
+  /* practice list */
+  .practice {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .practice h4 { margin: 0 0 8px; font-size: 15px; color: var(--warn); }
+  .practice p { margin: 6px 0; font-size: 14px; }
+
+  /* sources */
+  .sources {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+  }
+  .sources ol { margin: 0; padding-left: 22px; }
+  .sources li { margin: 8px 0; font-size: 13.5px; color: var(--text); }
+  .sources a { color: var(--string); text-decoration: none; }
+  .sources a:hover { color: var(--accent); text-decoration: underline; }
+  .sources .feed { color: var(--muted); font-size: 12px; }
+
+  footer {
+    text-align: center;
+    color: var(--comment);
+    font-size: 12px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  footer .blink { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>科技日报 · 开发者实践版 <span class="tag">&lt;/dev&gt;</span></h1>
+    <div class="meta">
+      📅 <span>2026-12-12</span> &nbsp;|&nbsp; 数据窗口 <span>2026-12-11 08:58 → 2026-12-12 08:58</span><br>
+      📊 采集 <span>450</span> 条 / <span>424</span> 个信息源 &nbsp;|&nbsp; 面向 <span>程序员 · 工程师</span>
+    </div>
+    <div class="prompt-line">$ reader@daily-report:~ <span class="caret">▊</span> cat developer_practice.md --today</div>
+  </header>
+
+  <!-- ============ 1. 今日技术热榜 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">01</span> 今日技术热榜 <span class="hint">// 8 项开发者相关动态</span></div>
+
+    <div class="card">
+      <h3><span class="rank">1</span>Quarkus 4.0 发布：Java 21 起步，切到 Vert.x 5 / Hibernate ORM 8 / Jackson 3</h3>
+      <p>Quarkus 团队发布了自 2023 年以来的第一个大版本 4.0。这是一次偏「底座升级」的更新：最低 Java 版本拉到 21，运行时迁到 Vert.x 5、Netty 4.2、Jackson 3 和 Hibernate ORM 8，同时引入新的 Quarkus Data 模块、实验性 HTTP/3 支持，以及在 Dev UI 中新增的 Observability 面板。对已经在 JVM 上跑云原生服务的团队，这是一次需要提前排期的破坏性升级，尤其是 Jackson 3 与 Hibernate ORM 8 的包名/API 变化。</p>
+      <div class="why">主版本升级的最大成本通常不在代码，而在依赖树：先确认 ORM / Jackson 生态的适配版本，再决定升级窗口。</div>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/quarkus-4-0/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">2</span>TensorFlow 2.22 转向维护模式：LiteRT 拆分，<code class="inline">tf.lite</code> 将被移除</h3>
+      <p>TensorFlow 2.22 的维护重心转向关键缺陷修复和依赖更新，生成式 AI 新工作被明确指向 Keras 3、JAX 和 TorchTPU。端侧方向，官方建议所有用户从 TensorFlow Lite 迁移到 LiteRT，理由是 LiteRT 针对新出现的端侧 ML 负载提供了升级后的能力。更关键的是，LiteRT 代码将从 TensorFlow 仓库拆出，<code class="inline">tf.lite</code> 会在未来的 Python 包中被移除——依赖它的推理/部署脚本需要尽早规划迁移。</p>
+      <div class="why">这不是「能力变弱」，而是「路线换轨」。还在用 <code class="inline">tf.lite</code> 做移动端推理的项目，应当把 LiteRT 迁移列为待办，而不是等包被删。</div>
+      <div class="src"><a href="https://x.com/shao__meng/status/2131576434510680197" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">3</span>AWS 推出面向 Envoy 的 ELB（GA）：跑在客户 VPC 内的 Nitro 隔离实例上</h3>
+      <p>AWS 将 Elastic Load Balancing for Envoy 正式可用。它是一种新型负载均衡器：在客户 VPC 内、专用的 Nitro 隔离实例上运行开源 Envoy。团队可以继续使用自己的 Envoy 配置、扩展和 xDS 控制平面，而缩放、打补丁和版本资格验证交给 AWS。对已经在自建 Envoy 数据面、又想减少运维负担的团队，这填补了「完全自管」和「黑盒 LB」之间的空白。</p>
+      <div class="why">保留 xDS 控制平面意味着现有服务网格/路由配置可以平移；值得评估的是网络模型与计费是否和当前自建方案对得上。</div>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/elb-envoy-generally-available/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">4</span>GitLab 19.6：Agentic 开发、Agent 治理与安全自动化一起补课</h3>
+      <p>GitLab 发布 19.6，新能力横跨 AI 辅助开发、Agent 治理、安全自动化和开发者效率四条线。随着越来越多团队把编码 Agent 接进 MR/流水线，「谁批准了 Agent 的改动、Agent 能访问哪些资源」这类治理问题开始从可选变成必需。对使用 GitLab 自托管的团队，这一版值得对照自己的合规要求过一遍变更清单。</p>
+      <div class="why">Agent 进入 CI/CD 之后，治理能力（权限边界、审计、审批链）比生成能力更决定它能否进生产。</div>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">5</span>GitHub 11 月更新：Agentic Workflows GA，Copilot 代码评审分三档力度</h3>
+      <p>GitHub 11 月 changelog 的核心是把「手工琐事」变成「可配置自动化」。GitHub Agentic Workflows 正式 GA：用简单的 markdown 文件 + safe outputs，把沙箱化、只读的 AI Agent 接进 GitHub Actions。Copilot 代码评审新增 Light / Balanced / Max 三档 effort 级别，让团队按 PR 重要程度选择审查深度；issue 状态标签区分人类与 Agent；还新增了 Box、Mixpanel、Webflow、Supabase 等 8 个 Copilot 连接器，覆盖 Copilot app、CLI 和 VS Code。</p>
+      <div class="why">「只读 + 沙箱 + safe outputs」是让 Agent 进 CI 又不给破坏性权限的关键设计；effort 分档则直接关系到评审的 token 与时间成本。</div>
+      <div class="src"><a href="https://www.youtube.com/watch?v=n_lIZzlizuo" target="_blank" rel="noopener">[来源: GitHub]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">6</span>GPT-6.3 Astra 进入 GitHub Copilot：终端任务更省 token，评审抓 bug 翻倍</h3>
+      <p>OpenAI 的 GPT-6.3 Astra 在 GitHub Copilot 中正式可用（app、CLI、VS Code 均可选）。GitHub 的早期测试显示：它在终端类任务上的完成度与 GPT-6.2 Astra 持平或更好，但用明显更少的 token 和步骤；在代码评审中，它抓到的真实问题数量接近 GPT-6.1 Sol 的两倍。同一模型也已接入 AI SDK，方便开发者自己拼装 Agent 流程。</p>
+      <div class="why">「同等质量、更少 token/步骤」对 CI 里的 Agent 循环意味着更低成本和更快反馈——这是能否高频跑的关键指标。</div>
+      <div class="src"><a href="https://x.com/github/status/2131552150849536035" target="_blank" rel="noopener">[来源: GitHub(@github)]</a> &nbsp;·&nbsp; <a href="https://x.com/aisdk/status/2131471230297653451" target="_blank" rel="noopener">[来源: AI SDK(@aisdk)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">7</span>TeamCity Pipelines 对阵 GitHub Actions：CI/CD 选型的正确问法</h3>
+      <p>JetBrains 借 TeamCity 2026.2 的 TeamCity Pipelines（GA）重新梳理了与 GitHub Actions 的对比：Pipelines 提供基于 YAML 的流水线加可视化编辑器，跑在与业界超大型 CI 相同的引擎上；TeamCity 可云可自托管，支持 GitHub、GitLab、Bitbucket、Azure Repos、Perforce。文章给出的结论很务实——问题不是「谁更好」，而是「GitHub Actions 对你们是否还够用」，比如自托管、多代码源、超大构建规模、可视化编排这些诉求是否已被满足。</p>
+      <div class="why">当 CI 成为 Agent 提 PR 的瓶颈时，选型维度应从「配置简单」转向「构建规模、缓存复用、自托管与多源支持」。</div>
+      <div class="src"><a href="https://blog.jetbrains.com/teamcity/2026/12/teamcity-vs-github-actions/" target="_blank" rel="noopener">[来源: The JetBrains Blog]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">8</span>Claude Managed Agents for Amazon Bedrock（预览）：把 Agent 循环交给托管服务</h3>
+      <p>AWS 与 Anthropic 推出 Claude Managed Agents for Amazon Bedrock 预览版：Bedrock 客户可以构建并运行长时间自主 Agent，由 AWS 运维服务、处理数据。过去自建 Agent 的团队要自己写并运行 agent loop、沙箱基础设施和会话状态管理；现在这套循环和基础设施变成 AWS 上的托管服务，工具仍运行在你掌控的环境里，并复用已有的 AWS 控制项。对不想自建 Agent 运行时的团队，这是把「造轮子」换成「接服务」的选项。</p>
+      <div class="why">托管的是 loop / 沙箱 / 会话状态这类通用底座，业务工具与权限仍归你——重点评估的是数据边界与工具执行环境是否满足合规。</div>
+      <div class="src"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/" target="_blank" rel="noopener">[来源: Artificial Intelligence]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 深度技术解读 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">02</span> 深度技术解读 <span class="hint">// 2 个值得动手/复盘的工程话题</span></div>
+
+    <div class="deep">
+      <span class="kicker">DEEP DIVE #1 · Agent 工程</span>
+      <h3>Unhobbling agent harnesses：给 Agent 的「脚手架」该做减法了</h3>
+      <p>Anthropic 的新博文《Unhobbling agent harnesses》指出：过去很多 harness 里的结构是为「旧版 Claude」准备的——模型会漏检查就加一轮复查、会跳步就写死流程、会乱推理就规定推理格式。但前沿模型变强之后，这些补丁开始帮倒忙，反而拖慢、抬成本。文章把常见的 harness 反模式归为三组：</p>
+      <ul>
+        <li><strong>修补模型已经不存在的短板</strong>：例如每次工具调用都再挂一个 reviewer、层层 double-check。</li>
+        <li><strong>教模型怎么解题</strong>：把具体步骤、推理格式写死，限制模型自己找路径。</li>
+        <li><strong>隐藏或扭曲资源信号</strong>：用一堆全大写 <code class="inline">MUST</code>、噪声提示掩盖真正的约束，让模型无法判断优先级。</li>
+      </ul>
+      <p>文中给出了 Anthropic 在内部「玩具客服台」benchmark 上测到的成本数据，并配套提供 <code class="inline">prompt-audit</code> 与 <code class="inline">harness-audit</code> 两个检查命令，用来在你自己的代码里定位这些可删的约束和冗余结构。社区里也有开发者（如 @vikingmute）呼应：随着模型能力增强，harness 里的过度约束、预先定义的一大堆专家子 Agent 和繁琐工作流，很多都可以删掉，skills 也应精简。</p>
+      <p>需要注意的边界：这套「放手」是有前提的——它针对的是<strong>前沿模型 + 足够容忍度</strong>的任务。对较弱模型或高风险任务，保留必要的校验与流程仍是理性选择。合理的做法是<strong>定期做一次减法审计</strong>，而不是一次性清空所有结构。</p>
+      <div class="src"><a href="https://www.youtube.com/watch?v=32QLqjSITqo" target="_blank" rel="noopener">[来源: AICodeKing]</a> &nbsp;·&nbsp; <a href="https://x.com/vikingmute/status/2131359051908870383" target="_blank" rel="noopener">[来源: Viking(@vikingmute)]</a></div>
+    </div>
+
+    <div class="deep">
+      <span class="kicker">DEEP DIVE #2 · 系统 / Rust</span>
+      <h3>Cloudflare 开源 Infire：用 Rust 写推理引擎，把「每 GPU 吞吐」当成第一目标</h3>
+      <p>Cloudflare 开源了其高性能推理引擎 Infire。它的出发点非常具体：AI 需求在涨、GPU 又贵，团队被要求提升效率，于是定下「同样的负载、更少的 GPU、不牺牲延迟」这一目标——核心指标是<strong>每个 GPU 的吞吐</strong>。围绕同一个问题，Cloudflare 此前已经公开过两个相关项目：Omni 负责调度与模型共置（colocating），Unweight 负责权重内存占用，而 Infire 让他们能直接对引擎本身做实验。</p>
+      <p>对一线工程师，这篇的价值不在「又一个推理引擎」，而在它展示的工程取舍：当优化目标从「单请求延迟」换成「单位硬件吞吐」时，调度、批处理、内存布局、模型共置的设计会连带改变；而把这三件事（调度 / 权重内存 / 引擎）拆成独立项目分别攻，是让复杂系统可迭代的组织方式。用 Rust 实现则是在延迟、内存可控性与安全边界之间做的选择。</p>
+      <p>建议的阅读顺序：先看他们的目标函数与 benchmark 口径，再看 Omni / Unweight / Infire 三者的职责边界，最后对照自己服务里的「GPU 利用率 vs 延迟」权衡——很多团队并没有把这两个指标显式拆开度量。</p>
+      <div class="src"><a href="https://blog.cloudflare.com/open-sourcing-infire/" target="_blank" rel="noopener">[来源: The Cloudflare Blog]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 工具推荐 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">03</span> 工具推荐 <span class="hint">// 能直接装进工作流的实用工具/库</span></div>
+
+    <div class="tool-grid">
+
+      <div class="tool">
+        <h4>OWASP CVE Lite CLI — 本地依赖漏洞扫描</h4>
+        <p>一个快速、本地的 JavaScript / TypeScript 依赖漏洞扫描器，支持 npm、pnpm、Yarn、Bun。它会把漏洞区分为「直接依赖」还是「传递依赖」，用 OSV 校验修复版本，并给出精确的升级命令。作为 OWASP Lab 项目，适合放进 pre-commit 或 CI 的早期阶段做快速拦截。仓库：<code class="inline">github.com/OWASP/cve-lite-cli</code>。</p>
+        <div class="src"><a href="https://www.youtube.com/watch?v=-YDzuOhI9BA" target="_blank" rel="noopener">[来源: GitHub]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>Agent UI 组件库 — 55 个组件、三套风格</h4>
+        <p>一套专为 Agent 产品准备的开源 UI 库，含 55 个组件，提供 Blueprint、Soft、Studio 三套视觉风格。做对话、工具调用、任务面板这类 Agent 界面时，能省掉大量「从零拼组件」的时间。地址：<code class="inline">designme.dev</code>。</p>
+        <div class="src"><a href="https://x.com/dingyi/status/2131637926945775807" target="_blank" rel="noopener">[来源: Ding(@dingyi)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>Wonder 开源 328 个界面图标</h4>
+        <p>Wonder 把自家产品界面里用到的 328 个图标全部开源，可直接用于个人或商业项目。对需要统一图标风格又不想引入整套设计系统的团队，是一个轻量可直接取用的资源库。地址：<code class="inline">wonder.design/icons</code>。</p>
+        <div class="src"><a href="https://x.com/dingyi/status/2131569979594326244" target="_blank" rel="noopener">[来源: Ding(@dingyi)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>Datawhale「去 AI 味」Skill — 一行命令装进 Agent</h4>
+        <p>Datawhale 开源了中文「去 AI 味」技能包 <code class="inline">chinese-pos-expression-audit</code>。它不走「加人味」或「禁用词表」的路子，而是基于名词/动词/形容词/副词四类词的组合模型，先查单句的主谓动宾与修饰范围，再查句间前提与新信息，指出是哪两个词没配对、读者会怎么误解，并给出保留原意的最小改法。完全自包含，支持 Claude Code、Codex 等主流 Agent。安装：<code class="inline">npx skills add ditingdapeng/ThinkingLearning --skill chinese-pos-expression-audit</code>。</p>
+        <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&amp;mid=2247731429&amp;idx=1&amp;sn=2dfa835c40d6c505008f5d89e6401001" target="_blank" rel="noopener">[来源: Datawhale]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>Visual Studio Code 1.151（Insiders）</h4>
+        <p>VS Code 1.151 Insiders 已放出，属于尝鲜通道的滚动更新，适合想提前验证新功能或插件兼容性的开发者。生产环境仍建议跟 Stable 通道，Insiders 用来观察改动对现有扩展的影响。</p>
+        <div class="src"><a href="https://devblogs.microsoft.com/vscode-blog/visual-studio-code-1.151-(insiders)" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>Ollama 联署 Interoperable Context 公开信</h4>
+        <p>Ollama 强调「开源与数据主权」是其核心，并公开支持 Interoperable Context 公开信——主张你用的 AI 应当是开放的、数据应当留在你手里。对需要在本地/私有环境跑模型的团队，这类互操作倡议关系到上下文与模型的可迁移性，值得关注其后续标准落地。</p>
+        <div class="src"><a href="https://x.com/ollama/status/2131443943548260678" target="_blank" rel="noopener">[来源: ollama(@ollama)]</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 4. 实践指南 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">04</span> 实践指南 <span class="hint">// 可落地的最佳实践</span></div>
+
+    <div class="practice">
+      <h4>1. 用 Subagent 做上下文隔离，别让主 Agent 被「前面的笔记」淹没</h4>
+      <p>LangChain 的 Deep Agents（开源 agent harness）内置了 subagent：主 Agent 把每个子任务交给一个拥有全新上下文窗口的 Agent，只收回最终结果。典型症状是「让 Agent 研究十家公司，查到第七家时上下文已被前六家的笔记塞满」——信息越多反而越差。Subagent 还能并行跑，把多个独立子任务摊到各自窗口里。判断标准：任务之间<strong>低耦合、可并行、中间过程不需要主 Agent 记住</strong>时才用；强依赖串联的任务拆开反而丢上下文。</p>
+      <div class="src"><a href="https://www.youtube.com/watch?v=O9zBMb9QWlw" target="_blank" rel="noopener">[来源: LangChain]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>2. 评审 Agent 报 bug，先让它「复现」</h4>
+      <p>AI Engineer 的分享给出两条收口经验：其一，代码评审 Agent 说有问题时，要求它<strong>先复现、给出用户能真正触发的证据</strong>，这能过滤掉大量「想象中的边界情况」；代价是评审会多花时间和 token。其二，Agent 非常擅长「加代码」，却很少主动「删代码」——一句廉价的「yes」容易让 roadmap 越来越臃肿，需要有意识地让它做减法。</p>
+      <div class="src"><a href="https://x.com/aiDotEngineer/status/2131479134652235813" target="_blank" rel="noopener">[来源: AI Engineer(@aiDotEngineer)]</a> &nbsp;·&nbsp; <a href="https://x.com/aiDotEngineer/status/2131388541192343845" target="_blank" rel="noopener">[来源: AI Engineer(@aiDotEngineer)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>3. 把 Evals 当成工程基础设施，而不是「AI 团队的事」</h4>
+      <p>LangChain 的 Harrison Chase 与社区都强调：现在正是学「怎么评测 Agent」的最佳时机。LangChain Academy 上线了免费的 Improving Agents with Evals 课程，新增 Advanced Evals 模块与 capstone（成对评测、构建 benchmark）。更重要的观念变化是：evals 不再只活在 AI 工程团队的孤岛里，而是产品、市场等团队一起参与，把领域知识带进评测。没有可重复的评测，Agent 的任何「调优」都无法验证是否真的变好。</p>
+      <div class="src"><a href="https://x.com/hwchase17/status/2131460172417843521" target="_blank" rel="noopener">[来源: Harrison Chase(@hwchase17)]</a> &nbsp;·&nbsp; <a href="https://x.com/omarsar0/status/2131410734537986055" target="_blank" rel="noopener">[来源: elvis(@omarsar0)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>4. 编码 Agent 上量后，CI 会先成为瓶颈——从「保留什么」下手加速</h4>
+      <p>当编码 Agent 大量推代码，CI 的耗时与账单会随 push 次数线性上涨。WarpBuild 的做法是让团队精确选择「两次运行之间保留什么」：Warp Drives 在 runner 上挂一块快速磁盘做缓存，Persistent Runners 保持构建环境「热」的。其 benchmark 中，Signal-Android 构建从 GitHub runner 上的 8m22s 降到 1m44s。思路值得借鉴：像本地增量编译一样，让 CI 只重建变化的部分，而不是每次从零。</p>
+      <div class="src"><a href="https://x.com/omarsar0/status/2131424926183624803" target="_blank" rel="noopener">[来源: elvis(@omarsar0)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>5. 让架构「可执行」：FINOS CALM 用 JSON + Schema 约束 Agent 改动</h4>
+      <p>FINOS CALM 把软件架构当作<strong>受版本管理的 JSON</strong>，用 JSON Schema 和 Spectral 规则校验，替代会过时的手绘图。价值在于：AI 编码 Agent 可以据此检查每次改动是否符合组织既定的模式与约束。文章也坦诚列出当前局限——schema 编写成本高、工具链仍偏实验性、跨仓库引用约定尚未解决。适合作为「让 Agent 遵守架构规范」的探索方向，而非开箱即用的方案。</p>
+      <div class="src"><a href="https://www.infoq.com/articles/architecture-as-code-finos-calm/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>6. 定期做 Harness / Prompt 审计（呼应深度解读 #1）</h4>
+      <p>把「删约束」变成例行维护：用 Anthropic 提供的 <code class="inline">prompt-audit</code> / <code class="inline">harness-audit</code> 思路，定期扫描 harness 里为旧模型准备的层层复查、写死流程与全大写强制指令。每换一代更强的模型，就重新评估一次哪些结构已经可以退役——但要区分「前沿模型 + 低风险任务」与「弱模型 / 高风险任务」，后者保留校验更稳妥。</p>
+      <div class="src"><a href="https://www.youtube.com/watch?v=32QLqjSITqo" target="_blank" rel="noopener">[来源: AICodeKing]</a></div>
+    </div>
+
+  </section>
+
+  <!-- ============ 5. 参考链接汇总 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">05</span> 参考链接汇总 <span class="hint">// 本期引用的原文来源</span></div>
+    <div class="sources">
+      <ol>
+        <li><a href="https://www.infoq.com/news/2026/12/quarkus-4-0/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">Quarkus Releases Version 4.0 with Vert.x 5, Hibernate ORM 8, Quarkus Data, and More</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://x.com/shao__meng/status/2131576434510680197" target="_blank" rel="noopener">Google 发布 TensorFlow 2.22：维护重心转向关键缺陷和依赖更新</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+        <li><a href="https://www.infoq.com/news/2026/12/elb-envoy-generally-available/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">AWS Launches Elastic Load Balancing for Envoy with Managed Patching and Nitro Isolation</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">GitLab 19.6 Expands Agentic Development with Greater AI Governance and Automated Security</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://www.youtube.com/watch?v=n_lIZzlizuo" target="_blank" rel="noopener">GitHub November changelog: agentic workflows, Copilot dreaming, and 8 new connectors</a> <span class="feed">— GitHub</span></li>
+        <li><a href="https://x.com/github/status/2131552150849536035" target="_blank" rel="noopener">GPT-6.3 Astra from OpenAI is now generally available in GitHub Copilot</a> <span class="feed">— GitHub(@github)</span></li>
+        <li><a href="https://x.com/aisdk/status/2131471230297653451" target="_blank" rel="noopener">Use GPT 6.3 Astra with the AI SDK</a> <span class="feed">— AI SDK(@aisdk)</span></li>
+        <li><a href="https://blog.jetbrains.com/teamcity/2026/12/teamcity-vs-github-actions/" target="_blank" rel="noopener">TeamCity vs. GitHub Actions: Which CI/CD Tool Fits Your Team?</a> <span class="feed">— The JetBrains Blog</span></li>
+        <li><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/" target="_blank" rel="noopener">Introducing Claude Managed Agents for Amazon Bedrock (preview)</a> <span class="feed">— Artificial Intelligence</span></li>
+        <li><a href="https://www.youtube.com/watch?v=32QLqjSITqo" target="_blank" rel="noopener">Anthropic released /UNHOBBLE HABITS for Claude Code &amp; It's Crazy!</a> <span class="feed">— AICodeKing</span></li>
+        <li><a href="https://x.com/vikingmute/status/2131359051908870383" target="_blank" rel="noopener">Unhobbling agent harnesses（实践心得）</a> <span class="feed">— Viking(@vikingmute)</span></li>
+        <li><a href="https://blog.cloudflare.com/open-sourcing-infire/" target="_blank" rel="noopener">Open-sourcing Infire: Lessons from building an inference engine in Rust</a> <span class="feed">— The Cloudflare Blog</span></li>
+        <li><a href="https://www.youtube.com/watch?v=-YDzuOhI9BA" target="_blank" rel="noopener">Replay: Open Source Friday: Securing JavaScript Projects with CVE Lite CLI</a> <span class="feed">— GitHub</span></li>
+        <li><a href="https://x.com/dingyi/status/2131637926945775807" target="_blank" rel="noopener">一套给 agent 产品用的开源 UI 库（55 个组件）</a> <span class="feed">— Ding(@dingyi)</span></li>
+        <li><a href="https://x.com/dingyi/status/2131569979594326244" target="_blank" rel="noopener">Wonder 开源 328 个界面图标</a> <span class="feed">— Ding(@dingyi)</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&amp;mid=2247731429&amp;idx=1&amp;sn=2dfa835c40d6c505008f5d89e6401001" target="_blank" rel="noopener">我们开源了一个去 AI 味的 Skill，一行命令装进 Agent！</a> <span class="feed">— Datawhale</span></li>
+        <li><a href="https://devblogs.microsoft.com/vscode-blog/visual-studio-code-1.151-(insiders)" target="_blank" rel="noopener">Visual Studio Code 1.151 (Insiders)</a> <span class="feed">— Microsoft for Developers</span></li>
+        <li><a href="https://x.com/ollama/status/2131443943548260678" target="_blank" rel="noopener">Ollama 支持 Interoperable Context 公开信</a> <span class="feed">— ollama(@ollama)</span></li>
+        <li><a href="https://www.youtube.com/watch?v=O9zBMb9QWlw" target="_blank" rel="noopener">Why Agents Get Worse Over Time and How Subagents Fix It</a> <span class="feed">— LangChain</span></li>
+        <li><a href="https://x.com/aiDotEngineer/status/2131479134652235813" target="_blank" rel="noopener">If the review agent says there's a bug, make it reproduce the bug</a> <span class="feed">— AI Engineer(@aiDotEngineer)</span></li>
+        <li><a href="https://x.com/aiDotEngineer/status/2131388541192343845" target="_blank" rel="noopener">Your agent is very good at adding code. Who's asking it to delete any?</a> <span class="feed">— AI Engineer(@aiDotEngineer)</span></li>
+        <li><a href="https://x.com/hwchase17/status/2131460172417843521" target="_blank" rel="noopener">never been a better time to learn how to eval your agents!</a> <span class="feed">— Harrison Chase(@hwchase17)</span></li>
+        <li><a href="https://x.com/omarsar0/status/2131410734537986055" target="_blank" rel="noopener">Evals 正成为产品与团队的核心能力</a> <span class="feed">— elvis(@omarsar0)</span></li>
+        <li><a href="https://x.com/omarsar0/status/2131424926183624803" target="_blank" rel="noopener">CI has become a bottleneck as coding agents scale and push code（WarpBuild Persistent Runners）</a> <span class="feed">— elvis(@omarsar0)</span></li>
+        <li><a href="https://www.infoq.com/articles/architecture-as-code-finos-calm/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">Architecture as Code for the Agentic AI Era: Lessons from FINOS CALM</a> <span class="feed">— InfoQ</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <span class="blink">▊</span> 开发者实践版 · 科技日报 &nbsp;|&nbsp; 生成于 2026-12-12 &nbsp;|&nbsp; 数据窗口 450 条 / 424 源 &nbsp;|&nbsp; <span class="blink">EOF</span>
+  </footer>
+
+</div>
+</body>
+</html>
