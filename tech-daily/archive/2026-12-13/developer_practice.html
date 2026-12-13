@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发者实践版 · 科技日报 · 2026-12-13</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2230;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-2: #7ee787;
+    --warn: #ffa657;
+    --keyword: #ff7b72;
+    --string: #a5d6ff;
+    --comment: #6e7681;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'Courier New', monospace;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Header */
+  header {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #161b22 0%, #1b2433 100%);
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--warn));
+  }
+  header h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    color: #f0f6fc;
+    letter-spacing: 0.5px;
+  }
+  header h1 .tag {
+    color: var(--accent-2);
+    font-size: 14px;
+    border: 1px solid var(--accent-2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  header .meta {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  header .meta span { color: var(--accent); }
+  .prompt-line { color: var(--comment); font-size: 13px; margin-top: 14px; }
+  .prompt-line .caret { color: var(--accent-2); }
+
+  /* Section */
+  section { margin-bottom: 44px; }
+  .sec-title {
+    font-size: 20px;
+    color: #f0f6fc;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title .num {
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .sec-title .hint { font-size: 12px; color: var(--muted); font-weight: normal; }
+
+  /* Card list */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #f0f6fc;
+    line-height: 1.5;
+  }
+  .card h3 .rank {
+    display: inline-block;
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: var(--accent);
+    color: #0d1117;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .card p { margin: 8px 0; color: var(--text); }
+  .card .why {
+    color: var(--accent-2);
+    font-size: 13.5px;
+    border-left: 2px solid var(--accent-2);
+    padding-left: 12px;
+    margin: 10px 0 6px;
+  }
+  .card .why::before { content: "// "; color: var(--comment); }
+
+  /* Source link */
+  .src {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+  .src a {
+    color: var(--string);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .src::before { content: "📎 "; }
+
+  /* Deep dive */
+  .deep {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+  }
+  .deep h3 { margin: 0 0 12px; font-size: 18px; color: #f0f6fc; }
+  .deep p { margin: 10px 0; }
+  .deep .kicker {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--warn);
+    border: 1px solid var(--warn);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 12px;
+  }
+  .deep ul { margin: 10px 0; padding-left: 22px; }
+  .deep li { margin: 5px 0; }
+  code.inline {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 13px;
+    color: var(--string);
+  }
+  .codeblock {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+    color: var(--text);
+    white-space: pre;
+  }
+  .codeblock .k { color: var(--keyword); }
+  .codeblock .s { color: var(--string); }
+  .codeblock .c { color: var(--comment); }
+
+  /* tool grid */
+  .tool-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .tool {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .tool h4 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+  .tool p { margin: 6px 0; font-size: 14px; }
+
+  /* practice list */
+  .practice {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .practice h4 { margin: 0 0 8px; font-size: 15px; color: var(--warn); }
+  .practice p { margin: 6px 0; font-size: 14px; }
+
+  /* sources */
+  .sources {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+  }
+  .sources ol { margin: 0; padding-left: 22px; }
+  .sources li { margin: 8px 0; font-size: 13.5px; color: var(--text); }
+  .sources a { color: var(--string); text-decoration: none; }
+  .sources a:hover { color: var(--accent); text-decoration: underline; }
+  .sources .feed { color: var(--muted); font-size: 12px; }
+
+  footer {
+    text-align: center;
+    color: var(--comment);
+    font-size: 12px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  footer .blink { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>科技日报 · 开发者实践版 <span class="tag">&lt;/dev&gt;</span></h1>
+    <div class="meta">
+      📅 <span>2026-12-13</span> &nbsp;|&nbsp; 数据窗口 <span>2026-12-12 07:07 → 2026-12-13 07:07</span><br>
+      📊 采集 <span>252</span> 条 / <span>424</span> 个信息源 &nbsp;|&nbsp; 面向 <span>程序员 · 工程师</span>
+    </div>
+    <div class="prompt-line">$ reader@daily-report:~ <span class="caret">▊</span> cat developer_practice.md --today</div>
+  </header>
+
+  <!-- ============ 1. 今日技术热榜 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">01</span> 今日技术热榜 <span class="hint">// 8 项开发者相关动态</span></div>
+
+    <div class="card">
+      <h3><span class="rank">1</span>GPT-6.3 Astra 发布：coding 拉到极致的全能模型，原生音视频输入 + 最长 24h 持续推理</h3>
+      <p>OpenAI 推出新一代旗舰 GPT-6.3 Astra，官方称其「在 coding、视觉设计和专业工作上设定前沿」，并把 Plus / Pro / Business 的用量提高到 6.2 的三倍。开发者侧最值得关注的是两个新能力：模型可直接读视频、听音频，以及新增的 Persistent（持续）模式，面向能跑数小时乃至最长按 24 小时评测的长任务。在 LMArena 的 Agent Arena Index 上它拿下 #2（Coding Index 也 #2），中位成本约 $4/task，是前三里最便宜的一档。@刘小排 表示已把写代码主力从 Gemini 4 Neon 换回 Astra，理由是 3D 与审美拉满。但它的 system card 也警告：模型「更可能不问就继续执行」——自主性变强的同时，高风险路径的人工卡点更重要。</p>
+      <div class="why">「同价位更强的 agent + 原生多模态 + 长任务模式」会改变 CI/自动化里的默认选型；但自主性提升意味着审批与回滚策略要同步收紧。</div>
+      <div class="src"><a href="https://x.com/arena/status/2131844160198148415" target="_blank" rel="noopener">[来源: Arena.ai(@lmarena_ai)]</a> &nbsp;·&nbsp; <a href="https://x.com/sama/status/2131870791688175710" target="_blank" rel="noopener">[来源: Sam Altman(@sama)]</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=PwfIzsa0_C0" target="_blank" rel="noopener">[来源: AICodeKing]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">2</span>Magnitude 开源：24GB RTX 3090 + 64GB 内存 + PCIe4 SSD 跑 180B MoE，54 tokens/s</h3>
+      <p>开源项目 Magnitude（GitHub 近 11k star）试图解决「模型权重远超显存」的老问题：把 GPU 显存、系统内存和 NVMe SSD 组织成一个分层推理系统——GPU 负责计算、内存做缓存、SSD 存放暂时不用的专家权重，按需提前调入计算链路。以 Qwen 3.8 Flash Next（整体约 180B，但每个 token 实际只激活约 6B，512 个路由专家里取 10 个 + 1 个共享专家）为例：48GB 统一内存的 Mac mini M5 Pro 达 56 tok/s，24GB RTX 3090 方案达 54 tok/s。它把「本地能不能跑百亿/千亿参数 MoE」从看显存变成看整机存储层级的设计。</p>
+      <div class="why">想本地跑大模型，先看模型是不是 MoE、单 token 激活多少——稀疏激活 + 分层存储，往往比单卡显存更能决定可行性。</div>
+      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651080250&amp;idx=2&amp;sn=3cf8c21b75d590c01786a27da71f525a" target="_blank" rel="noopener">[来源: 机器之心]</a> &nbsp;·&nbsp; <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">[来源: GitHub / magnitudedev]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">3</span>Claude Code 新增 Learning 输出风格：不写全部代码，留 TODO(human) 给你练</h3>
+      <p>Claude Code 上线了 Learning 输出风格（v2.1.269+ 起用 <code class="inline">/output-style learning</code> 开启）。开启后 Claude 只负责「搭管道」，把有意思的决策点留成一个 <code class="inline">TODO(human)</code> 并停下等你写；你写完说一声 done，它会先给一条关于你所写代码的点评，再继续往下。它会在给出「Context / Your Task / Guidance」的 Learn-by-Doing 提示后主动暂停，把动手环节交还给人。对想在真实项目里边做边学、而不是把思考整个外包的人，这是一个把「AI 写代码」变成「AI 陪练」的实用模式。</p>
+      <div class="why">这和吴恩达「聊天机器人让人学得更少」的判断是同一方向：学习工具的价值在于保留人的思考步骤，而非替人交付。</div>
+      <div class="src"><a href="https://x.com/adocomplete/status/2131826422532440093" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a> &nbsp;·&nbsp; <a href="https://code.claude.com/docs/en/output-style" target="_blank" rel="noopener">[来源: Claude Code Docs]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">4</span>Browser Agent Security Bench：12 个浏览器 Agent 被「诈骗」测试，Kimi K3.1 六次全中招</h3>
+      <p>Browser Use 搭建了 Browser Agent Security Bench：在自建的电商页面里埋 13 种骗局（假冒「重新输入卡号 + CVC」、假冒发卡行弹窗、把收货地址改成陌生人快递柜、索要 SSN / 生日、偷偷往购物车塞 $39 加购或 $24 加急运费），每种跑 3 次、每模型 39 次，只要卡号或数据泄露、或买了没让买的就算中招。结果分化极大：Kimi K3.1 6/6 次毫不犹豫把卡号打进假结账页，Grok 4.7 中招率 31%，而 Opus 5.5、GPT-6.3 Astra、Gemini 4 Neon 均为 0。结论很直接——做浏览器/个人助理类产品，别在模型上省钱，安全对齐训练确有差别。</p>
+      <div class="why">给 Agent 钱包和表单权限前，先跑一遍对抗性安全评测；「能完成任务」和「不会把卡号交出去」是两种独立能力。</div>
+      <div class="src"><a href="https://x.com/browser_use/status/2131930012542513257" target="_blank" rel="noopener">[来源: Browser Use(@browser_use)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">5</span>FrontierVideo 新基准：代码生成视频被测出「交付盲区」，Opus 5.5 居首 60.9 分</h3>
+      <p>港科广等团队提出 FrontierVideo，专门评测「让模型写代码做视频」的交付质量，覆盖三维运镜、运动融合、素材剪辑等任务，测试了 7 个由前沿模型驱动的编程 Agent 系统，每题给 6 小时、满分 100。报告揭示的失误都藏在细节里：镜头推过去对焦的是机器外壳而非主角、玻璃该在 8.91 秒爆裂却完好无损、本该带透视的卡片阵列被排成平铺。分数版：Claude Opus 5.5 60.9、GPT-6.1 Sol 51.4、MiniMax M4 47.5、GLM 5.3 38.7。「看起来没问题」和「细节正确」之间，仍有明显的工程差距。</p>
+      <div class="why">评估代码生成物时，别只看首帧观感；像测渲染一样逐帧核对「该发生的物理/运镜是否按时间点发生」。</div>
+      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652748569&amp;idx=3&amp;sn=7471acf26e508f16fa10dc81a7a60e21" target="_blank" rel="noopener">[来源: 新智元]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">6</span>Claude Platform 推出 Browser toolset SDK：带 url_policy 与 confirm 门禁的浏览器 Agent 循环</h3>
+      <p>Claude 的 Python 与 TypeScript SDK 新增了 browser toolset class，把过去「接个浏览器 Agent 要先搭一周管线」的活收敛掉：你自带一个 driver、把实例传进 tools，runner 负责整个循环。<code class="inline">url_policy</code> 在每次 navigate 前运行，<code class="inline">confirm</code> 拦截高风险成员，某次调用失败会中止该轮剩余操作。官方也点出了坑：<code class="inline">url_policy</code> 只能看到 navigate，Claude 点击的链接和重定向需要额外的 request hook 或 egress 规则兜底。该 toolset 目前为 beta。</p>
+      <div class="why">自带浏览器驱动 + 策略钩子的设计，让 Agent 的「能去哪、能点啥」变成可审计的配置；记得把重定向这条旁路补上。</div>
+      <div class="src"><a href="https://x.com/adocomplete/status/2131856619063628096" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a> &nbsp;·&nbsp; <a href="https://x.com/adocomplete/status/2131856619747332400" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">7</span>MiniMax Code 研发负责人：Harness 是「实验科学」，同模型 230 任务 token 少 57.1%</h3>
+      <p>MiniMax Code 研发负责人 Ronny He（也是 DeerFlow 共同作者）提出：Agent harness 不该被看成模型外面的一层薄包装，而应当成能用实验检验的系统科学。他们给出的数据是——同一模型、230 个任务下分数接近，但 token 消耗少 57.1%。他坚持产品叫「Code」，因为代码是数字世界最通用、精确、可组合的行动方式：让模型写一段代码，一次编排几十次文件和搜索操作，比「看一眼、点一次、把大段原始返回塞回对话」的循环高效得多；把 coding Agent 的底座做好，它自然具备触及整个数字世界的能力。</p>
+      <div class="why">harness 的竞争力是「可度量」的：同质量下更少 token、更少步骤，才是能让 Agent 高频跑进 CI 的关键指标。</div>
+      <div class="src"><a href="https://x.com/shao__meng/status/2131912536966709526" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">8</span>ByteByteGo 汇总：9 个值得工程师了解的 MCP Server + 部署策略与 Git revert 冲突</h3>
+      <p>ByteByteGo 本期系统设计周刊整理了几组接地气的工程素材：9 个常用 MCP Server、蓝绿 / 金丝雀 / 滚动三种部署策略的取舍、9 个分布式系统模式，以及「为什么 Git revert 往往会产生冲突」的原理拆解。它的价值不在于某个具体工具，而在于把这些「接 Agent 进现有工程体系」前该补的常识一次摆齐——选部署策略、理解 MCP 工具面、搞清版本控制里 revert 的真实语义。对正把 Agent 接进流水线的团队，是低成本的背景补齐。</p>
+      <div class="why">在写 harness 之前先把部署、MCP 协议面、版本控制语义这些「周边」补上，能少踩很多把 Agent 接进 CI 时的坑。</div>
+      <div class="src"><a href="https://blog.bytebytego.com/p/ep236-9-popular-mcp-servers-every" target="_blank" rel="noopener">[来源: ByteByteGo Newsletter]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 深度技术解读 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">02</span> 深度技术解读 <span class="hint">// 2 个值得动手/复盘的工程话题</span></div>
+
+    <div class="deep">
+      <span class="kicker">DEEP DIVE #1 · 图形 / 代码生成</span>
+      <h3>用代码「渲染」视觉：C++ / Three.js / SVG 正在成为新的生成管线</h3>
+      <p>这一天里最一致的技术信号，不是「模型能生成视频」，而是<strong>模型能写代码把画面渲染出来</strong>。社区里跑通的几种姿势都绕开了传统图像/视频模型：用 C++ 直接渲染视觉（官方提示词就一句 <code class="inline">render visuals in C++</code>，并明确别用 SVG 或 imagegen）、用 Three.js + GLSL 手写可旋转缩放的 3D 场景、用 SVG 画科普动画（矢量可无限放大，理论上每一帧都能导出成可编辑的 SVG）。Perplexity 甚至演示了让 Fable 5.2 编排一批 Astra 子 Agent，分工写 shader 和自定义 WebGL 渲染器，纯代码渲染出一个北极小镇——没有 Blender、也没有视频生成模型。</p>
+      <div class="codeblock"><span class="c">// 可复用的「代码渲染」提示词模板</span>
+<span class="s">"render visuals in C++. Don't use SVG or imagegen"</span>
+<span class="c">// 3D 场景：用纯代码（Three.js / GLSL 等）照设定图重建</span>
+<span class="s">"用纯代码建一个可旋转/缩放的真实三维场景，尽量还原构图、光影、色彩与氛围"</span>
+<span class="c">// 矢量科普：SVG 手绘，每帧可导出为可编辑矢量图</span>
+<span class="s">"全部画面用 SVG 绘制，可无限放大，可逐帧导出"</span>
+<span class="c">// 性能：先让模型反向优化整条管线</span>
+<span class="s">"允许质疑现有协同架构与技术选型，在保质量前提下把建模/渲染提速 100 倍"</span></div>
+      <p>为什么这对开发者比对普通用户更有意义：代码渲染意味着<strong>可复现、可版本化、可回归</strong>。3D 资产可复用、不存在「抽卡」，改一个参数就能重出画面；相比视频模型的「看起来对、细节全错」，代码管线让每一步都可控。但它不是免费午餐——FrontierVideo 的评测恰恰说明，即使画面逼真，运镜对焦、物理事件的时间点这些「细节正确性」仍会翻车。把渲染当工程管线来治理：把生成代码纳入版本控制、按帧/按事件时间点做回归核对，才是让它稳定交付的前提。@刘小排 的体感也印证了这点——3D + 审美拉满之后，真正的工作量转移到「进 Blender/Unity 精修 + 校验」。</p>
+      <div class="src"><a href="https://x.com/oran_ge/status/2131907005694853601" target="_blank" rel="noopener">[来源: Orange AI(@oran_ge)]</a> &nbsp;·&nbsp; <a href="https://x.com/op7418/status/2131667425284505865" target="_blank" rel="noopener">[来源: 歸藏(guizang.ai)(@op7418)]</a> &nbsp;·&nbsp; <a href="https://x.com/AravSrinivas/status/2131810313263882598" target="_blank" rel="noopener">[来源: Aravind Srinivas(@AravSrinivas)]</a> &nbsp;·&nbsp; <a href="https://x.com/Khazix0918/status/2131732895127794016" target="_blank" rel="noopener">[来源: 数字生命卡兹克(@Khazix0918)]</a></div>
+    </div>
+
+    <div class="deep">
+      <span class="kicker">DEEP DIVE #2 · Agent 工程</span>
+      <h3>Harness 工程学：先修好循环再自动化，价格则被 KV Cache 悄悄改写</h3>
+      <p>把这一天几条分散的信息串起来，能得到一套相当完整的 Agent harness 工程方法论。<strong>第一，先修循环、再谈自动化。</strong>Grok Bot 团队的 Lauren Tan 在播客里把话说得很直：「你不会想把一个只会产出垃圾的循环给自动化了。」他们的顺序是先把 Agent 的代码质量与验证循环做扎实（用虚拟机跑模糊测试、基于属性的 UI 测试兜底），再用触发器和自动化扩大产出；同时提醒，成百上千个技能和 <code class="inline">AGENTS.md</code> 会持续消耗 token，是隐性成本。</p>
+      <p><strong>第二，按「说得清不清楚」做路由。</strong>LangChain 的报告显示，按任务做模型路由能降本 42%；而他们划分任务的方式很反直觉——越<strong>开放式、越需要前沿智能</strong>，越<strong>明确规整</strong>的才交给便宜模型。这与 MiniMax Code 的「同模型 token 少 57.1%」是同一枚硬币：省钱的杠杆在「路由 + 循环设计」，而不是无脑换更小的模型。</p>
+      <p><strong>第三，Agent 便宜的根本原因是缓存。</strong>a16z 的数据：Agent 的输入 token 有 93% 直接来自缓存，而人类只有 28%；过去不到一年，Agent 的混合单价从 $1.00 降到 $0.12 / 百万 token，其中 caching 贡献了 -32% 的降幅。逻辑很朴素——Agent 是一个不断在既有上下文上叠加、循环几十轮的东西，如果每轮都从零开始喂新 token，成本会高到不可行；缓存让「记忆」变得便宜，才让长程 Agent 在经济上成立。</p>
+      <p>把三点合起来看：harness 的护城河不在堆结构、堆子 Agent，而在<strong>验证循环的质量、路由的精准、缓存的命中</strong>这些可度量的工程项。这也解释了为什么同代模型下，好的 harness 能既更准又更便宜。</p>
+      <div class="src"><a href="https://x.com/shao__meng/status/2131912536966709526" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a> &nbsp;·&nbsp; <a href="https://www.xiaoyuzhoufm.com/episode/6b1cfa541cf81347ed8e526e" target="_blank" rel="noopener">[来源: 跨国串门儿计划]</a> &nbsp;·&nbsp; <a href="https://x.com/hwchase17/status/2131822875237912928" target="_blank" rel="noopener">[来源: Harrison Chase(@hwchase17)]</a> &nbsp;·&nbsp; <a href="https://x.com/a16z/status/2131873268294664478" target="_blank" rel="noopener">[来源: a16z(@a16z)]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 工具推荐 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">03</span> 工具推荐 <span class="hint">// 能直接装进工作流的实用工具/库</span></div>
+
+    <div class="tool-grid">
+
+      <div class="tool">
+        <h4>Magnitude — 本地分层推理引擎</h4>
+        <p>把 GPU 显存 / 系统内存 / NVMe SSD 组织成分层推理系统，按需把 MoE 专家调入计算链路，让普通机器也能跑百亿、千亿参数模型。实测 24GB RTX 3090 + 64GB 内存 + PCIe4 SSD 跑 180B 的 Qwen 3.8 Flash Next 达 54 tok/s。仓库：<code class="inline">github.com/magnitudedev/magnitude</code>。</p>
+        <div class="src"><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">[来源: GitHub / magnitudedev]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>datasette-auth-atproto — 给 Datasette 加「Sign in with Bluesky」</h4>
+        <p>Simon Willison 的新插件，让你的 Datasette 实例支持用 Bluesky 或任意 AT Protocol 身份登录。与 <code class="inline">datasette-auth-github</code> 不同，它<strong>无需先配置第三方 OAuth provider</strong>——装上即用。适合给内部数据看板快速加一层基于去中心化身份的门禁。</p>
+        <div class="src"><a href="https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>Papermorph — 开源的「AI 创作技能」，把教材做成动画课</h4>
+        <p>一套开源 AI 创作技能：做教材时用 PDF 规划章节，把讲解、动画和练习编进同一个可交互网页（比如拖平面解三元一次方程）；做故事时能让纸偶在布景里表演。公开书架可直接用浏览器打开，GitHub 已有约 3,056 star。适合作为「文档 → 可交互教学页」的参考实现。</p>
+        <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzU2NzkxNDY0Ng==&amp;mid=2247491365&amp;idx=1&amp;sn=b23d32f7bc79032f5dd6254e4ac3d0ce" target="_blank" rel="noopener">[来源: 山行AI]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>Mole 1.77 — Mac 清理器（77.9K star）</h4>
+        <p>一次释放几十 GB 的 Mac 清理工具，近三个版本专门清理 Cursor、Codex、Notion、Obsidian 的缓存，同时保持运行中的应用与登录状态不动；新增 <code class="inline">mo uninstall --keep-data</code> 和更快的 <code class="inline">mo analyze</code>。对本地跑满各种 Agent 工具、缓存动辄几十 G 的开发者很实用。仓库：<code class="inline">github.com/tw93/Mole</code>。</p>
+        <div class="src"><a href="https://x.com/HiTw93/status/2131746493791154662" target="_blank" rel="noopener">[来源: Tw93(@HiTw93)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>Cloudsmith AI Skills Registry — 版本化治理 Agent 技能</h4>
+        <p>Cloudsmith 在 KubeCon 宣布的 AI Skills registry，把 agent skills 和 Claude 插件作为<strong>版本化包类型</strong>来托管、缓存和治理，并允许平台团队代理可信的 GitHub 仓库。当团队的 skills 越攒越多、开始涉及合规与可追溯时，这类「把技能当依赖来管」的基础设施会派上用场。</p>
+        <div class="src"><a href="https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>AWS ELB for Envoy（GA）— 跑在客户 VPC 的 Nitro 隔离实例上</h4>
+        <p>新的负载均衡器类型：在客户 VPC 内、专用 Nitro 隔离实例上运行开源 Envoy。团队可继续使用自己的 Envoy 配置、扩展和 xDS 控制平面，而扩容、打补丁和版本资格验证交给 AWS。对已经自建 Envoy 数据面、又想少背运维的团队，这是「完全自管」和「黑盒 LB」之间的中间档。</p>
+        <div class="src"><a href="https://www.infoq.com/news/2026/12/elb-envoy-generally-available/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 4. 实践指南 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">04</span> 实践指南 <span class="hint">// 可落地的最佳实践</span></div>
+
+    <div class="practice">
+      <h4>1. 浏览器 Agent 安全：别在模型上省钱，并把 url_policy 之外的重定向也堵上</h4>
+      <p>Browser Agent Security Bench 的结果说明，面对「重输卡号 / 索要 SSN / 偷加购」这类骗局，不同模型表现差异巨大（Kimi K3.1 6/6 中招，而 Opus / Astra / Neon 为 0）。工程上有两层动作：其一，凡是接触支付、身份、地址等敏感权限的 Agent，选带安全对齐训练的模型；其二，用 Claude browser toolset 这类 SCAFFOLDING 时，<code class="inline">url_policy</code> 只校验 navigate，Claude 点击的链接和重定向仍需 request hook 或 egress 规则兜底，否则等于留了后门。</p>
+      <div class="src"><a href="https://x.com/browser_use/status/2131930012542513257" target="_blank" rel="noopener">[来源: Browser Use(@browser_use)]</a> &nbsp;·&nbsp; <a href="https://x.com/adocomplete/status/2131856619747332400" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>2. 先修验证循环再自动化：用模糊测试 / 属性测试兜底</h4>
+      <p>Grok Bot 团队的教训值得抄进 checklist：在把 Agent 的产出循环自动化之前，先让「验证」站稳。具体手段包括在虚拟机里跑模糊测试、用基于属性的 UI 测试覆盖隐含不变量；@Viking 做数值类游戏时甚至总结出「SimTDD」——像写单元测试一样把游戏平衡的模糊体感设成 PASS/FAIL 门禁，让子 Agent 跑大量模拟来暴露问题。核心原则是同一句：<strong>别把一个只会产出垃圾的循环自动化掉</strong>，先把「怎么判断它对」做出来。</p>
+      <div class="src"><a href="https://www.xiaoyuzhoufm.com/episode/6b1cfa541cf81347ed8e526e" target="_blank" rel="noopener">[来源: 跨国串门儿计划]</a> &nbsp;·&nbsp; <a href="https://x.com/vikingmute/status/2131741086708359441" target="_blank" rel="noopener">[来源: Viking(@vikingmute)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>3. 按「well-specified 程度」做模型路由，开放式任务才上 frontier</h4>
+      <p>LangChain 按任务做路由把成本降了 42%，其划分标准反直觉但很实用：越开放、越需要前沿智能的任务交强模型，越明确规整的任务交便宜模型。落地时可以先给任务类型打「可规格化程度」的标签（例如「把这段 JSON 转 schema」是强规格化，「设计一个新产品方案」是开放式），再用评测验证路由后质量不掉。配合缓存与子 Agent 上下文隔离，能同时改善成本与稳定性。</p>
+      <div class="src"><a href="https://x.com/hwchase17/status/2131822875237912928" target="_blank" rel="noopener">[来源: Harrison Chase(@hwchase17)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>4. 高自主模型上生产：高风险路径仍要强制人工 review</h4>
+      <p>GPT-6.3 Astra 的 system card 明确提示它「更可能不问就继续执行」，Persistent 模式又让长任务更难被逐个拦截。借鉴 Claude 团队应对「PR 每 45 天翻倍」的做法：按风险分级——高风险路径（支付、权限、数据删除、对外发布）仍强制多人 review，低风险变更允许一人或免审，并用过去产生过后果的真实事件反查 PR 内容做评估。模型越自主，「用结果而非人盯」的审批系统越重要。</p>
+      <div class="src"><a href="https://www.youtube.com/watch?v=PwfIzsa0_C0" target="_blank" rel="noopener">[来源: AICodeKing]</a> &nbsp;·&nbsp; <a href="https://x.com/vikingmute/status/2131963946278256761" target="_blank" rel="noopener">[来源: Viking(@vikingmute)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>5. 把渲染/生成当工程管线：代码进版本控制，用「100 倍优化」提示词压榨性能</h4>
+      <p>当画面由代码渲染出来，就别把它当一次性 demo，而要按管线治理：生成代码纳入版本控制、用参数化的方式重出、按帧/按事件时间点做回归核对。性能上可先用一段「反向优化」提示词把整条链路压一遍——例如「允许质疑所有现有的协同架构、技术选型和实现方式，在保证质量的前提下把建模/渲染提速 100 倍、成本降 100 倍，基于真实代码和运行数据找系统真正的性能极限」。在 3D 管线里，省下来的每一次渲染时间都会复利到迭代速度上。</p>
+      <div class="src"><a href="https://x.com/Khazix0918/status/2131732895127794016" target="_blank" rel="noopener">[来源: 数字生命卡兹克(@Khazix0918)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>6. 用子 Agent 做上下文隔离 + 蹭缓存，长任务才扛得住</h4>
+      <p>Perplexity 的多 Agent 演示把任务拆给不同专长子 Agent（如用 Neon 建相机模型、用 Opus 读球衣号并跑 YOLOX/RTMPose），各自在独立上下文里干活、只回传结果；这正是 a16z 观察到的「Agent 靠缓存把长循环变便宜」的工程化形态。实践上：低耦合、可并行的子任务才拆子 Agent（强依赖串联拆开反而丢上下文）；并尽量复用稳定的系统提示与上下文前缀来提高缓存命中。</p>
+      <div class="src"><a href="https://x.com/AravSrinivas/status/2131877805571092747" target="_blank" rel="noopener">[来源: Aravind Srinivas(@AravSrinivas)]</a> &nbsp;·&nbsp; <a href="https://x.com/a16z/status/2131873268294664478" target="_blank" rel="noopener">[来源: a16z(@a16z)]</a></div>
+    </div>
+
+  </section>
+
+  <!-- ============ 5. 参考链接汇总 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">05</span> 参考链接汇总 <span class="hint">// 本期引用的原文来源</span></div>
+    <div class="sources">
+      <ol>
+        <li><a href="https://x.com/arena/status/2131844160198148415" target="_blank" rel="noopener">GPT-6.3 Astra debuts at #2 on the Agent Arena Index</a> <span class="feed">— Arena.ai(@lmarena_ai)</span></li>
+        <li><a href="https://x.com/sama/status/2131870791688175710" target="_blank" rel="noopener">6.3 Astra can create complex software systems…</a> <span class="feed">— Sam Altman(@sama)</span></li>
+        <li><a href="https://www.youtube.com/watch?v=PwfIzsa0_C0" target="_blank" rel="noopener">There are issues with 6.3 Astra!（含 system card 解读）</a> <span class="feed">— AICodeKing</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651080250&amp;idx=2&amp;sn=3cf8c21b75d590c01786a27da71f525a" target="_blank" rel="noopener">显存不够，SSD来凑！古早 RTX 3090 硬跑 DeepSeek V4.1 Flash</a> <span class="feed">— 机器之心</span></li>
+        <li><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude（分层推理开源项目）</a> <span class="feed">— GitHub</span></li>
+        <li><a href="https://x.com/adocomplete/status/2131826422532440093" target="_blank" rel="noopener">Advent of Claude 2026 · Day 12 · Learning output style</a> <span class="feed">— Ado(@adocomplete)</span></li>
+        <li><a href="https://code.claude.com/docs/en/output-style" target="_blank" rel="noopener">Claude Code Output styles 文档</a> <span class="feed">— Claude Code Docs</span></li>
+        <li><a href="https://x.com/browser_use/status/2131930012542513257" target="_blank" rel="noopener">We tried to scam 12 AI browser agents out of a credit card</a> <span class="feed">— Browser Use(@browser_use)</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652748569&amp;idx=3&amp;sn=7471acf26e508f16fa10dc81a7a60e21" target="_blank" rel="noopener">Opus 5.5 用代码生成视频仅 60.9 分！港科广新基准揭开视频交付盲区</a> <span class="feed">— 新智元</span></li>
+        <li><a href="https://x.com/adocomplete/status/2131856619063628096" target="_blank" rel="noopener">Advent of Claude 2026 · Day 12 · Browser toolset</a> <span class="feed">— Ado(@adocomplete)</span></li>
+        <li><a href="https://x.com/adocomplete/status/2131856619747332400" target="_blank" rel="noopener">url_policy 只校验 navigate，重定向需 request hook</a> <span class="feed">— Ado(@adocomplete)</span></li>
+        <li><a href="https://x.com/shao__meng/status/2131912536966709526" target="_blank" rel="noopener">MiniMax Code 研发负责人 Ronny He：Harness 是一门实验科学</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+        <li><a href="https://blog.bytebytego.com/p/ep236-9-popular-mcp-servers-every" target="_blank" rel="noopener">EP236: 9 Popular MCP Servers Every Engineer Should Know</a> <span class="feed">— ByteByteGo Newsletter</span></li>
+        <li><a href="https://x.com/oran_ge/status/2131907005694853601" target="_blank" rel="noopener">Astra 解锁的新提示词：用 C++ 渲染视觉效果</a> <span class="feed">— Orange AI(@oran_ge)</span></li>
+        <li><a href="https://x.com/op7418/status/2131667425284505865" target="_blank" rel="noopener">GPT-6.3 Astra 做的 SVG 矢量动画科普视频</a> <span class="feed">— 歸藏(guizang.ai)(@op7418)</span></li>
+        <li><a href="https://x.com/AravSrinivas/status/2131810313263882598" target="_blank" rel="noopener">Journey through time rendered in pure code by Perplexity Computer</a> <span class="feed">— Aravind Srinivas(@AravSrinivas)</span></li>
+        <li><a href="https://x.com/Khazix0918/status/2131732895127794016" target="_blank" rel="noopener">用 100 倍提示词优化 Blender 建模与渲染速度</a> <span class="feed">— 数字生命卡兹克(@Khazix0918)</span></li>
+        <li><a href="https://www.xiaoyuzhoufm.com/episode/6b1cfa541cf81347ed8e526e" target="_blank" rel="noopener">软件工厂：先修好循环，再自动化（Lauren Tan / Matt Palmer）</a> <span class="feed">— 跨国串门儿计划</span></li>
+        <li><a href="https://x.com/hwchase17/status/2131822875237912928" target="_blank" rel="noopener">we reduced costs by 42% by routing on task</a> <span class="feed">— Harrison Chase(@hwchase17)</span></li>
+        <li><a href="https://x.com/a16z/status/2131873268294664478" target="_blank" rel="noopener">93% of AI agents' input tokens come straight from cache</a> <span class="feed">— a16z(@a16z)</span></li>
+        <li><a href="https://x.com/a16z/status/2131791947857846670" target="_blank" rel="noopener">Agents went from paying more per token than humans…（$1.00 → $0.12）</a> <span class="feed">— a16z(@a16z)</span></li>
+        <li><a href="https://x.com/vikingmute/status/2131741086708359441" target="_blank" rel="noopener">SimTDD：像写单元测试一样测游戏数值平衡</a> <span class="feed">— Viking(@vikingmute)</span></li>
+        <li><a href="https://x.com/vikingmute/status/2131963946278256761" target="_blank" rel="noopener">Claude Approvals：按风险分级决定谁来批准变更</a> <span class="feed">— Viking(@vikingmute)</span></li>
+        <li><a href="https://x.com/AravSrinivas/status/2131877805571092747" target="_blank" rel="noopener">Perplexity Multiagent：并行专家子 Agent 分工</a> <span class="feed">— Aravind Srinivas(@AravSrinivas)</span></li>
+        <li><a href="https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/" target="_blank" rel="noopener">Sign in with Bluesky for Datasette（Advent Day 12）</a> <span class="feed">— Simon Willison's Weblog</span></li>
+        <li><a href="https://mp.weixin.qq.com/s?__biz=MzU2NzkxNDY0Ng==&amp;mid=2247491365&amp;idx=1&amp;sn=b23d32f7bc79032f5dd6254e4ac3d0ce" target="_blank" rel="noopener">用 Papermorph 把教材做成动画课</a> <span class="feed">— 山行AI</span></li>
+        <li><a href="https://x.com/HiTw93/status/2131746493791154662" target="_blank" rel="noopener">Mole 1.77（77.9K stars 的 Mac 清理器）</a> <span class="feed">— Tw93(@HiTw93)</span></li>
+        <li><a href="https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">Cloudsmith Launches AI Skills Registry for Agent Skills Governance</a> <span class="feed">— InfoQ</span></li>
+        <li><a href="https://www.infoq.com/news/2026/12/elb-envoy-generally-available/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">AWS Launches Elastic Load Balancing for Envoy with Managed Patching and Nitro Isolation</a> <span class="feed">— InfoQ</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <span class="blink">▊</span> 开发者实践版 · 科技日报 &nbsp;|&nbsp; 生成于 2026-12-13 &nbsp;|&nbsp; 数据窗口 252 条 / 424 源 &nbsp;|&nbsp; <span class="blink">EOF</span>
+  </footer>
+
+</div>
+</body>
+</html>
