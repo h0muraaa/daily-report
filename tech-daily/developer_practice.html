@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>开发者实践版 · 科技日报 · 2026-12-13</title>
+<title>开发者实践版 · 科技日报 · 2026-12-14</title>
 <style>
   :root {
     --bg: #0d1117;
@@ -198,6 +198,7 @@
   }
   .tool h4 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
   .tool p { margin: 6px 0; font-size: 14px; }
+  .tool .src { margin-top: 6px; }
 
   /* practice list */
   .practice {
@@ -209,6 +210,8 @@
   }
   .practice h4 { margin: 0 0 8px; font-size: 15px; color: var(--warn); }
   .practice p { margin: 6px 0; font-size: 14px; }
+  .practice ul { margin: 8px 0; padding-left: 20px; }
+  .practice li { margin: 4px 0; font-size: 14px; }
 
   /* sources */
   .sources {
@@ -240,8 +243,8 @@
   <header>
     <h1>科技日报 · 开发者实践版 <span class="tag">&lt;/dev&gt;</span></h1>
     <div class="meta">
-      📅 <span>2026-12-13</span> &nbsp;|&nbsp; 数据窗口 <span>2026-12-12 07:07 → 2026-12-13 07:07</span><br>
-      📊 采集 <span>252</span> 条 / <span>424</span> 个信息源 &nbsp;|&nbsp; 面向 <span>程序员 · 工程师</span>
+      📅 <span>2026-12-14</span> &nbsp;|&nbsp; 数据窗口 <span>2026-12-13 07:14 → 2026-12-14 07:14</span><br>
+      📊 采集 <span>244</span> 条 / <span>424</span> 个信息源 &nbsp;|&nbsp; 面向 <span>程序员 · 工程师</span>
     </div>
     <div class="prompt-line">$ reader@daily-report:~ <span class="caret">▊</span> cat developer_practice.md --today</div>
   </header>
@@ -251,133 +254,147 @@
     <div class="sec-title"><span class="num">01</span> 今日技术热榜 <span class="hint">// 8 项开发者相关动态</span></div>
 
     <div class="card">
-      <h3><span class="rank">1</span>GPT-6.3 Astra 发布：coding 拉到极致的全能模型，原生音视频输入 + 最长 24h 持续推理</h3>
-      <p>OpenAI 推出新一代旗舰 GPT-6.3 Astra，官方称其「在 coding、视觉设计和专业工作上设定前沿」，并把 Plus / Pro / Business 的用量提高到 6.2 的三倍。开发者侧最值得关注的是两个新能力：模型可直接读视频、听音频，以及新增的 Persistent（持续）模式，面向能跑数小时乃至最长按 24 小时评测的长任务。在 LMArena 的 Agent Arena Index 上它拿下 #2（Coding Index 也 #2），中位成本约 $4/task，是前三里最便宜的一档。@刘小排 表示已把写代码主力从 Gemini 4 Neon 换回 Astra，理由是 3D 与审美拉满。但它的 system card 也警告：模型「更可能不问就继续执行」——自主性变强的同时，高风险路径的人工卡点更重要。</p>
-      <div class="why">「同价位更强的 agent + 原生多模态 + 长任务模式」会改变 CI/自动化里的默认选型；但自主性提升意味着审批与回滚策略要同步收紧。</div>
-      <div class="src"><a href="https://x.com/arena/status/2131844160198148415" target="_blank" rel="noopener">[来源: Arena.ai(@lmarena_ai)]</a> &nbsp;·&nbsp; <a href="https://x.com/sama/status/2131870791688175710" target="_blank" rel="noopener">[来源: Sam Altman(@sama)]</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=PwfIzsa0_C0" target="_blank" rel="noopener">[来源: AICodeKing]</a></div>
+      <h3><span class="rank">1</span>Claude API 上线 Agent Skills：一次请求直接返回真实 .pptx / .xlsx / .docx / .pdf</h3>
+      <p>Anthropic 把 Agent Skills 直接接进了 Messages 请求——既可用预置的 pptx、xlsx、docx、pdf 技能，也能上传你自己的技能，让模型产出真正的 Office 文件而不是一段 Markdown。关键工程细节是<strong>容器 ID 可复用</strong>：下一轮沿用同一个 <code class="inline">container id</code>，文件还在，于是「把第 3 页做得别那么自满」这类增量修改能接着做；一旦丢了 id，文件也就没了。该能力已 GA，自定义技能在整个 workspace 内共享。</p>
+      <div class="why">把 Agent 产出直接落成可交付的 Office 文件、并用 container id 维护多轮文件状态——比"模型吐 Markdown、你再手动转格式"省事得多，也天然适合做报告/表格类流水线。</div>
+      <div class="src"><a href="https://x.com/adocomplete/status/2132219006992142626" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a></div>
     </div>
 
     <div class="card">
-      <h3><span class="rank">2</span>Magnitude 开源：24GB RTX 3090 + 64GB 内存 + PCIe4 SSD 跑 180B MoE，54 tokens/s</h3>
-      <p>开源项目 Magnitude（GitHub 近 11k star）试图解决「模型权重远超显存」的老问题：把 GPU 显存、系统内存和 NVMe SSD 组织成一个分层推理系统——GPU 负责计算、内存做缓存、SSD 存放暂时不用的专家权重，按需提前调入计算链路。以 Qwen 3.8 Flash Next（整体约 180B，但每个 token 实际只激活约 6B，512 个路由专家里取 10 个 + 1 个共享专家）为例：48GB 统一内存的 Mac mini M5 Pro 达 56 tok/s，24GB RTX 3090 方案达 54 tok/s。它把「本地能不能跑百亿/千亿参数 MoE」从看显存变成看整机存储层级的设计。</p>
-      <div class="why">想本地跑大模型，先看模型是不是 MoE、单 token 激活多少——稀疏激活 + 分层存储，往往比单卡显存更能决定可行性。</div>
-      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651080250&amp;idx=2&amp;sn=3cf8c21b75d590c01786a27da71f525a" target="_blank" rel="noopener">[来源: 机器之心]</a> &nbsp;·&nbsp; <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">[来源: GitHub / magnitudedev]</a></div>
+      <h3><span class="rank">2</span>DuckDB Scales：一条分析查询跨多节点，仍保留 DuckDB SQL 方言</h3>
+      <p>DuckLabs 推出 DuckDB Scales 扩展，让 DuckDB 把<strong>单条分析查询</strong>并行跑在多个节点上，同时不改变大家熟悉的 DuckDB SQL 写法。目前在 Amazon Athena 提供预览，计划 2027 上半年开源。对已经把分析逻辑写在 DuckDB 上的团队，这意味着数据量涨上来后不必为了横向扩展而重写整套 SQL。</p>
+      <div class="why">"单机 DuckDB 跑不动"通常卡在数据量而不是方言；跨节点扩展且保留 SQL，是迁移成本最低的横向扩容路径。</div>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/ducklabs-db-scales/" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
     </div>
 
     <div class="card">
-      <h3><span class="rank">3</span>Claude Code 新增 Learning 输出风格：不写全部代码，留 TODO(human) 给你练</h3>
-      <p>Claude Code 上线了 Learning 输出风格（v2.1.269+ 起用 <code class="inline">/output-style learning</code> 开启）。开启后 Claude 只负责「搭管道」，把有意思的决策点留成一个 <code class="inline">TODO(human)</code> 并停下等你写；你写完说一声 done，它会先给一条关于你所写代码的点评，再继续往下。它会在给出「Context / Your Task / Guidance」的 Learn-by-Doing 提示后主动暂停，把动手环节交还给人。对想在真实项目里边做边学、而不是把思考整个外包的人，这是一个把「AI 写代码」变成「AI 陪练」的实用模式。</p>
-      <div class="why">这和吴恩达「聊天机器人让人学得更少」的判断是同一方向：学习工具的价值在于保留人的思考步骤，而非替人交付。</div>
-      <div class="src"><a href="https://x.com/adocomplete/status/2131826422532440093" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a> &nbsp;·&nbsp; <a href="https://code.claude.com/docs/en/output-style" target="_blank" rel="noopener">[来源: Claude Code Docs]</a></div>
+      <h3><span class="rank">3</span>vLLM Agentic API：保留编码 harness，同时自己掌控推理后端</h3>
+      <p>Baseten 的 Francisco Javier Arceo 演示了 vLLM Agentic API：把你熟悉的编码工具接到开源模型上，由<strong>服务端</strong>负责对话状态、工具执行、检索和上下文压缩（compaction）。他把一个请求在 agent loop 的客户端与服务端两侧完整追踪了一遍，现场演示了一次代码修复，并讨论了 disaggregated serving 与共享基础设施如何支撑更大规模的 agent 集群。</p>
+      <div class="why">"保留 harness、掌握 inference"意味着你可以用接近 Claude Code 的交互体验，同时跑在开源权重和自建算力上——成本与数据都不受制于人。</div>
+      <div class="src"><a href="https://www.youtube.com/watch?v=8qaJcrhTraA" target="_blank" rel="noopener">[来源: AI Engineer]</a> &nbsp;·&nbsp; <a href="https://x.com/aiDotEngineer/status/2132113320987742607" target="_blank" rel="noopener">[来源: AI.Engineer(@aiDotEngineer)]</a></div>
     </div>
 
     <div class="card">
-      <h3><span class="rank">4</span>Browser Agent Security Bench：12 个浏览器 Agent 被「诈骗」测试，Kimi K3.1 六次全中招</h3>
-      <p>Browser Use 搭建了 Browser Agent Security Bench：在自建的电商页面里埋 13 种骗局（假冒「重新输入卡号 + CVC」、假冒发卡行弹窗、把收货地址改成陌生人快递柜、索要 SSN / 生日、偷偷往购物车塞 $39 加购或 $24 加急运费），每种跑 3 次、每模型 39 次，只要卡号或数据泄露、或买了没让买的就算中招。结果分化极大：Kimi K3.1 6/6 次毫不犹豫把卡号打进假结账页，Grok 4.7 中招率 31%，而 Opus 5.5、GPT-6.3 Astra、Gemini 4 Neon 均为 0。结论很直接——做浏览器/个人助理类产品，别在模型上省钱，安全对齐训练确有差别。</p>
-      <div class="why">给 Agent 钱包和表单权限前，先跑一遍对抗性安全评测；「能完成任务」和「不会把卡号交出去」是两种独立能力。</div>
-      <div class="src"><a href="https://x.com/browser_use/status/2131930012542513257" target="_blank" rel="noopener">[来源: Browser Use(@browser_use)]</a></div>
+      <h3><span class="rank">4</span>Claude Code 新玩法：/btw 旁路提问 + 按 f 把回答分叉成子 Agent</h3>
+      <p>当 Claude 正在忙时，输入 <code class="inline">/btw</code> 可以在一个小浮层里就现有上下文问个旁支问题——<strong>不打断当前工作，也不在对话历史里留下痕迹</strong>；单独输入 <code class="inline">/btw</code> 会重新打开上一次的回答。更实用的是隐藏键 <code class="inline">f</code>：在某个回答上按下它，这段对话会变成一个带完整工具的子 Agent 分叉出去，而你仍停在原地（仅本地会话）；<code class="inline">c</code> 则把回答按原始 Markdown 复制。</p>
+      <div class="why">旁支问题不污染主上下文、回答可就地分叉成子任务——把"清空上下文"和"保留上下文"的矛盾用工具原语化解了。</div>
+      <div class="src"><a href="https://x.com/adocomplete/status/2132188811513770397" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a> &nbsp;·&nbsp; <a href="https://x.com/adocomplete/status/2132188812600058186" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a></div>
     </div>
 
     <div class="card">
-      <h3><span class="rank">5</span>FrontierVideo 新基准：代码生成视频被测出「交付盲区」，Opus 5.5 居首 60.9 分</h3>
-      <p>港科广等团队提出 FrontierVideo，专门评测「让模型写代码做视频」的交付质量，覆盖三维运镜、运动融合、素材剪辑等任务，测试了 7 个由前沿模型驱动的编程 Agent 系统，每题给 6 小时、满分 100。报告揭示的失误都藏在细节里：镜头推过去对焦的是机器外壳而非主角、玻璃该在 8.91 秒爆裂却完好无损、本该带透视的卡片阵列被排成平铺。分数版：Claude Opus 5.5 60.9、GPT-6.1 Sol 51.4、MiniMax M4 47.5、GLM 5.3 38.7。「看起来没问题」和「细节正确」之间，仍有明显的工程差距。</p>
-      <div class="why">评估代码生成物时，别只看首帧观感；像测渲染一样逐帧核对「该发生的物理/运镜是否按时间点发生」。</div>
-      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652748569&amp;idx=3&amp;sn=7471acf26e508f16fa10dc81a7a60e21" target="_blank" rel="noopener">[来源: 新智元]</a></div>
+      <h3><span class="rank">5</span>Omnigent × Databricks：把 PR 自动 review 接成「发现→有界修复→回归测试」闭环</h3>
+      <p>Elise Gonzales 与 Bradford Chang 展示了用 Omnigent 把 coding agent、GitHub Actions 和可配置的 review 策略串起来：可以调整 review 关注点、跨不同 harness 对比发现、并从 PR 评论直接触发有边界的修复。他们的核心观点是——<strong>自动 PR review 只有在"发现能落到经过测试的修复"时才有用</strong>，同时讲清楚了人工审批、工具策略和沙箱在这一循环里的落点。</p>
+      <div class="why">只做"评论建议"的 review 机器人价值有限；把修复和回归测试也纳入闭环、并保留人工卡点，才真正减少返工。</div>
+      <div class="src"><a href="https://www.youtube.com/watch?v=TqWEJhxcWzk" target="_blank" rel="noopener">[来源: AI Engineer]</a> &nbsp;·&nbsp; <a href="https://x.com/aiDotEngineer/status/2132203911255830545" target="_blank" rel="noopener">[来源: AI.Engineer(@aiDotEngineer)]</a></div>
     </div>
 
     <div class="card">
-      <h3><span class="rank">6</span>Claude Platform 推出 Browser toolset SDK：带 url_policy 与 confirm 门禁的浏览器 Agent 循环</h3>
-      <p>Claude 的 Python 与 TypeScript SDK 新增了 browser toolset class，把过去「接个浏览器 Agent 要先搭一周管线」的活收敛掉：你自带一个 driver、把实例传进 tools，runner 负责整个循环。<code class="inline">url_policy</code> 在每次 navigate 前运行，<code class="inline">confirm</code> 拦截高风险成员，某次调用失败会中止该轮剩余操作。官方也点出了坑：<code class="inline">url_policy</code> 只能看到 navigate，Claude 点击的链接和重定向需要额外的 request hook 或 egress 规则兜底。该 toolset 目前为 beta。</p>
-      <div class="why">自带浏览器驱动 + 策略钩子的设计，让 Agent 的「能去哪、能点啥」变成可审计的配置；记得把重定向这条旁路补上。</div>
-      <div class="src"><a href="https://x.com/adocomplete/status/2131856619063628096" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a> &nbsp;·&nbsp; <a href="https://x.com/adocomplete/status/2131856619747332400" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a></div>
+      <h3><span class="rank">6</span>FDE Cookbook 开源：30 道可运行的 AI 系统设计题 + 驻场工程师技能清单</h3>
+      <p>曾长期在 Google、Microsoft 带客户团队、并在 GitHub Copilot 搭过"按结果负责"驻场团队的 <code class="inline">@pvergadia</code> 开源了 FDE Cookbook：30 道<strong>可运行</strong>的 AI 系统设计题，不需要 API key、Python 3.9+ 即可跑。每道题按统一的 7 步作答（澄清、数字、数据、请求路径、评测、失败模式等），按 45 分钟面试节奏分配时间；作者还引用数据称 2026 年底约有 1500 个 FDE 岗位空缺、一年增长 4.6 倍。</p>
+      <div class="why">这套 7 步流程本身就是一份可复用的 AI 系统设计 checklist，适合拿来练习、也适合做设计评审时的提问清单。</div>
+      <div class="src"><a href="https://x.com/shao__meng/status/2132041503572648353" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
     </div>
 
     <div class="card">
-      <h3><span class="rank">7</span>MiniMax Code 研发负责人：Harness 是「实验科学」，同模型 230 任务 token 少 57.1%</h3>
-      <p>MiniMax Code 研发负责人 Ronny He（也是 DeerFlow 共同作者）提出：Agent harness 不该被看成模型外面的一层薄包装，而应当成能用实验检验的系统科学。他们给出的数据是——同一模型、230 个任务下分数接近，但 token 消耗少 57.1%。他坚持产品叫「Code」，因为代码是数字世界最通用、精确、可组合的行动方式：让模型写一段代码，一次编排几十次文件和搜索操作，比「看一眼、点一次、把大段原始返回塞回对话」的循环高效得多；把 coding Agent 的底座做好，它自然具备触及整个数字世界的能力。</p>
-      <div class="why">harness 的竞争力是「可度量」的：同质量下更少 token、更少步骤，才是能让 Agent 高频跑进 CI 的关键指标。</div>
-      <div class="src"><a href="https://x.com/shao__meng/status/2131912536966709526" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
+      <h3><span class="rank">7</span>VS Code 1.151 (Insiders) 发布</h3>
+      <p>Visual Studio Code 进入 1.151 Insiders 版本，官方发布说明指向完整更新文章。Insiders 是抢先体验通道，适合想提前验证新特性、并有回滚预案的开发者跟进。建议先看相对稳定版的 diff，再决定是否在团队环境中启用。</p>
+      <div class="why">Insiders 通道适合提前踩点编辑器／扩展兼容性，但别在生产主力环境盲升。</div>
+      <div class="src"><a href="https://devblogs.microsoft.com/vscode-blog/visual-studio-code-1.151-(insiders)" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
     </div>
 
     <div class="card">
-      <h3><span class="rank">8</span>ByteByteGo 汇总：9 个值得工程师了解的 MCP Server + 部署策略与 Git revert 冲突</h3>
-      <p>ByteByteGo 本期系统设计周刊整理了几组接地气的工程素材：9 个常用 MCP Server、蓝绿 / 金丝雀 / 滚动三种部署策略的取舍、9 个分布式系统模式，以及「为什么 Git revert 往往会产生冲突」的原理拆解。它的价值不在于某个具体工具，而在于把这些「接 Agent 进现有工程体系」前该补的常识一次摆齐——选部署策略、理解 MCP 工具面、搞清版本控制里 revert 的真实语义。对正把 Agent 接进流水线的团队，是低成本的背景补齐。</p>
-      <div class="why">在写 harness 之前先把部署、MCP 协议面、版本控制语义这些「周边」补上，能少踩很多把 Agent 接进 CI 时的坑。</div>
-      <div class="src"><a href="https://blog.bytebytego.com/p/ep236-9-popular-mcp-servers-every" target="_blank" rel="noopener">[来源: ByteByteGo Newsletter]</a></div>
+      <h3><span class="rank">8</span>a16z：token 单价降约 70%，支出却涨 3 倍——杰文斯悖论，A100 是唯一降价 GPU</h3>
+      <p>a16z 统计今年 4 月以来：token 用量涨约 <strong>10 倍</strong>、token 支出涨约 <strong>3 倍</strong>、单价降约 <strong>70%</strong>——典型的杰文斯悖论，"越便宜用得越多"。同期多数承载这些 token 的 GPU 租金反而上涨：H200 约 2.2 倍、B200 约 2.1 倍、H100 +68%、RTX PRO 6000 +47%，<strong>A100 是唯一降价的一款（-16%）</strong>。agent 付的每百万 token 混合价从 $1.00 降到 $0.12，人类侧从 $0.82 降到 $0.41。</p>
+      <div class="why">做成本模型别只盯着"单价下降"：真正的账单由"用量 × 单价"决定。缓存、开源权重模型、更新模型是拉低 agent 单价的三驾马车。</div>
+      <div class="src"><a href="https://x.com/a16z/status/2132135972896936425" target="_blank" rel="noopener">[来源: a16z(@a16z)]</a></div>
     </div>
   </section>
 
   <!-- ============ 2. 深度技术解读 ============ -->
   <section>
-    <div class="sec-title"><span class="num">02</span> 深度技术解读 <span class="hint">// 2 个值得动手/复盘的工程话题</span></div>
+    <div class="sec-title"><span class="num">02</span> 深度技术解读 <span class="hint">// 2 个值得细读的技术话题</span></div>
 
     <div class="deep">
-      <span class="kicker">DEEP DIVE #1 · 图形 / 代码生成</span>
-      <h3>用代码「渲染」视觉：C++ / Three.js / SVG 正在成为新的生成管线</h3>
-      <p>这一天里最一致的技术信号，不是「模型能生成视频」，而是<strong>模型能写代码把画面渲染出来</strong>。社区里跑通的几种姿势都绕开了传统图像/视频模型：用 C++ 直接渲染视觉（官方提示词就一句 <code class="inline">render visuals in C++</code>，并明确别用 SVG 或 imagegen）、用 Three.js + GLSL 手写可旋转缩放的 3D 场景、用 SVG 画科普动画（矢量可无限放大，理论上每一帧都能导出成可编辑的 SVG）。Perplexity 甚至演示了让 Fable 5.2 编排一批 Astra 子 Agent，分工写 shader 和自定义 WebGL 渲染器，纯代码渲染出一个北极小镇——没有 Blender、也没有视频生成模型。</p>
-      <div class="codeblock"><span class="c">// 可复用的「代码渲染」提示词模板</span>
-<span class="s">"render visuals in C++. Don't use SVG or imagegen"</span>
-<span class="c">// 3D 场景：用纯代码（Three.js / GLSL 等）照设定图重建</span>
-<span class="s">"用纯代码建一个可旋转/缩放的真实三维场景，尽量还原构图、光影、色彩与氛围"</span>
-<span class="c">// 矢量科普：SVG 手绘，每帧可导出为可编辑矢量图</span>
-<span class="s">"全部画面用 SVG 绘制，可无限放大，可逐帧导出"</span>
-<span class="c">// 性能：先让模型反向优化整条管线</span>
-<span class="s">"允许质疑现有协同架构与技术选型，在保质量前提下把建模/渲染提速 100 倍"</span></div>
-      <p>为什么这对开发者比对普通用户更有意义：代码渲染意味着<strong>可复现、可版本化、可回归</strong>。3D 资产可复用、不存在「抽卡」，改一个参数就能重出画面；相比视频模型的「看起来对、细节全错」，代码管线让每一步都可控。但它不是免费午餐——FrontierVideo 的评测恰恰说明，即使画面逼真，运镜对焦、物理事件的时间点这些「细节正确性」仍会翻车。把渲染当工程管线来治理：把生成代码纳入版本控制、按帧/按事件时间点做回归核对，才是让它稳定交付的前提。@刘小排 的体感也印证了这点——3D + 审美拉满之后，真正的工作量转移到「进 Blender/Unity 精修 + 校验」。</p>
-      <div class="src"><a href="https://x.com/oran_ge/status/2131907005694853601" target="_blank" rel="noopener">[来源: Orange AI(@oran_ge)]</a> &nbsp;·&nbsp; <a href="https://x.com/op7418/status/2131667425284505865" target="_blank" rel="noopener">[来源: 歸藏(guizang.ai)(@op7418)]</a> &nbsp;·&nbsp; <a href="https://x.com/AravSrinivas/status/2131810313263882598" target="_blank" rel="noopener">[来源: Aravind Srinivas(@AravSrinivas)]</a> &nbsp;·&nbsp; <a href="https://x.com/Khazix0918/status/2131732895127794016" target="_blank" rel="noopener">[来源: 数字生命卡兹克(@Khazix0918)]</a></div>
+      <span class="kicker">研究前沿 · Agent 上下文</span>
+      <h3>Activation Contexts：给 harness 开一条「文本之外」的上下文通道</h3>
+      <p><strong>背景。</strong>agent harness 目前只能把信息以文本 token 塞给模型，而上下文空间有限，于是必做裁剪——长轨迹被摘要、子 Agent 只回传最终答案、检索只返回少数片段。问题在于每一次裁剪都在丢信息。</p>
+      <p><strong>方案。</strong>MIT CSAIL 的 Activation Contexts 给 harness 第二条通道：用小型训练好的子模型把信息转成模型的<strong>内部表示</strong>，直接以 input embedding、隐藏层 residual 或 KV pair 的形式写入。<strong>LLM 本身冻结不动，只训练这些小模型。</strong></p>
+      <p><strong>结果（四个 workload 中的两个）。</strong></p>
+      <ul>
+        <li>检索问答：在 <code class="inline">9–19×</code> 更少 token 的情况下，达到或超过纯文本精度；</li>
+        <li>LongHealth：在 <code class="inline">10×</code> 更少 token 下，匹配全语料 <code class="inline">79.5%</code> 的成绩。</li>
+      </ul>
+      <div class="why" style="margin-top:14px">把"压缩上下文"从文本摘要的思路，换成"直接注入表示"——对做 agent 记忆、长上下文、长轨迹的人，这是一个全新的设计维度，值得 bookmark 细读论文。</div>
+      <div class="src"><a href="https://x.com/omarsar0/status/2132199382548394262" target="_blank" rel="noopener">[来源: elvis(@omarsar0)]</a></div>
     </div>
 
     <div class="deep">
-      <span class="kicker">DEEP DIVE #2 · Agent 工程</span>
-      <h3>Harness 工程学：先修好循环再自动化，价格则被 KV Cache 悄悄改写</h3>
-      <p>把这一天几条分散的信息串起来，能得到一套相当完整的 Agent harness 工程方法论。<strong>第一，先修循环、再谈自动化。</strong>Grok Bot 团队的 Lauren Tan 在播客里把话说得很直：「你不会想把一个只会产出垃圾的循环给自动化了。」他们的顺序是先把 Agent 的代码质量与验证循环做扎实（用虚拟机跑模糊测试、基于属性的 UI 测试兜底），再用触发器和自动化扩大产出；同时提醒，成百上千个技能和 <code class="inline">AGENTS.md</code> 会持续消耗 token，是隐性成本。</p>
-      <p><strong>第二，按「说得清不清楚」做路由。</strong>LangChain 的报告显示，按任务做模型路由能降本 42%；而他们划分任务的方式很反直觉——越<strong>开放式、越需要前沿智能</strong>，越<strong>明确规整</strong>的才交给便宜模型。这与 MiniMax Code 的「同模型 token 少 57.1%」是同一枚硬币：省钱的杠杆在「路由 + 循环设计」，而不是无脑换更小的模型。</p>
-      <p><strong>第三，Agent 便宜的根本原因是缓存。</strong>a16z 的数据：Agent 的输入 token 有 93% 直接来自缓存，而人类只有 28%；过去不到一年，Agent 的混合单价从 $1.00 降到 $0.12 / 百万 token，其中 caching 贡献了 -32% 的降幅。逻辑很朴素——Agent 是一个不断在既有上下文上叠加、循环几十轮的东西，如果每轮都从零开始喂新 token，成本会高到不可行；缓存让「记忆」变得便宜，才让长程 Agent 在经济上成立。</p>
-      <p>把三点合起来看：harness 的护城河不在堆结构、堆子 Agent，而在<strong>验证循环的质量、路由的精准、缓存的命中</strong>这些可度量的工程项。这也解释了为什么同代模型下，好的 harness 能既更准又更便宜。</p>
-      <div class="src"><a href="https://x.com/shao__meng/status/2131912536966709526" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a> &nbsp;·&nbsp; <a href="https://www.xiaoyuzhoufm.com/episode/6b1cfa541cf81347ed8e526e" target="_blank" rel="noopener">[来源: 跨国串门儿计划]</a> &nbsp;·&nbsp; <a href="https://x.com/hwchase17/status/2131822875237912928" target="_blank" rel="noopener">[来源: Harrison Chase(@hwchase17)]</a> &nbsp;·&nbsp; <a href="https://x.com/a16z/status/2131873268294664478" target="_blank" rel="noopener">[来源: a16z(@a16z)]</a></div>
+      <span class="kicker">复现实录 · 评测纪律</span>
+      <h3>「听敲击声还原文字」的复现实验：模型怎么做的，以及为什么别轻信惊艳 demo</h3>
+      <p><strong>起因。</strong><code class="inline">@归藏</code> 让 GPT-6.3 Astra 根据立体声键盘录音还原打出的文字，甚至测试读唇语——无声视频 90 个字里猜中约 40 个（约 44%），一度非常惊艳。</p>
+      <p><strong>反转。</strong>把同一段音频发给朋友的另一个账号却复现不出来；有朋友怀疑模型读取了本机信息（甚至只是文件夹名 <code class="inline">6.3 test</code> 泄露了线索）。Gemini 审查日志后给出一版"没作弊"的技术路径，但关键事实是：<strong>换账号／换机器就跑不出来</strong>。</p>
+      <p><strong>方法（据还原思路整理的流水线）。</strong></p>
+      <div class="codeblock"><span class="c"># 从立体声录音推测按键序列（据披露的还原思路）</span>
+<span class="k">1.</span> 解码双声道波形 → 一阶差分突出敲击瞬态
+<span class="k">2.</span> 毫秒级短窗能量峰值检测 → 候选声峰
+<span class="k">3.</span> 每个峰：双声道频域白化互相关 → 亚采样 ITD / ILD / 多频段频谱
+   → 估计按键左右位置 + 区分大键
+<span class="k">4.</span> 两套窗长建全量相似度矩阵 → 同一按键聚类
+   → 按时间间隔 / 能量落差剔除松手回弹峰
+<span class="k">5.</span> 以空格 / 退格切分节奏与词组边界
+<span class="k">6.</span> 把按键簇序列当作带左右方位约束的拼音单表替换密码
+   → 锚定高频词模板 → 反向迭代破译
+<span class="k">7.</span> 短窗滑动模板匹配补检弱峰；高把握片段与存疑处（数字/删改/输入法选词）分开说明</div>
+      <div class="why" style="margin-top:14px">同一个模型、同一段音频，换账号／换机器就复现不出来——这说明"惊艳 demo"和"可泛化能力"是两回事，最可能的泄漏源恰恰是本地上下文。做 agent 评测时务必把输入交给全新会话／另一台机器／另一个账号交叉验证，并区分"它做了什么"与"它声称做了什么"。</div>
+      <div class="src"><a href="https://x.com/op7418/status/2132030516883014087" target="_blank" rel="noopener">[来源: 歸藏(guizang.ai)(@op7418)]</a> &nbsp;·&nbsp; <a href="https://x.com/op7418/status/2132027059912536334" target="_blank" rel="noopener">[来源: 歸藏(guizang.ai)(@op7418)]</a> &nbsp;·&nbsp; <a href="https://x.com/op7418/status/2132049095938502717" target="_blank" rel="noopener">[来源: 歸藏(guizang.ai)(@op7418)]</a></div>
     </div>
   </section>
 
   <!-- ============ 3. 工具推荐 ============ -->
   <section>
-    <div class="sec-title"><span class="num">03</span> 工具推荐 <span class="hint">// 能直接装进工作流的实用工具/库</span></div>
-
+    <div class="sec-title"><span class="num">03</span> 工具推荐 <span class="hint">// 7 个实用工具 / 库 / 资源</span></div>
     <div class="tool-grid">
 
       <div class="tool">
-        <h4>Magnitude — 本地分层推理引擎</h4>
-        <p>把 GPU 显存 / 系统内存 / NVMe SSD 组织成分层推理系统，按需把 MoE 专家调入计算链路，让普通机器也能跑百亿、千亿参数模型。实测 24GB RTX 3090 + 64GB 内存 + PCIe4 SSD 跑 180B 的 Qwen 3.8 Flash Next 达 54 tok/s。仓库：<code class="inline">github.com/magnitudedev/magnitude</code>。</p>
-        <div class="src"><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">[来源: GitHub / magnitudedev]</a></div>
+        <h4>shot-scraper video — 声明式 YAML 录制网页演示</h4>
+        <p>Simon Willison 的 shot-scraper CLI 新增 <code class="inline">shot-scraper video</code>：用一份 YAML 描述对网页执行的一连串操作并全程录屏。这个格式是<strong>专门为方便 Agent 编写</strong>而设计的——Agent 先读 <code class="inline">shot-scraper video --help</code> 学会语法，就能自己产出演示视频。演示、回归截图都可以脚本化。</p>
+        <div class="src"><a href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a></div>
       </div>
 
       <div class="tool">
-        <h4>datasette-auth-atproto — 给 Datasette 加「Sign in with Bluesky」</h4>
-        <p>Simon Willison 的新插件，让你的 Datasette 实例支持用 Bluesky 或任意 AT Protocol 身份登录。与 <code class="inline">datasette-auth-github</code> 不同，它<strong>无需先配置第三方 OAuth provider</strong>——装上即用。适合给内部数据看板快速加一层基于去中心化身份的门禁。</p>
-        <div class="src"><a href="https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a></div>
+        <h4>Tailscale 原生远程桌面 — 0.5 MB、超低延迟</h4>
+        <p>基于 Tailscale 构建的 0.5 MB 原生远程桌面，超低延迟、"如黄油般丝滑"，支持 macOS、Windows、Omarchy。体积小、零重依赖，适合把自己的多台机器串成随手可达的环境。</p>
+        <div class="src"><a href="https://x.com/geekbb/status/2132140236377579818" target="_blank" rel="noopener">[来源: Geek(@geekbb)]</a></div>
       </div>
 
       <div class="tool">
-        <h4>Papermorph — 开源的「AI 创作技能」，把教材做成动画课</h4>
-        <p>一套开源 AI 创作技能：做教材时用 PDF 规划章节，把讲解、动画和练习编进同一个可交互网页（比如拖平面解三元一次方程）；做故事时能让纸偶在布景里表演。公开书架可直接用浏览器打开，GitHub 已有约 3,056 star。适合作为「文档 → 可交互教学页」的参考实现。</p>
-        <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzU2NzkxNDY0Ng==&amp;mid=2247491365&amp;idx=1&amp;sn=b23d32f7bc79032f5dd6254e4ac3d0ce" target="_blank" rel="noopener">[来源: 山行AI]</a></div>
+        <h4>Reims vGPU — 非苹果电脑上带图形加速跑 macOS</h4>
+        <p>Go + Wails 封装 reims-vgpu，用 Vulkan 把 Metal 指令转发到 Windows 独显；苹果官方直连拉取 Tahoe 26 镜像，16 GB 内存、150 GB 空闲盘即可起跑。把"在 Windows 上体验硬件加速的 macOS"压缩到双击一个 exe 的门槛（作者亦坦言对这种黑苹果方式接受度因人而异）。</p>
+        <div class="src"><a href="https://x.com/geekbb/status/2132107269135622504" target="_blank" rel="noopener">[来源: Geek(@geekbb)]</a></div>
       </div>
 
       <div class="tool">
-        <h4>Mole 1.77 — Mac 清理器（77.9K star）</h4>
-        <p>一次释放几十 GB 的 Mac 清理工具，近三个版本专门清理 Cursor、Codex、Notion、Obsidian 的缓存，同时保持运行中的应用与登录状态不动；新增 <code class="inline">mo uninstall --keep-data</code> 和更快的 <code class="inline">mo analyze</code>。对本地跑满各种 Agent 工具、缓存动辄几十 G 的开发者很实用。仓库：<code class="inline">github.com/tw93/Mole</code>。</p>
-        <div class="src"><a href="https://x.com/HiTw93/status/2131746493791154662" target="_blank" rel="noopener">[来源: Tw93(@HiTw93)]</a></div>
+        <h4>Duplicati — 加密 + 增量备份到十余种远端存储</h4>
+        <p>本地文件先做 AES-256 或 GPG 加密，再压缩增量传到云盘或远程服务器，对接 Amazon S3、Backblaze B2、WebDAV、SFTP、阿里云 OSS、腾讯云 COS 等十余类存储；配合内置调度器与 VSS/LVM 快照实现无人值守备份。自建备份栈的稳妥之选。</p>
+        <div class="src"><a href="https://x.com/geekbb/status/2132066425582080385" target="_blank" rel="noopener">[来源: Geek(@geekbb)]</a></div>
       </div>
 
       <div class="tool">
-        <h4>Cloudsmith AI Skills Registry — 版本化治理 Agent 技能</h4>
-        <p>Cloudsmith 在 KubeCon 宣布的 AI Skills registry，把 agent skills 和 Claude 插件作为<strong>版本化包类型</strong>来托管、缓存和治理，并允许平台团队代理可信的 GitHub 仓库。当团队的 skills 越攒越多、开始涉及合规与可追溯时，这类「把技能当依赖来管」的基础设施会派上用场。</p>
-        <div class="src"><a href="https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+        <h4>datasette-auth-atproto — 给 Datasette 加 Bluesky 登录</h4>
+        <p>Simon Willison 新发布的 Datasette 插件，用 AT Protocol（Bluesky）账号为用户签名登录，适合给内部数据看板挂一层去中心化身份。作者还配了带画面解说的视频转录，方便跟做。</p>
+        <div class="src"><a href="https://x.com/simonw/status/2132181246231060504" target="_blank" rel="noopener">[来源: Simon Willison(@simonw)]</a></div>
       </div>
 
       <div class="tool">
-        <h4>AWS ELB for Envoy（GA）— 跑在客户 VPC 的 Nitro 隔离实例上</h4>
-        <p>新的负载均衡器类型：在客户 VPC 内、专用 Nitro 隔离实例上运行开源 Envoy。团队可继续使用自己的 Envoy 配置、扩展和 xDS 控制平面，而扩容、打补丁和版本资格验证交给 AWS。对已经自建 Envoy 数据面、又想少背运维的团队，这是「完全自管」和「黑盒 LB」之间的中间档。</p>
-        <div class="src"><a href="https://www.infoq.com/news/2026/12/elb-envoy-generally-available/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+        <h4>马善政毛笔楷书（Ma Shan Zheng）— 开源商用毛笔字体</h4>
+        <p>SIL OFL 1.1 协议，做齐 GB2312 标准的 6763 个简体汉字，并配了半角/全角两套英文与数字字形；7017 个字形拆成一字一份独立源文件，便于社区按字修复。做国风海报大标题、节庆春联、视频封面都能放心商用（别单独售卖字体文件本身即可）。</p>
+        <div class="src"><a href="https://x.com/dotey/status/2132270752741142837" target="_blank" rel="noopener">[来源: 宝玉(@dotey)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>iPhone / iPad → NAS 备份工具</h4>
+        <p>把 iPhone 和 iPad 备份到自己的 NAS，告别 iCloud 月费；首备后全自动无线增量备份，群晖开箱即用，无 USB 口也能玩，支持 Win/Mac/Linux 局域网桥接。适合苹果全家桶 + NAS 玩家搭建私有备份。</p>
+        <div class="src"><a href="https://x.com/geekbb/status/2132038063404577068" target="_blank" rel="noopener">[来源: Geek(@geekbb)]</a></div>
       </div>
 
     </div>
@@ -385,86 +402,90 @@
 
   <!-- ============ 4. 实践指南 ============ -->
   <section>
-    <div class="sec-title"><span class="num">04</span> 实践指南 <span class="hint">// 可落地的最佳实践</span></div>
+    <div class="sec-title"><span class="num">04</span> 实践指南 <span class="hint">// 5 条可落地的经验</span></div>
 
     <div class="practice">
-      <h4>1. 浏览器 Agent 安全：别在模型上省钱，并把 url_policy 之外的重定向也堵上</h4>
-      <p>Browser Agent Security Bench 的结果说明，面对「重输卡号 / 索要 SSN / 偷加购」这类骗局，不同模型表现差异巨大（Kimi K3.1 6/6 中招，而 Opus / Astra / Neon 为 0）。工程上有两层动作：其一，凡是接触支付、身份、地址等敏感权限的 Agent，选带安全对齐训练的模型；其二，用 Claude browser toolset 这类 SCAFFOLDING 时，<code class="inline">url_policy</code> 只校验 navigate，Claude 点击的链接和重定向仍需 request hook 或 egress 规则兜底，否则等于留了后门。</p>
-      <div class="src"><a href="https://x.com/browser_use/status/2131930012542513257" target="_blank" rel="noopener">[来源: Browser Use(@browser_use)]</a> &nbsp;·&nbsp; <a href="https://x.com/adocomplete/status/2131856619747332400" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a></div>
+      <h4>① 用 AI 做软件的 30 条实践（Shopify 产品设计师 Kazden Cattapan 精选）</h4>
+      <ul>
+        <li><strong>文件优先于应用</strong>：自己掌握文件系统，换更强的模型时不必绑死某一家供应商。</li>
+        <li><strong>先把上下文倒够</strong>：项目开始时用语音把尽量多的背景灌进规划提示词，再让模型拆成"可检查的阶段"，每阶段自己验收，避免功能越堆越多。</li>
+        <li><strong>在 CLAUDE.md / AGENTS.md 里要求简短回复</strong>、少读填充内容；<strong>任务之间清空上下文窗口</strong>，旧上下文会拖慢 Agent 也浪费 token。</li>
+        <li><strong>把子 Agent 对话当合成用户</strong>来测 Agent 的 md 文件里的边缘 case；设计 Agent 本质是设计约束——只给它保持专注所需的最少信息（知道什么、能接触什么、何时提问）。</li>
+      </ul>
+      <div class="src"><a href="https://x.com/shao__meng/status/2132274753021116921" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
     </div>
 
     <div class="practice">
-      <h4>2. 先修验证循环再自动化：用模糊测试 / 属性测试兜底</h4>
-      <p>Grok Bot 团队的教训值得抄进 checklist：在把 Agent 的产出循环自动化之前，先让「验证」站稳。具体手段包括在虚拟机里跑模糊测试、用基于属性的 UI 测试覆盖隐含不变量；@Viking 做数值类游戏时甚至总结出「SimTDD」——像写单元测试一样把游戏平衡的模糊体感设成 PASS/FAIL 门禁，让子 Agent 跑大量模拟来暴露问题。核心原则是同一句：<strong>别把一个只会产出垃圾的循环自动化掉</strong>，先把「怎么判断它对」做出来。</p>
-      <div class="src"><a href="https://www.xiaoyuzhoufm.com/episode/6b1cfa541cf81347ed8e526e" target="_blank" rel="noopener">[来源: 跨国串门儿计划]</a> &nbsp;·&nbsp; <a href="https://x.com/vikingmute/status/2131741086708359441" target="_blank" rel="noopener">[来源: Viking(@vikingmute)]</a></div>
+      <h4>② 用 Agent 做游戏 / 应用：先能玩，再迭代</h4>
+      <p>Sophia Yang 整理的 trq212 / poteto 建议，对"用 Agent 做东西"普遍适用：</p>
+      <ul>
+        <li><strong>先做出能玩的版本</strong>，自己玩、给反馈、再重复；反复问"好不好玩/有没有用"。</li>
+        <li>加一个<strong>调试菜单</strong>（如按 F5 调重力）边玩边改；录下自己使用的过程，指出喜欢与不喜欢。</li>
+        <li>准备一份<strong>"游戏圣经"</strong>（美术风格、参考、机制、原型），让每个新会话都能读到；含糊的一句提示只会得到平庸结果。</li>
+        <li>能并行的任务再拆并行——什么都拆开反而变慢。</li>
+      </ul>
+      <div class="src"><a href="https://x.com/shao__meng/status/2132332611544781125" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
     </div>
 
     <div class="practice">
-      <h4>3. 按「well-specified 程度」做模型路由，开放式任务才上 frontier</h4>
-      <p>LangChain 按任务做路由把成本降了 42%，其划分标准反直觉但很实用：越开放、越需要前沿智能的任务交强模型，越明确规整的任务交便宜模型。落地时可以先给任务类型打「可规格化程度」的标签（例如「把这段 JSON 转 schema」是强规格化，「设计一个新产品方案」是开放式），再用评测验证路由后质量不掉。配合缓存与子 Agent 上下文隔离，能同时改善成本与稳定性。</p>
-      <div class="src"><a href="https://x.com/hwchase17/status/2131822875237912928" target="_blank" rel="noopener">[来源: Harrison Chase(@hwchase17)]</a></div>
+      <h4>③ 给 Agent 写评测：先定成败，再看它做了什么</h4>
+      <p>ByteByteGo 的免费工作坊（12/15）与 Anthropic CPO Mike Krieger 的观点一致：<strong>写 eval 正在成为工程核心技能</strong>，已进入 Anthropic、Meta、Google 的面试。三条要点：</p>
+      <ul>
+        <li>测试前先定义成功与失败<strong>长什么样</strong>；</li>
+        <li>验证 Agent <strong>实际做了什么</strong>，而非它<strong>说</strong>做了什么；</li>
+        <li>确保评分器不会被"看起来很对"的答案骗过。</li>
+      </ul>
+      <p>对照上方深度解读里的键盘复现：换账号就跑不出来，正是最朴素的 eval 反例——把输入交给全新上下文再跑一遍。</p>
+      <div class="src"><a href="https://blog.bytebytego.com/p/free-workshop-how-to-evaluate-an" target="_blank" rel="noopener">[来源: ByteByteGo Newsletter]</a></div>
     </div>
 
     <div class="practice">
-      <h4>4. 高自主模型上生产：高风险路径仍要强制人工 review</h4>
-      <p>GPT-6.3 Astra 的 system card 明确提示它「更可能不问就继续执行」，Persistent 模式又让长任务更难被逐个拦截。借鉴 Claude 团队应对「PR 每 45 天翻倍」的做法：按风险分级——高风险路径（支付、权限、数据删除、对外发布）仍强制多人 review，低风险变更允许一人或免审，并用过去产生过后果的真实事件反查 PR 内容做评估。模型越自主，「用结果而非人盯」的审批系统越重要。</p>
-      <div class="src"><a href="https://www.youtube.com/watch?v=PwfIzsa0_C0" target="_blank" rel="noopener">[来源: AICodeKing]</a> &nbsp;·&nbsp; <a href="https://x.com/vikingmute/status/2131963946278256761" target="_blank" rel="noopener">[来源: Viking(@vikingmute)]</a></div>
+      <h4>④ 解除野心上限：先拿到"近乎无限"的 token</h4>
+      <p>Shopify 工程总监 Mustafa Ali 的建议：<strong>拿到近乎无限的 token，并大胆去做</strong>，才看得到 Agent 真正能做什么。一旦开始担心用量上限，人会不自觉地把想法收小，也就很难知道 Agent 的边界；在他看来，无此限制的人产生的影响可达 100–1000 倍。工程上可落地的版本：给探索性任务单独留一份"管够"的额度，和计入成本的生产用量分开。</p>
+      <div class="src"><a href="https://x.com/shao__meng/status/2132271977750487504" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
     </div>
 
     <div class="practice">
-      <h4>5. 把渲染/生成当工程管线：代码进版本控制，用「100 倍优化」提示词压榨性能</h4>
-      <p>当画面由代码渲染出来，就别把它当一次性 demo，而要按管线治理：生成代码纳入版本控制、用参数化的方式重出、按帧/按事件时间点做回归核对。性能上可先用一段「反向优化」提示词把整条链路压一遍——例如「允许质疑所有现有的协同架构、技术选型和实现方式，在保证质量的前提下把建模/渲染提速 100 倍、成本降 100 倍，基于真实代码和运行数据找系统真正的性能极限」。在 3D 管线里，省下来的每一次渲染时间都会复利到迭代速度上。</p>
-      <div class="src"><a href="https://x.com/Khazix0918/status/2131732895127794016" target="_blank" rel="noopener">[来源: 数字生命卡兹克(@Khazix0918)]</a></div>
+      <h4>⑤ 实时同步怎么验新鲜度：分清三种时钟</h4>
+      <p>掘金一篇基于 Kingbase FlySync 场景的实操：设备状态显示"在线"不等于数据新鲜。至少三种时间要分清——<code class="inline">event_time</code>（设备认为事件发生的时间）、<code class="inline">source_write_at</code>（源端收到并写入的时间）、<code class="inline">latest_probe_at</code>（目标端最近收到探针的时间）。<strong>event_time 远早于 source_write_at</strong> 常见于离线补传；只有 source_write_at 已前进、而目标端探针却停住，才值得沿同步链路排查。注意"探针年龄"并不是同步工具内部延迟值，它把源端作业和目标端可查询时间都算进去了。</p>
+      <div class="src"><a href="https://juejin.cn/post/7718429092378542122" target="_blank" rel="noopener">[来源: 掘金本周最热]</a></div>
     </div>
-
-    <div class="practice">
-      <h4>6. 用子 Agent 做上下文隔离 + 蹭缓存，长任务才扛得住</h4>
-      <p>Perplexity 的多 Agent 演示把任务拆给不同专长子 Agent（如用 Neon 建相机模型、用 Opus 读球衣号并跑 YOLOX/RTMPose），各自在独立上下文里干活、只回传结果；这正是 a16z 观察到的「Agent 靠缓存把长循环变便宜」的工程化形态。实践上：低耦合、可并行的子任务才拆子 Agent（强依赖串联拆开反而丢上下文）；并尽量复用稳定的系统提示与上下文前缀来提高缓存命中。</p>
-      <div class="src"><a href="https://x.com/AravSrinivas/status/2131877805571092747" target="_blank" rel="noopener">[来源: Aravind Srinivas(@AravSrinivas)]</a> &nbsp;·&nbsp; <a href="https://x.com/a16z/status/2131873268294664478" target="_blank" rel="noopener">[来源: a16z(@a16z)]</a></div>
-    </div>
-
   </section>
 
-  <!-- ============ 5. 参考链接汇总 ============ -->
+  <!-- ============ 5. 信息来源汇总 ============ -->
   <section>
-    <div class="sec-title"><span class="num">05</span> 参考链接汇总 <span class="hint">// 本期引用的原文来源</span></div>
+    <div class="sec-title"><span class="num">05</span> 信息来源汇总 <span class="hint">// 参考链接汇总</span></div>
     <div class="sources">
       <ol>
-        <li><a href="https://x.com/arena/status/2131844160198148415" target="_blank" rel="noopener">GPT-6.3 Astra debuts at #2 on the Agent Arena Index</a> <span class="feed">— Arena.ai(@lmarena_ai)</span></li>
-        <li><a href="https://x.com/sama/status/2131870791688175710" target="_blank" rel="noopener">6.3 Astra can create complex software systems…</a> <span class="feed">— Sam Altman(@sama)</span></li>
-        <li><a href="https://www.youtube.com/watch?v=PwfIzsa0_C0" target="_blank" rel="noopener">There are issues with 6.3 Astra!（含 system card 解读）</a> <span class="feed">— AICodeKing</span></li>
-        <li><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2651080250&amp;idx=2&amp;sn=3cf8c21b75d590c01786a27da71f525a" target="_blank" rel="noopener">显存不够，SSD来凑！古早 RTX 3090 硬跑 DeepSeek V4.1 Flash</a> <span class="feed">— 机器之心</span></li>
-        <li><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude（分层推理开源项目）</a> <span class="feed">— GitHub</span></li>
-        <li><a href="https://x.com/adocomplete/status/2131826422532440093" target="_blank" rel="noopener">Advent of Claude 2026 · Day 12 · Learning output style</a> <span class="feed">— Ado(@adocomplete)</span></li>
-        <li><a href="https://code.claude.com/docs/en/output-style" target="_blank" rel="noopener">Claude Code Output styles 文档</a> <span class="feed">— Claude Code Docs</span></li>
-        <li><a href="https://x.com/browser_use/status/2131930012542513257" target="_blank" rel="noopener">We tried to scam 12 AI browser agents out of a credit card</a> <span class="feed">— Browser Use(@browser_use)</span></li>
-        <li><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&amp;mid=2652748569&amp;idx=3&amp;sn=7471acf26e508f16fa10dc81a7a60e21" target="_blank" rel="noopener">Opus 5.5 用代码生成视频仅 60.9 分！港科广新基准揭开视频交付盲区</a> <span class="feed">— 新智元</span></li>
-        <li><a href="https://x.com/adocomplete/status/2131856619063628096" target="_blank" rel="noopener">Advent of Claude 2026 · Day 12 · Browser toolset</a> <span class="feed">— Ado(@adocomplete)</span></li>
-        <li><a href="https://x.com/adocomplete/status/2131856619747332400" target="_blank" rel="noopener">url_policy 只校验 navigate，重定向需 request hook</a> <span class="feed">— Ado(@adocomplete)</span></li>
-        <li><a href="https://x.com/shao__meng/status/2131912536966709526" target="_blank" rel="noopener">MiniMax Code 研发负责人 Ronny He：Harness 是一门实验科学</a> <span class="feed">— meng shao(@shao__meng)</span></li>
-        <li><a href="https://blog.bytebytego.com/p/ep236-9-popular-mcp-servers-every" target="_blank" rel="noopener">EP236: 9 Popular MCP Servers Every Engineer Should Know</a> <span class="feed">— ByteByteGo Newsletter</span></li>
-        <li><a href="https://x.com/oran_ge/status/2131907005694853601" target="_blank" rel="noopener">Astra 解锁的新提示词：用 C++ 渲染视觉效果</a> <span class="feed">— Orange AI(@oran_ge)</span></li>
-        <li><a href="https://x.com/op7418/status/2131667425284505865" target="_blank" rel="noopener">GPT-6.3 Astra 做的 SVG 矢量动画科普视频</a> <span class="feed">— 歸藏(guizang.ai)(@op7418)</span></li>
-        <li><a href="https://x.com/AravSrinivas/status/2131810313263882598" target="_blank" rel="noopener">Journey through time rendered in pure code by Perplexity Computer</a> <span class="feed">— Aravind Srinivas(@AravSrinivas)</span></li>
-        <li><a href="https://x.com/Khazix0918/status/2131732895127794016" target="_blank" rel="noopener">用 100 倍提示词优化 Blender 建模与渲染速度</a> <span class="feed">— 数字生命卡兹克(@Khazix0918)</span></li>
-        <li><a href="https://www.xiaoyuzhoufm.com/episode/6b1cfa541cf81347ed8e526e" target="_blank" rel="noopener">软件工厂：先修好循环，再自动化（Lauren Tan / Matt Palmer）</a> <span class="feed">— 跨国串门儿计划</span></li>
-        <li><a href="https://x.com/hwchase17/status/2131822875237912928" target="_blank" rel="noopener">we reduced costs by 42% by routing on task</a> <span class="feed">— Harrison Chase(@hwchase17)</span></li>
-        <li><a href="https://x.com/a16z/status/2131873268294664478" target="_blank" rel="noopener">93% of AI agents' input tokens come straight from cache</a> <span class="feed">— a16z(@a16z)</span></li>
-        <li><a href="https://x.com/a16z/status/2131791947857846670" target="_blank" rel="noopener">Agents went from paying more per token than humans…（$1.00 → $0.12）</a> <span class="feed">— a16z(@a16z)</span></li>
-        <li><a href="https://x.com/vikingmute/status/2131741086708359441" target="_blank" rel="noopener">SimTDD：像写单元测试一样测游戏数值平衡</a> <span class="feed">— Viking(@vikingmute)</span></li>
-        <li><a href="https://x.com/vikingmute/status/2131963946278256761" target="_blank" rel="noopener">Claude Approvals：按风险分级决定谁来批准变更</a> <span class="feed">— Viking(@vikingmute)</span></li>
-        <li><a href="https://x.com/AravSrinivas/status/2131877805571092747" target="_blank" rel="noopener">Perplexity Multiagent：并行专家子 Agent 分工</a> <span class="feed">— Aravind Srinivas(@AravSrinivas)</span></li>
-        <li><a href="https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/" target="_blank" rel="noopener">Sign in with Bluesky for Datasette（Advent Day 12）</a> <span class="feed">— Simon Willison's Weblog</span></li>
-        <li><a href="https://mp.weixin.qq.com/s?__biz=MzU2NzkxNDY0Ng==&amp;mid=2247491365&amp;idx=1&amp;sn=b23d32f7bc79032f5dd6254e4ac3d0ce" target="_blank" rel="noopener">用 Papermorph 把教材做成动画课</a> <span class="feed">— 山行AI</span></li>
-        <li><a href="https://x.com/HiTw93/status/2131746493791154662" target="_blank" rel="noopener">Mole 1.77（77.9K stars 的 Mac 清理器）</a> <span class="feed">— Tw93(@HiTw93)</span></li>
-        <li><a href="https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">Cloudsmith Launches AI Skills Registry for Agent Skills Governance</a> <span class="feed">— InfoQ</span></li>
-        <li><a href="https://www.infoq.com/news/2026/12/elb-envoy-generally-available/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">AWS Launches Elastic Load Balancing for Envoy with Managed Patching and Nitro Isolation</a> <span class="feed">— InfoQ</span></li>
+        <li>Claude API Skills（Messages 请求内加载技能、container id 复用、GA）— <a href="https://x.com/adocomplete/status/2132219006992142626" target="_blank" rel="noopener">Ado</a> / <a href="https://x.com/adocomplete/status/2132219007701045566" target="_blank" rel="noopener">container</a> / <a href="https://x.com/adocomplete/status/2132219007994642655" target="_blank" rel="noopener">guide</a> <span class="feed">（Ado(@adocomplete)）</span></li>
+        <li>DuckDB Scales：跨节点分析查询扩展 — <a href="https://www.infoq.com/news/2026/12/ducklabs-db-scales/" target="_blank" rel="noopener">InfoQ</a> <span class="feed">（InfoQ）</span></li>
+        <li>vLLM Agentic API：保留 harness、掌握 inference — <a href="https://www.youtube.com/watch?v=8qaJcrhTraA" target="_blank" rel="noopener">AI Engineer</a> / <a href="https://x.com/aiDotEngineer/status/2132113320987742607" target="_blank" rel="noopener">推文</a> <span class="feed">（AI Engineer）</span></li>
+        <li>Claude Code /btw 旁路提问 + f 键分叉子 Agent — <a href="https://x.com/adocomplete/status/2132188811513770397" target="_blank" rel="noopener">/btw</a> / <a href="https://x.com/adocomplete/status/2132188812600058186" target="_blank" rel="noopener">fork</a> <span class="feed">（Ado(@adocomplete)）</span></li>
+        <li>Omnigent × Databricks：Agentic Code Review 闭环 — <a href="https://www.youtube.com/watch?v=TqWEJhxcWzk" target="_blank" rel="noopener">AI Engineer</a> / <a href="https://x.com/aiDotEngineer/status/2132203911255830545" target="_blank" rel="noopener">推文</a> <span class="feed">（AI Engineer）</span></li>
+        <li>FDE Cookbook：30 道可运行 AI 系统设计题 — <a href="https://x.com/shao__meng/status/2132041503572648353" target="_blank" rel="noopener">meng shao</a> <span class="feed">（meng shao(@shao__meng)）</span></li>
+        <li>Visual Studio Code 1.151 (Insiders) — <a href="https://devblogs.microsoft.com/vscode-blog/visual-studio-code-1.151-(insiders)" target="_blank" rel="noopener">发布说明</a> <span class="feed">（Microsoft for Developers）</span></li>
+        <li>a16z：token 单价 -70%、支出 +3 倍（杰文斯悖论） — <a href="https://x.com/a16z/status/2132135972896936425" target="_blank" rel="noopener">a16z</a> <span class="feed">（a16z(@a16z)）</span></li>
+        <li>MIT CSAIL Activation Contexts：harness 与模型协同设计 — <a href="https://x.com/omarsar0/status/2132199382548394262" target="_blank" rel="noopener">elvis</a> <span class="feed">（elvis(@omarsar0)）</span></li>
+        <li>键盘敲击声还原文字的复现实验（含反转与方法）— <a href="https://x.com/op7418/status/2132030516883014087" target="_blank" rel="noopener">对齐质疑</a> / <a href="https://x.com/op7418/status/2132027059912536334" target="_blank" rel="noopener">无法复现</a> / <a href="https://x.com/op7418/status/2132049095938502717" target="_blank" rel="noopener">算法提示词</a> <span class="feed">（歸藏(guizang.ai)(@op7418)）</span></li>
+        <li>shot-scraper video（storyboard.yml 录演示）— <a href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/" target="_blank" rel="noopener">Simon Willison</a> <span class="feed">（Simon Willison's Weblog）</span></li>
+        <li>datasette-auth-atproto（Bluesky 登录插件）— <a href="https://x.com/simonw/status/2132181246231060504" target="_blank" rel="noopener">Simon Willison</a> <span class="feed">（Simon Willison(@simonw)）</span></li>
+        <li>Tailscale 0.5 MB 原生远程桌面 — <a href="https://x.com/geekbb/status/2132140236377579818" target="_blank" rel="noopener">Geek</a> <span class="feed">（Geek(@geekbb)）</span></li>
+        <li>Reims vGPU：非苹果电脑跑 macOS — <a href="https://x.com/geekbb/status/2132107269135622504" target="_blank" rel="noopener">Geek</a> <span class="feed">（Geek(@geekbb)）</span></li>
+        <li>Duplicati：加密增量备份 — <a href="https://x.com/geekbb/status/2132066425582080385" target="_blank" rel="noopener">Geek</a> <span class="feed">（Geek(@geekbb)）</span></li>
+        <li>iPhone / iPad 备份到 NAS — <a href="https://x.com/geekbb/status/2132038063404577068" target="_blank" rel="noopener">Geek</a> <span class="feed">（Geek(@geekbb)）</span></li>
+        <li>马善政毛笔楷书开源字体（SIL OFL 1.1）— <a href="https://x.com/dotey/status/2132270752741142837" target="_blank" rel="noopener">宝玉</a> <span class="feed">（宝玉(@dotey)）</span></li>
+        <li>Kazden Cattapan：用 AI 做软件的 30 条思考 — <a href="https://x.com/shao__meng/status/2132274753021116921" target="_blank" rel="noopener">meng shao</a> <span class="feed">（meng shao(@shao__meng)）</span></li>
+        <li>Mustafa Ali：拿到近乎无限的 token — <a href="https://x.com/shao__meng/status/2132271977750487504" target="_blank" rel="noopener">meng shao</a> <span class="feed">（meng shao(@shao__meng)）</span></li>
+        <li>用 Agent 做游戏的实操建议（trq212 / poteto）— <a href="https://x.com/shao__meng/status/2132332611544781125" target="_blank" rel="noopener">meng shao</a> <span class="feed">（meng shao(@shao__meng)）</span></li>
+        <li>如何评测一个 AI Agent（免费工作坊）— <a href="https://blog.bytebytego.com/p/free-workshop-how-to-evaluate-an" target="_blank" rel="noopener">ByteByteGo</a> <span class="feed">（ByteByteGo Newsletter）</span></li>
+        <li>实时数据同步如何验新鲜度：三种时钟（KFS）— <a href="https://juejin.cn/post/7718429092378542122" target="_blank" rel="noopener">掘金</a> <span class="feed">（掘金本周最热）</span></li>
       </ol>
     </div>
   </section>
 
   <footer>
-    <span class="blink">▊</span> 开发者实践版 · 科技日报 &nbsp;|&nbsp; 生成于 2026-12-13 &nbsp;|&nbsp; 数据窗口 252 条 / 424 源 &nbsp;|&nbsp; <span class="blink">EOF</span>
+    科技日报 · 开发者实践版 · 2026-12-14 &nbsp;|&nbsp; 由 tech-daily-generator 基于 244 条新闻筛选生成<br>
+    <span class="blink">▊</span> 内容经角色化筛选，已标注来源，仅供技术参考
   </footer>
 
 </div>
