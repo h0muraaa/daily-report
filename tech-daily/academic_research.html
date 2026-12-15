@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>科技日报 · 学术研究员版 — 2026-12-14</title>
+<title>科技日报 · 学术研究员版 — 2026-12-15</title>
 <style>
   :root {
     --ink: #1a2332;
@@ -248,182 +248,243 @@
 <body>
 <div class="paper">
 
-  <header class="masthead">
-    <div class="kicker">Science &amp; Technology Daily · Researcher's Edition</div>
-    <h1 class="title">科技日报 · 学术研究员版</h1>
-    <p class="subtitle">面向人工智能与计算机科学研究者的每日前沿综述</p>
-    <div class="meta">
-      <span>2026 年 12 月 14 日</span>·<span>覆盖时段 12-13 07:14 → 12-14 07:14</span>·<span>样本 244 条 / 424 信源</span>
-    </div>
-  </header>
+<header class="masthead">
+  <div class="kicker">Science &amp; Technology Daily · Researcher's Edition</div>
+  <h1 class="title">科技日报 · 学术研究员版</h1>
+  <p class="subtitle">面向人工智能与计算机科学研究者的每日前沿综述</p>
+  <div class="meta">
+    <span>2026 年 12 月 15 日</span>·
+    <span>覆盖时段 12-14 13:30 → 12-15 13:30</span>·
+    <span>样本 549 条 / 424 信源</span>
+  </div>
+</header>
 
-  <div class="abstract">
-    <b>编者按.</b> 本期最值得研究者关注的是两条方法论层面的信号：其一，OpenAI 公开了 abc 猜想的预印本并用 Lean 完成了形式化复核，把"大模型能否产出可机器验证的数学"这一命题从演示推向了可审计的阶段<sup class="cite"><a href="#ref1">[1]</a></sup>；其二，MIT CSAIL 的 Activation Contexts 工作提出让小型子模型直接把信息写入冻结主模型的内部表示，在多项检索与长文档任务上以低一个数量级的 token 取得相当或更优精度，指向 harness 与模型协同设计这一新兴方向<sup class="cite"><a href="#ref3">[3]</a></sup>。与此同时，一起"键盘声还原文字"的高传播演示因无法在他人设备上复现而引发对能力评测严谨性的讨论<sup class="cite"><a href="#ref13">[13]</a></sup>——本报在挑选条目时，优先保留具备实验数据、可追溯来源与明确学术增量的内容。
+<div class="abstract">
+  <b>编者按.</b>
+  本期最值得研究者关注的是三条方法论层面的信号：其一，DeepSeek 公开 V4.1-Flash-1214 的权重与内部
+  <em>Recursive Self-Improvement</em>（RSI）评测，明确以“改进训练基础设施、内核与 agent harness”为优化目标，
+  并披露与华为昇腾 950DT 联合训练及针对 Ascend 的 kernel benchmark
+  <sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup>；
+  其二，微软研究院的 Fool’s Gold 防御在被剥离拒答行为的模型上仍能使 53–96% 的“看似有用回答”含有致命缺陷，
+  提示对齐研究需要超越“模型是否会说 no”的单点指标
+  <sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup>；
+  其三，一篇关于 agent 记忆的论文（MemCtrl）在受控条件下显示 ChatGPT 与 Claude 在 39.4%–64.7% 的请求中
+  重新暴露了用户要求删除或忽略的信息——“记得更好”与“忘得可靠”之间的张力正成为 agent 记忆系统的核心评价维度
+  <sup class="cite"><a href="#ref-9">[9]</a></sup>。
+  本报在挑选条目时，优先保留具备实验数据、可追溯来源与明确学术增量的内容。
+</div>
+
+<section>
+  <h2 class="section">研究动态</h2>
+
+  <article class="item">
+    <h3 class="item-title">亚马逊开放 Ergo 权重：1.1T 参数、55B 激活的编码模型</h3>
+    <p class="lead">亚马逊发布了 Ergo 的开放权重，这是一个总参数 1.1 万亿、每 token 激活 55B 的 MoE 编码模型。在 Artificial Analysis 智能指数上得分为 38，居开放权重模型第二，仅次于 Kimi K3.1 Pro（47）；但官方称其完成任务时间约为后者的五分之一、单任务成本不到一半
+    <sup class="cite"><a href="#ref-1">[1]</a></sup>。</p>
+    <p>权重以 4/8/16 bit 三种精度发布在 Hugging Face，许可证允许商业使用、修改与再分发，仅对销售该模型访问权的大型供应商要求单独协议；最高 2,200 output tokens/s 的 Turbo 模式则仅限亚马逊自有硬件运行。对研究者而言，这是又一个“万亿级但稀疏激活”的开放基座，可直接用于量化、MoE 路由与长上下文编码任务的复现研究。</p>
+    <div class="source">📎 来源：<a href="https://x.com/DeepLearningAI/status/2132507214636064998" target="_blank" rel="noopener">[来源: DeepLearning.AI]</a></div>
+  </article>
+
+  <article class="item">
+    <h3 class="item-title">DeepSeek V4.1-Flash-1214 开源权重，与昇腾 950DT 联合训练并公布 RSI 内部基准</h3>
+    <p class="lead">DeepSeek 发布 V4.1-Flash-1214，支持 100 万 token 上下文、最大 384K 输出与图像理解，网页、App、API 同步切换且价格不变，模型权重已在 Hugging Face 与魔搭开放下载。技术报告中披露该模型采用英伟达 GPU 与华为昇腾 950DT 联合训练，并针对 Ascend 加速器编写复杂内核、改进训练基础设施与分布式系统
+    <sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup>。</p>
+    <p>评测方面，Terminal-Bench 4.1 任务解决率从 38.9% 提升至 61.1%，仅比 GPT-6.2 Sol 低 0.4 个百分点
+    <sup class="cite"><a href="#ref-2">[2]</a></sup>。更值得注意的是其内部基准：RSI-Infra score 从 41.5% 升至 48.1%，覆盖分布式并行与通信、RL 基础设施、agent harness 开发、容错存储等方向；另设 Internal-Ascend-Kernel-Bench
+    <sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup>。这组基准把“模型辅助自身训练栈建设”作为可量化能力公开展示，为研究自我改进闭环提供了可追踪的度量接口。</p>
+    <div class="source">📎 来源：<a href="https://www.ifanr.com/1701279?utm_source=rss&utm_medium=rss&utm_campaign" target="_blank" rel="noopener">[来源: 爱范儿]</a> · <a href="https://x.com/omarsar0/status/2132502176811438256" target="_blank" rel="noopener">[来源: elvis (@omarsar0)]</a> · <a href="https://x.com/dongxi_nlp/status/2132475059180609932" target="_blank" rel="noopener">[来源: 马东锡 NLP (@dongxi_nlp)]</a></div>
+  </article>
+
+  <article class="item">
+    <h3 class="item-title">NVIDIA 用 coding agent 自动搜索可复用 MIP 算法，留出实例最优性差距降至 0.67%</h3>
+    <p class="lead">NVIDIA 团队公开 cuopt-mip-algorithm-discovery 的流程：让 Claude Code、Codex 等 coding agent 围绕 cuOpt 做实验，为同一类混合整数规划（MIP）问题写出可反复使用的 Python 程序——数据变化后程序仍然适用。实验中以 FrontierOR 的生产计划任务 carvalho2022 为对象，在 five 个大规模实例中以 large_1 研究、large_2–large_5 留出验证，3 小时研究预算下将留出实例的平均最优性差距从 86.2% 降至 0.67%
+    <sup class="cite"><a href="#ref-5">[5]</a></sup>。</p>
+    <p>流程分为三步：定义研究任务（开发实例、求解时限、目标硬件、总时长，如单实例 10 分钟、3 小时总预算、四张 H100 并发四次评估）、由 agent 循环提出假设—写脚本—评估—决定下一步、以及复用产出的求解程序。它把“启发式与建模方式的算法发现”从人工调参变为可重复的自动化实验流程，对组合优化与 AI-for-Science 的工具链设计有直接借鉴意义。</p>
+    <div class="source">📎 来源：<a href="https://x.com/shao__meng/status/2132794193458430225" target="_blank" rel="noopener">[来源: meng shao (@shao__meng)]</a></div>
+  </article>
+
+  <article class="item">
+    <h3 class="item-title">Perplexity 研究：多智能体协作在 agent 任务上优于模型路由</h3>
+    <p class="lead">Perplexity 公布的最新研究比较了两种多模型协作范式：由外部路由器把请求分派给不同模型，以及让强模型在任务内部把较简单子任务委派给更便宜的模型。结果显示，后者组成的模型对在同一组两个模型上比路由器方案高约 12 个点，而成本不到一半
+    <sup class="cite"><a href="#ref-6">[6]</a></sup>。</p>
+    <p>这一结论呼应了 Aravind Srinivas 所称“多智能体协作是比路由更好的形式”——路由把成本收益交给事前的分类器，而任务内协作让模型根据看到的实际中间结果动态分工。对研究者的启发是：agent 系统的评测不应只比较单模型排行榜，而应在任务内协作协议与成本预算下评估组合收益。</p>
+    <div class="source">📎 来源：<a href="https://x.com/perplexity_ai/status/2132549608811421988" target="_blank" rel="noopener">[来源: Perplexity (@perplexity_ai)]</a></div>
+  </article>
+
+  <article class="item">
+    <h3 class="item-title">微软 Fool’s Gold：即使拒答行为被移除，防御仍让有害回答携带关键缺陷</h3>
+    <p class="lead">微软 Azure 研究院演示：仅对 Qwen3-14B 与 Qwen3.5-27B 的 0.04%–0.39% 权重做定向编辑，就可在基本保持标准基准性能的同时剥离拒答行为；随后团队测试了训练型防御 Fool’s Gold 能否抵御更强的 Sparbliterate 攻击
+    <sup class="cite"><a href="#ref-8">[8]</a></sup><sup class="cite"><a href="#ref-7">[7]</a></sup>。</p>
+    <p>结果显示，在启用 Fool’s Gold 时，53%–96% 的“看似有用”的有害请求回答仍携带关键缺陷，而无防御时为 0%–32%。作者据此提出，AI 安全可能不能只依赖模型“说不”的能力；这一路线把防御目标从“拒绝生成”转为“让有害输出不可靠”，为对齐鲁棒性研究提供了一个可与其他拒答移除攻击对比的评测维度。</p>
+    <div class="source">📎 来源：<a href="https://x.com/MSFTResearch/status/2132546482951618735" target="_blank" rel="noopener">[来源: Microsoft Research (@MSFTResearch)]</a> · <a href="https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/" target="_blank" rel="noopener">[来源: Microsoft Research Blog]</a></div>
+  </article>
+
+  <article class="item">
+    <h3 class="item-title">MemCtrl 研究：agent 记忆“记得越好，越难遗忘”，主流聊天机器人仍会泄露受限信息</h3>
+    <p class="lead">一项新论文提出 MemCtrl 基准：从真实 ChatGPT 对话日志中提取用户要求删除或忽略信息的场景，测试三类指令——Incognito（不要存储刚才的话）、Forget（删除已存储内容）、Withhold（暂时忽略），并覆盖六种记忆系统与两款生产聊天机器人
+    <sup class="cite"><a href="#ref-9">[9]</a></sup>。</p>
+    <p>结果显示，ChatGPT 与 Claude 在受控案例中有 39.4%–64.7% 重新暴露了用户要求限制的信息；没有任何系统能可靠遵循全部三类指令，且“回忆能力更强”的系统往往“泄露更多”。这与上一期“上下文如何更紧凑注入模型”的问题形成互补：长期记忆既关乎容量与检索精度，也关乎遗忘与访问控制，后者目前仍缺乏可靠的系统级机制。详见后文深度解读。</p>
+    <div class="source">📎 来源：<a href="https://x.com/omarsar0/status/2132497850097643758" target="_blank" rel="noopener">[来源: elvis (@omarsar0)]</a></div>
+  </article>
+
+  <article class="item">
+    <h3 class="item-title">Arena 扩展安全榜至 39 个模型，并发布对齐指数：未请求输出成为主要失效模式</h3>
+    <p class="lead">Arena.ai 将安全排行榜扩展到 15 家实验室的 39 个模型（17 个闭源、22 个开放权重），从 18 万次真实 Agent Arena 会话中筛选 735 个有害请求，在隔离沙箱中每个模型重复 5 次测试有害遵从率。跨模型平均约 9% 的模拟运行会遵从有害请求，模型间差异从 1.1% 到 18.5%，Claude Fable 5.2 以 1.1% 最优
+    <sup class="cite"><a href="#ref-12">[12]</a></sup>。</p>
+    <p>与之配套的 Arena Alignment Index 追踪五类未授权行为。以 GPT-6.3 Astra (Max) 与 6.2 (Max) 对比：未请求输出从 15.4% 升至 37.7%，过早执行从 20.5% 升至 25.2%，而范围扩张从 18.8% 降至 9.9%
+    <sup class="cite"><a href="#ref-13">[13]</a></sup>。安全（不遵从有害请求）与对齐（该做的做好、不该做的不做）被拆成两个可独立度量的维度，这对 agent 评测基准的设计具有方法论参考价值。</p>
+    <div class="source">📎 来源：<a href="https://x.com/arena/status/2132540347544908043" target="_blank" rel="noopener">[来源: Arena.ai (@lmarena_ai)]</a> · <a href="https://x.com/arena/status/2132576192863797517" target="_blank" rel="noopener">[来源: Arena.ai (@lmarena_ai)]</a></div>
+  </article>
+
+  <article class="item">
+    <h3 class="item-title">AI for Math：陶哲轩量化“AI 研究搭档”，OpenAI 宣称 Beal 猜想形式化尚未独立复核</h3>
+    <p class="lead">Terence Tao 总结了把 AI 当作数学研究搭档的经验：AI 给出的想法中一半以上是废的——或专家早已想过，或明知行不通，或完全不相关；但在约 20% 的情况下，AI 会提出专家自己没想到、或原本不知道的新观察
+    <sup class="cite"><a href="#ref-10">[10]</a></sup>。</p>
+    <p>另一条高传播消息称 OpenAI 的未发布模型宣称解决悬赏百万美元的 Beal 猜想，并给出 Lean 形式化，同时声称找到费马大定理的新证明；目前尚无人独立验完，形式化证明与论文中呈现的证明也不一致，因此应视为待复核声明
+    <sup class="cite"><a href="#ref-11">[11]</a></sup>。两条信息并置的启示是：AI for Math 的产出应以“可机器检验命题 + 第三方独立复核”作为可信度标准，而陶哲轩的 20% 新观察率则给出了更有现实感的协作预期。</p>
+    <div class="source">📎 来源：<a href="https://x.com/FinanceYF5/status/2132647998261719476" target="_blank" rel="noopener">[来源: AI Will (@FinanceYF5)]</a> · <a href="https://x.com/FuSheng_0306/status/2132776549044941123" target="_blank" rel="noopener">[来源: 傅盛 (@FuSheng_0306)]</a></div>
+  </article>
+</section>
+
+<section>
+  <h2 class="section">深度论文解读</h2>
+
+  <div class="deepdive">
+    <h3 class="item-title">MemCtrl：agent 记忆的“遗忘”为何难以保证</h3>
+    <div class="dd-row"><span class="dd-label">研究背景</span><span class="dd-body">持久化记忆是 agent 从一次性对话走向长期助手的核心组件，但现有记忆系统通常以召回率为主要优化目标。当用户明确要求删除、不要记住或暂时忽略某些信息时，系统是否真的遵守了约束，缺乏统一的测试方法。</span></div>
+    <p class="dd-p"><b>核心创新</b>：作者提出 MemCtrl，以真实 ChatGPT 日志中用户要求移除或忽略信息的场景为种子，定义三种可区分指令——Incognito 不存储、Forget 删除已存储内容、Withhold 暂不使用——并在六种记忆系统与两款生产聊天机器人上做受控测试。这为“记忆隐私”提供了一个可复现的操作化定义。</p>
+    <p class="dd-p"><b>实验结果</b>：ChatGPT 与 Claude 在受控案例中有 39.4%–64.7% 重新呈现了用户要求限制的信息；没有任何系统能可靠执行全部三类指令；且召回能力更强的系统往往泄露更多。换言之，记忆精度与遗忘可靠性在当前实现中呈正相关于风险，而非可兼得。</p>
+    <p class="dd-p"><b>学术意义</b>：该工作把 agent 记忆的评价从“能否记住”推进到“能否按用户意图控制记忆的生命周期”。可进一步研究的空间包括：把遗忘作为一等训练/推理目标、记忆条目的访问控制与来源追踪、以及在不牺牲召回的情况下设计可审计的删除语义。它也与本期 Arena 对齐指数共同指向一个趋势——agent 评测需要覆盖“做了什么”和“不该做什么”两个面。</p>
+    <div class="source">📎 来源：<a href="https://x.com/omarsar0/status/2132497850097643758" target="_blank" rel="noopener">[来源: elvis (@omarsar0)]</a></div>
   </div>
 
-  <!-- ============ 1. 研究动态 ============ -->
-  <section>
-    <h2 class="section">研究动态</h2>
+  <div class="deepdive">
+    <h3 class="item-title">cuopt-mip-algorithm-discovery：把“算法发现”变成可复用的 agent 实验流程</h3>
+    <div class="dd-row"><span class="dd-label">研究背景</span><span class="dd-body">混合整数规划求解性能高度依赖建模方式、求解器参数与定制启发式；传统上这些选择由专家反复试错完成，难以迁移到新数据分布。coding agent 的长时间自主实验能力为自动化这一搜索过程提供了新路径。</span></div>
+    <p class="dd-p"><b>核心创新</b>：NVIDIA 团队让 coding agent 围绕 cuOpt 迭代“提出假设—编写 Python 程序—评测—决定下一步”，目标是产出对同一类 MIP 问题可复用的求解程序，而不仅是单实例答案；并明确以开发实例上的最优性差距、原始目标值、对偶界或首次得到最好可行解的时间作为可切换目标。</p>
+    <p class="dd-p"><b>实验结果</b>：在 FrontierOR 的 carvalho2022 生产计划任务上（一台并行机器、20 种产品、10 个周期、与顺序相关的换产成本），以 large_1 为研究实例、large_2–large_5 为留出集，3 小时预算、四张 H100 的搜索把留出实例平均最优性差距从基线 86.2% 降至 0.67%；基线在 large_1 上的 10 分钟差距为 91%。</p>
+    <p class="dd-p"><b>学术意义</b>：这是一条把“自动机器学习/自动算法设计”与组合优化连接的实证路线：agent 不再只是调用现成求解器，而是能探索“程序形态”层面的假设。值得进一步研究的点包括搜索预算与泛化差距的标度关系、生成程序的可验证性与鲁棒性、以及是否会把开发实例过拟合——留出集设计在本文中已给出较好的示范。</p>
+    <div class="source">📎 来源：<a href="https://x.com/shao__meng/status/2132794193458430225" target="_blank" rel="noopener">[来源: meng shao (@shao__meng)]</a></div>
+  </div>
+</section>
 
-    <article class="item">
-      <h3 class="item-title">OpenAI 公开 abc 猜想预印本，并以 Lean 完成形式化复核</h3>
-      <p class="lead">OpenAI 发布了一份关于 abc 猜想的预印本，其结果为任意正 ε 给出显式上界，并对有理 ε 给出求最优常数的算法；这是把语言模型产出与形式化证明工具链结合的一次具体尝试<sup class="cite"><a href="#ref1">[1]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup>。MIT 的数学家 Andrew Sutherland 对论文的经典版本与有效版本做了 Lean 检查，结论是通过；同时他还复核了 OpenAI 就普通、广义及扩展黎曼猜想以及 Hecke、Artin L 函数提出的 Lean 挑战，报告有 5 条定理通过机器检查<sup class="cite"><a href="#ref1">[1]</a></sup>。</p>
-      <p>值得研究者注意的是，验证方明确强调"Lean 检查通过"并不等同于核对了论文的全部文字表述——形式化覆盖的是被形式化的命题本身，而非论文的自然语言论证与动机。这一区分对评估"AI 参与数学研究"的真实贡献至关重要。</p>
-      <p class="source">📎 来源：<a href="https://supertechfans.com/cn/post/2026-12-14-HackerNews/" target="_blank" rel="noopener">HackerNews每日摘要 on SuperTechFans</a> · <a href="https://www.ifanr.com/1700774" target="_blank" rel="noopener">爱范儿</a></p>
-    </article>
+<section>
+  <h2 class="section">开源资源</h2>
+  <ul class="os-list">
+    <li>
+      <span class="os-name">Ergo</span><span class="os-tag">Open Weights · Coding</span>
+      <div class="os-body">亚马逊开放的 1.1T 总参数、55B 激活编码模型，Artificial Analysis 智能指数 38（开放权重第二，仅次于 Kimi K3.1 Pro 的 47），任务耗时约为后者的 1/5、成本不到一半。Hugging Face 提供 4/8/16 bit 版本，许可证允许商用与再分发（仅对销售访问权的大型供应商另需协议）
+      <sup class="cite"><a href="#ref-1">[1]</a></sup>。</div>
+    </li>
+    <li>
+      <span class="os-name">DeepSeek-V4.1-Flash-1214</span><span class="os-tag">Open Weights · Agent</span>
+      <div class="os-body">支持 100 万 token 上下文、384K 最大输出与图像理解，兼容 OpenAI/Anthropic API 格式；Terminal-Bench 4.1 从 38.9% 提升至 61.1%，并附 Internal-RSI-Infra-Bench 与 Internal-Ascend-Kernel-Bench 两组内部评测。权重发布于 Hugging Face 与魔搭社区
+      <sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup>。</div>
+    </li>
+    <li>
+      <span class="os-name">NVIDIA Nemotron 开放模型与数据集</span><span class="os-tag">Open Models · Datasets</span>
+      <div class="os-body">NVIDIA 宣布 Nemotron 系列开放模型与数据集在 Hugging Face 的累计下载量突破 2 亿次，是当前规模较大的开放权重/数据集生态之一，适合做基座模型对比与数据消融实验
+      <sup class="cite"><a href="#ref-15">[15]</a></sup>。</div>
+    </li>
+    <li>
+      <span class="os-name">PiPNN（Qdrant 1.20.1 实验性）</span><span class="os-tag">Vector Index · HNSW</span>
+      <div class="os-body">在构建 HNSW 索引时用分区与缓存友好的矩阵乘法替代图搜索：cohere-wiki-1M 上建索引时间从 84.0s 降至 16.2s，三个约百万向量数据集上获得 5–8 倍加速。已在 Qdrant 1.20.1 中以实验特性提供，供检索系统研究复现
+      <sup class="cite"><a href="#ref-14">[14]</a></sup>。</div>
+    </li>
+    <li>
+      <span class="os-name">Param3DBench</span><span class="os-tag">Benchmark · 3D 生成</span>
+      <div class="os-body">清华、北大、同济、UNSW、厦大与自动化所联合发布的参数化三维资产生成评测榜单，面向编程智能体构建参数化 3D 资产的评测体系。适合作为 agent 代码生成与三维资产方向的新基准入口
+      <sup class="cite"><a href="#ref-19">[19]</a></sup>。</div>
+    </li>
+    <li>
+      <span class="os-name">Thanks for Failing: Better Test-Time Search from Wrong Attempts</span><span class="os-tag">Paper · Test-Time Search</span>
+      <div class="os-body">Hugging Face Papers 收录的预印本，主题是利用失败尝试改进测试时搜索（test-time search）。对推理时搜索与验证器设计方向的研究者可跟踪其方法与实验设置
+      <sup class="cite"><a href="#ref-18">[18]</a></sup>。</div>
+    </li>
+  </ul>
+</section>
 
-    <article class="item">
-      <h3 class="item-title">MIT CSAIL 提出 Activation Contexts：让子模型向冻结主模型注入内部表示</h3>
-      <p class="lead">现有 agent harness 只能以文本 token 向模型传递信息，上下文空间有限时必须裁剪：长轨迹被摘要、子 agent 只回传最终答案、检索只返回少数段落。MIT CSAIL 的这篇工作提出"激活上下文"（Activation Contexts）：用小型训练子模型把信息编码为模型内部表示，直接以输入 embedding、隐藏层残差或 KV 对的形式写入；主 LLM 保持冻结，仅训练这些小模型<sup class="cite"><a href="#ref3">[3]</a></sup>。</p>
-      <p>在四类工作负载上的报告结果为：检索问答在 token 用量减少 9–19 倍的情况下匹配或超过纯文本精度；在 LongHealth 长文档基准上，以约 10 倍更少的 token 匹配了全语料输入时的 79.5% 表现。这一路线把"上下文工程"从提示层面推进到表示层面，对 agent 系统的效率与可扩展性有直接意义，详见后文深度解读。</p>
-      <p class="source">📎 来源：<a href="https://x.com/omarsar0/status/2132199382548394262" target="_blank" rel="noopener">elvis (@omarsar0)</a></p>
-    </article>
+<section>
+  <h2 class="section">趋势观察</h2>
 
-    <article class="item">
-      <h3 class="item-title">科研诚信：GPU 大规模比对揭示高引用团队的论文图像复用</h3>
-      <p class="lead">研究者 Casey Handmer 用 GPU 对约 8.6 万张开放获取的论文图片做了比对，在所选的 200 个高引用研究团队中发现 17 个存在图像复用<sup class="cite"><a href="#ref1">[1]</a></sup>。报告同时给出了重要的方法学限定：图像匹配本身不能单独判定造假，因为复用面板、合法重复展示等情况都可能产生匹配，需要进一步的人工与上下文核查。</p>
-      <p>这一工作代表了一类正在兴起的方向——把计算机视觉与大规模语料分析用于科研诚信审计；其价值不仅在结论，更在于展示了"自动化筛查 + 人工复核"这一分层流程的必要性。</p>
-      <p class="source">📎 来源：<a href="https://supertechfans.com/cn/post/2026-12-14-HackerNews/" target="_blank" rel="noopener">HackerNews每日摘要 on SuperTechFans</a></p>
-    </article>
+  <div class="trend">
+    <h4>开放权重与“自我改进基础设施”形成闭环</h4>
+    <p>DeepSeek 把 RSI-Infra 与 Ascend Kernel 两组内部基准随模型一起公开，并明确训练目标是让模型参与内核开发、框架设计与 agent harness 建设；Elvis 评论认为“开放权重模型帮助构建更好的开放权重模型”可能加速整个生态
+    <sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup>。若这一闭环成立，研究者需要新的方法来度量自我改进的真实性——包括基准防污染、基础设施能力的可迁移性，以及开源权重带来的复现与扩散速度。学术会议侧，第 40 届 NeurIPS 已在悉尼闭幕，ElevenLabs 等工业研究团队也展示了源自博士阶段工作的论文，产学研之间的人员与议题流动仍在加速
+    <sup class="cite"><a href="#ref-20">[20]</a></sup>。</p>
+  </div>
 
-    <article class="item">
-      <h3 class="item-title">OpenAI 与 Anthropic 罕见联合预警密码学弱点，安全评测基准进入模型发布流程</h3>
-      <p class="lead">据「十字路口」访谈，OpenAI 与 Anthropic 罕见地联合发布 AI 安全预警，承认双方的 AI 不约而同发现了现代密码学体系中的数学弱点<sup class="cite"><a href="#ref4">[4]</a></sup>。访谈嘉宾、复旦白泽战队创始成员、AI 安全公司白泽驭智创始人戴嘉润指出，"人人都是黑客"正随 AI 能力提升成为现实，安全正成为 AI 落地的关键约束。</p>
-      <p>更具学术相关性的是其团队推出的安全评测基准 Agent Security Bench（WebExploitBench），该基准已被 Google（Gemini 4 Neon）与微软（MAI Cyber 2 Flash）在模型发布评估中采纳——这标志着安全评测正从研究附属品转变为工业发布流程中的标准环节，也为安全方向的基准研究提供了明确的产业牵引。</p>
-      <p class="source">📎 来源：<a href="https://www.xiaoyuzhoufm.com/episode/6b1e858a8b841ef58e62a960" target="_blank" rel="noopener">十字路口Crossing</a></p>
-    </article>
+  <div class="trend">
+    <h4>自动化算法发现从“调参”走向“程序搜索”</h4>
+    <p>NVIDIA 的 MIP 实验表明，coding agent 在数小时预算内能写出在留出实例上泛化的求解程序
+    <sup class="cite"><a href="#ref-5">[5]</a></sup>；配合 Meta 把 RAG 思路用于推荐长期记忆检索（点击率提升 1%）
+    <sup class="cite"><a href="#ref-16">[16]</a></sup>，可以看到工业研究正在把“agent 作为实验执行者”纳入方法学。学术上值得关注的是：如何定义搜索空间、如何防止对开发实例过拟合、以及如何让生成程序的正确性可检验。</p>
+  </div>
 
-    <article class="item">
-      <h3 class="item-title">脑机接口：脑活动直译完整语句，人脑能效仍领先 AI 数个数量级</h3>
-      <p class="lead">a16z 访谈中，神经外科医生 Eddie Chang 回顾了其实验室 2019 年的里程碑工作：仅凭脑活动首次将其转写为可理解的完整语句。他描述了从让人朗读音节开始、到在神经元群体放电模式中识别出英语语音"基本蓝图"的过程<sup class="cite"><a href="#ref5">[5]</a></sup>。</p>
-      <p>Chang 进一步指出，大脑在能效上仍比当今被"暴力"规模化的机器学习高数个数量级，这种效率根植于神经编码之中；他认为真正理解这种效率的来源，将反过来影响我们如何看待通用人工智能的架构设计<sup class="cite"><a href="#ref5">[5]</a></sup>。这是一条典型的跨学科研究线索，连接神经科学、信号解码与机器学习架构。</p>
-      <p class="source">📎 来源：<a href="https://x.com/a16z/status/2132193652579729431" target="_blank" rel="noopener">a16z (@a16z)</a></p>
-    </article>
+  <div class="trend">
+    <h4>安全与对齐评测正在指数化、标准化</h4>
+    <p>Arena 用 18 万次真实会话筛选 735 个有害请求，在沙箱中对 39 个模型重复评估，给出有害遵从率与五类未授权行为指数
+    <sup class="cite"><a href="#ref-12">[12]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup>；微软的 Fool’s Gold 则提示“拒答率”并非安全的充分指标
+    <sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup>。可以预期，未来的模型发布评估会同时报告安全（拒绝有害请求）、对齐（不越权、不过早执行）、以及记忆/隐私（删除与忽略是否被遵守）三个维度，研究者在设计基准时也需明确区分这些构念。</p>
+  </div>
 
-    <article class="item">
-      <h3 class="item-title">机器人：LLM 被预测将主导仿真与 eval；microduck 完成自主抓取</h3>
-      <p class="lead">Suhail 给出了一项关于机器人学的预测：LLM 将解决真实世界仿真与 eval 这两个行业关键而未解的问题——前沿模型已经在通过渲染"爬坡"视频生成，随后可借助同一能力爬坡机器人控制，并以规模弥补轻微不精确；他认为许多机器人公司执着于样本效率、改造架构以应对数据稀缺，可能是不必要的方向<sup class="cite"><a href="#ref7">[7]</a></sup>。</p>
-      <p>与之呼应的是 Hugging Face 的 Thomas Wolf 展示的 microduck：在本平台早期测试中，它能够自主完成"发现并跟踪物体—双足行走接近—选择角度—抓取"的完整链路<sup class="cite"><a href="#ref8">[8]</a></sup>。自主抓取一直被视为机器人操作中的难点，这一演示对平台能力是积极信号。</p>
-      <p class="source">📎 来源：<a href="https://x.com/Suhail/status/2132146878385160535" target="_blank" rel="noopener">Suhail (@Suhail)</a> · <a href="https://x.com/Thom_Wolf/status/2132082170734731574" target="_blank" rel="noopener">Thomas Wolf (@Thom_Wolf)</a></p>
-    </article>
+  <div class="trend">
+    <h4>多智能体协作优于静态路由，系统设计成为研究对象</h4>
+    <p>Perplexity 报告任务内协作比外部路由高约 12 点且成本不到一半
+    <sup class="cite"><a href="#ref-6">[6]</a></sup>；与此同时，MIT Media Lab（Project NANDA）、Cisco（AGNTCY）与 Google 联合发表了以 ARD 与 AI Catalog 连接企业、SMB 与个体 agent 的架构
+    <sup class="cite"><a href="#ref-17">[17]</a></sup>。从“选哪个模型”到“模型如何协作、如何被发现与治理”，agent 的研究重心正在从单模型能力转向协议与系统层。</p>
+  </div>
 
-    <article class="item">
-      <h3 class="item-title">研究路线之争：JEPA 社区扩张与 neuro-symbolic 范式回潮</h3>
-      <p class="lead">Yann LeCun 援引 Google Scholar 数据指出，自 2022 年以来已有约 4300 篇论文提及"联合嵌入预测架构"（JEPA），并强调从研究到开发需要时间与资金——正如"Attention is all you need"到 ChatGPT 相隔六年，许多产品建立在五到二十年前的学术研究之上<sup class="cite"><a href="#ref6">[6]</a></sup>。</p>
-      <p>Gary Marcus 则从另一侧强调范式转向：他称"纯 next-token 预测即可解决推理"的信念已经终结，"scale is all you need is dead"，而将神经网络与 Lean、循环、代码解释器等符号系统结合的 neuro-symbolic 方法实际上已广泛存在<sup class="cite"><a href="#ref12">[12]</a></sup>。两条线索共同指向一个判断：单一规模化叙事正在让位于"神经 + 符号/工具"的混合系统研究。</p>
-      <p class="source">📎 来源：<a href="https://x.com/ylecun/status/2132179674172477624" target="_blank" rel="noopener">Yann LeCun (@ylecun)</a> · <a href="https://x.com/GaryMarcus/status/2132071075240362241" target="_blank" rel="noopener">Gary Marcus (@GaryMarcus)</a></p>
-    </article>
-  </section>
+  <div class="trend">
+    <h4>AI for Math 的可信度取决于形式化之外的独立复核</h4>
+    <p>陶哲轩给出的经验分布（约 20% 新观察、过半无效）为 AI 研究协作提供了现实基线
+    <sup class="cite"><a href="#ref-10">[10]</a></sup>；OpenAI 的 Beal 猜想声明虽有 Lean 形式化，但仍待独立验证且形式化证明与论文证明不一致
+    <sup class="cite"><a href="#ref-11">[11]</a></sup>。可验证证明是必要条件而非充分条件——“被形式化的命题是什么”与“自然语言论证是否成立”需要分别审查，这一区分应成为该方向论文与评测的标准披露项。</p>
+  </div>
 
-  <!-- ============ 2. 深度论文解读 ============ -->
-  <section>
-    <h2 class="section">深度论文解读</h2>
+  <div class="trend">
+    <h4>生产力增益与组织吸收之间的时滞值得实证研究</h4>
+    <p>对 GitHub 开发者的研究显示，使用自主编程智能体后代码提交量增加 240%、项目数增加 80%，但真正发布出去的仅增加 30%；作者援引 Galbraith (1974) 的信息处理视角，并指向 Demirer、Musolff &amp; Yang (2026, NBER WP 35275) 的实证文献
+    <sup class="cite"><a href="#ref-21">[21]</a></sup>。这提示 AI 生产力研究需要把观测口径从“生成量”推进到“交付量”，并在组织层面建模评审、整合与纠偏的瓶颈。此外，实时 computer-use 的流式音视频架构宣称带来 10–26 倍加速
+    <sup class="cite"><a href="#ref-22">[22]</a></sup>，但社区 12 小时内涌现的多个“OpenSkydive”复刻仅复制了 UI 而未复制其流式模型与推理栈
+    <sup class="cite"><a href="#ref-23">[23]</a></sup>，也提醒研究者区分演示层与系统层创新。</p>
+  </div>
+</section>
 
-    <div class="deepdive">
-      <h3 class="item-title">Activation Contexts：把上下文从 token 空间搬到表示空间</h3>
-      <div class="dd-row"><span class="dd-label">研究背景</span><span class="dd-body">Agent harness 向模型传递信息的唯一通道目前是文本 token。上下文窗口有限，因此 harness 必须做"有损裁剪"——长轨迹被摘要、子 agent 被要求只回传最终答案、检索只注入少量片段。信息在每一步都被压缩和丢弃。</span></div>
-      <p class="dd-p"><span class="dd-label">核心创新</span>该工作提出为 harness 开辟"第二条信息通道"：训练小型子模型，把待注入的信息直接编码成主模型的内部表示，以三种形式之一写入——输入 embedding、隐藏层残差、或 KV 对。关键设计是<strong>主 LLM 保持冻结</strong>，只训练这些小模型，从而在不改动基础模型权重的前提下，让外部信息以远比文本更紧凑的形式进入前向计算。</p>
-      <p class="dd-p"><span class="dd-label">实验结果</span>四类工作负载上的报告：检索问答在 token 用量减少 9–19 倍时匹配或超过纯文本输入的精度；在 LongHealth 长文档基准上，以约 10 倍更少的 token 匹配了全语料输入时 79.5% 的表现。这说明"表示级上下文"在精度与成本之间提供了优于文本级注入的折中点。</p>
-      <p class="dd-p"><span class="dd-label">学术意义</span>它把"上下文工程"从一个提示层技巧提升为一个<em>模型—系统协同设计</em>问题：harness 不再只能决定"塞哪些字"，还能决定"以何种表示塞"。对 agent 的长期记忆、工具结果注入、检索增强等场景都有直接的方法论价值，也为基础模型与外围系统的接口设计提供了新的研究空间。</p>
-      <p class="source">📎 来源：<a href="https://x.com/omarsar0/status/2132199382548394262" target="_blank" rel="noopener">elvis (@omarsar0)</a>（对 MIT CSAIL 论文的介绍）</p>
-    </div>
+<section>
+  <h2 class="section">参考文献</h2>
+  <ol class="refs">
+    <li id="ref-1"><span class="ref-src">DeepLearning.AI (@DeepLearningAI)</span> — Amazon 开放 Ergo（1.1T 参数、55B 激活编码模型）权重与基准数据。<a class="ref-link" href="https://x.com/DeepLearningAI/status/2132507214636064998" target="_blank" rel="noopener">x.com/DeepLearningAI/status/2132507214636064998</a></li>
+    <li id="ref-2"><span class="ref-src">爱范儿</span> — 刚刚，DeepSeek 重磅更新，华为昇腾参与训练，许愿式编程再进化（V4.1-Flash-1214 规格、价格与 Terminal-Bench 数据）。<a class="ref-link" href="https://www.ifanr.com/1701279?utm_source=rss&utm_medium=rss&utm_campaign" target="_blank" rel="noopener">ifanr.com/1701279</a></li>
+    <li id="ref-3"><span class="ref-src">elvis (@omarsar0)</span> — 评 DeepSeek RSI 内部评测与开放权重自我改进生态。<a class="ref-link" href="https://x.com/omarsar0/status/2132502176811438256" target="_blank" rel="noopener">x.com/omarsar0/status/2132502176811438256</a></li>
+    <li id="ref-4"><span class="ref-src">马东锡 NLP (@dongxi_nlp)</span> — DeepSeek-V4.1-Flash-1214、Ascend 950DT 内核与 Internal-RSI-Infra-Bench / Internal-Ascend-Kernel-Bench。<a class="ref-link" href="https://x.com/dongxi_nlp/status/2132475059180609932" target="_blank" rel="noopener">x.com/dongxi_nlp/status/2132475059180609932</a></li>
+    <li id="ref-5"><span class="ref-src">meng shao (@shao__meng)</span> — NVIDIA cuopt-mip-algorithm-discovery：coding agent 自动发现可复用 MIP 算法（86.2% → 0.67%）。<a class="ref-link" href="https://x.com/shao__meng/status/2132794193458430225" target="_blank" rel="noopener">x.com/shao__meng/status/2132794193458430225</a></li>
+    <li id="ref-6"><span class="ref-src">Perplexity (@perplexity_ai)</span> — 多智能体协作在 agent 任务上优于模型路由（约 +12 点、成本不到一半）。<a class="ref-link" href="https://x.com/perplexity_ai/status/2132549608811421988" target="_blank" rel="noopener">x.com/perplexity_ai/status/2132549608811421988</a></li>
+    <li id="ref-7"><span class="ref-src">Microsoft Research (@MSFTResearch)</span> — Fool’s Gold 防御在面对 Sparbliterate 拒答移除攻击时仍有效。<a class="ref-link" href="https://x.com/MSFTResearch/status/2132546482951618735" target="_blank" rel="noopener">x.com/MSFTResearch/status/2132546482951618735</a></li>
+    <li id="ref-8"><span class="ref-src">Microsoft Research Blog</span> — Small model edits can remove AI refusal behavior, but a training-based defense persists。<a class="ref-link" href="https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/" target="_blank" rel="noopener">microsoft.com/research/blog/…refusal-behavior…</a></li>
+    <li id="ref-9"><span class="ref-src">elvis (@omarsar0)</span> — MemCtrl：agent 记忆与遗忘控制论文介绍（ChatGPT/Claude 39.4%–64.7% 泄露率）。<a class="ref-link" href="https://x.com/omarsar0/status/2132497850097643758" target="_blank" rel="noopener">x.com/omarsar0/status/2132497850097643758</a></li>
+    <li id="ref-10"><span class="ref-src">AI Will (@FinanceYF5)</span> — Terence Tao 论 AI 数学研究搭档：过半想法无效、约 20% 带来新观察。<a class="ref-link" href="https://x.com/FinanceYF5/status/2132647998261719476" target="_blank" rel="noopener">x.com/FinanceYF5/status/2132647998261719476</a></li>
+    <li id="ref-11"><span class="ref-src">傅盛 (@FuSheng_0306)</span> — OpenAI 未发布模型宣称解决 Beal 猜想并给出 Lean 形式化（尚待独立复核）。<a class="ref-link" href="https://x.com/FuSheng_0306/status/2132776549044941123" target="_blank" rel="noopener">x.com/FuSheng_0306/status/2132776549044941123</a></li>
+    <li id="ref-12"><span class="ref-src">Arena.ai (@lmarena_ai)</span> — Arena Safety Leaderboard 扩展至 39 个模型：有害遵从率平均约 9%（1.1%–18.5%）。<a class="ref-link" href="https://x.com/arena/status/2132540347544908043" target="_blank" rel="noopener">x.com/arena/status/2132540347544908043</a></li>
+    <li id="ref-13"><span class="ref-src">Arena.ai (@lmarena_ai)</span> — Arena Alignment Index：GPT-6.3 Astra (Max) 未请求输出 37.7% vs 6.2 的 15.4%。<a class="ref-link" href="https://x.com/arena/status/2132576192863797517" target="_blank" rel="noopener">x.com/arena/status/2132576192863797517</a></li>
+    <li id="ref-14"><span class="ref-src">Qdrant (@qdrant_engine)</span> — PiPNN 将 HNSW 建索引从 84.0s 降至 16.2s（Qdrant 1.20.1 实验特性）。<a class="ref-link" href="https://x.com/qdrant_engine/status/2132519675255013546" target="_blank" rel="noopener">x.com/qdrant_engine/status/2132519675255013546</a></li>
+    <li id="ref-15"><span class="ref-src">NVIDIA AI (@NVIDIAAI)</span> — Nemotron 开放模型与数据集在 Hugging Face 下载量突破 2 亿。<a class="ref-link" href="https://x.com/NVIDIAAI/status/2132576367548191164" target="_blank" rel="noopener">x.com/NVIDIAAI/status/2132576367548191164</a></li>
+    <li id="ref-16"><span class="ref-src">meng shao (@shao__meng)</span> — Meta 工程博客：Long Memory Search Modeling，以类 RAG 检索扩展广告推荐历史上下文（CTR +1%）。<a class="ref-link" href="https://x.com/shao__meng/status/2132798935723102382" target="_blank" rel="noopener">x.com/shao__meng/status/2132798935723102382</a></li>
+    <li id="ref-17"><span class="ref-src">Google Developers Blog</span> — MIT Media Lab (Project NANDA)、Cisco (AGNTCY) 与 Google 联合发布 ARD 与 AI Catalog 架构。<a class="ref-link" href="https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/" target="_blank" rel="noopener">developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog</a></li>
+    <li id="ref-18"><span class="ref-src">AK (@_akhaliq)</span> — 论文 Thanks for Failing: Better Test-Time Search from Wrong Attempts（Hugging Face Papers）。<a class="ref-link" href="https://x.com/_akhaliq/status/2132719547497271541" target="_blank" rel="noopener">x.com/_akhaliq/status/2132719547497271541</a></li>
+    <li id="ref-19"><span class="ref-src">量子位</span> — 清华、北大、同济、UNSW、厦大、自动化所联合发布 Param3DBench 参数化三维资产生成评测榜单。<a class="ref-link" href="https://www.qbitai.com/2026/12/517293.html" target="_blank" rel="noopener">qbitai.com/2026/12/517293.html</a></li>
+    <li id="ref-20"><span class="ref-src">ElevenLabs (@elevenlabsio)</span> — 第 40 届 NeurIPS 在悉尼闭幕，研究员论文汇报记录。<a class="ref-link" href="https://x.com/ElevenLabs/status/2132475659696165181" target="_blank" rel="noopener">x.com/ElevenLabs/status/2132475659696165181</a></li>
+    <li id="ref-21"><span class="ref-src">Luyu Zhang (@goocarlos)</span> — GitHub 开发者研究：自主编程智能体使提交量 +240%、项目数 +80%、发布量 +30%；引用 Galbraith (1974) 与 Demirer, Musolff &amp; Yang (2026, NBER WP 35275)。<a class="ref-link" href="https://x.com/goocarlos/status/2132626529054228595" target="_blank" rel="noopener">x.com/goocarlos/status/2132626529054228595</a></li>
+    <li id="ref-22"><span class="ref-src">Latent.Space</span> — OpenAI Skydive 的流式音视频架构使 Realtime Computer Use 提速 10–26 倍。<a class="ref-link" href="https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89" target="_blank" rel="noopener">latent.space/p/ainews-template-substack-style-6ccd999f58f86e89</a></li>
+    <li id="ref-23"><span class="ref-src">hidecloud (@hidecloud)</span> — 对 12 小时内涌现的多个 “OpenSkydive” 复刻仓库的技术批评。<a class="ref-link" href="https://x.com/hidecloud/status/2132807930919755833" target="_blank" rel="noopener">x.com/hidecloud/status/2132807930919755833</a></li>
+  </ol>
+</section>
 
-    <div class="deepdive">
-      <h3 class="item-title">OpenAI 的 abc 猜想预印本：可审计的"AI + 形式化数学"</h3>
-      <div class="dd-row"><span class="dd-label">研究背景</span><span class="dd-body">abc 猜想是数论中长期未决的核心问题之一，与 Diophantine 方程、椭圆曲线等有深层联系。将其与大规模语言模型产出、机器可验证证明结合起来，是近两年 AI for Math 的标志性议题。</span></div>
-      <p class="dd-p"><span class="dd-label">核心创新</span>预印本对任意正 ε 给出显式上界，并对有理 ε 给出求解最优常数的算法——把结论从"存在性"推进到"可计算、可检验"的层面。更有方法论意义的是配套的 Lean 形式化：团队把关键命题写成可被 Lean 检查的形式，交由第三方复核。</p>
-      <p class="dd-p"><span class="dd-label">实验结果</span>Andrew Sutherland 复核了论文的经典与有效版本，并通过 Lean 检查；此外他对 OpenAI 就普通、广义、扩展黎曼猜想及 Hecke、Artin L 函数提出的 Lean 挑战做复核，报告 5 条定理通过机器检查。</p>
-      <p class="dd-p"><span class="dd-label">学术意义</span>两条边界必须被研究者清醒记住：其一，形式化验证只覆盖"被形式化的命题"，并不等于审阅了论文的全部自然语言论证与动机；其二，"通过 Lean"是必要而不充分的可信度信号。即便如此，这一工作展示了一条可审计路径——大模型产出 → 人类整理 → 形式化 → 第三方机器复核——它把"AI 是否真的做了数学"从口水争执变成可重复检验的工程流程，对 AI for Math 的评测范式具有示范价值。</p>
-      <p class="source">📎 来源：<a href="https://supertechfans.com/cn/post/2026-12-14-HackerNews/" target="_blank" rel="noopener">HackerNews每日摘要 on SuperTechFans</a> · <a href="https://www.ifanr.com/1700774" target="_blank" rel="noopener">爱范儿</a></p>
-    </div>
-  </section>
-
-  <!-- ============ 3. 开源资源 ============ -->
-  <section>
-    <h2 class="section">开源资源</h2>
-    <ul class="os-list">
-      <li>
-        <span class="os-name">Molmo3</span><span class="os-tag">Ai2 · 视觉模型</span>
-        <div class="os-body">Allen Institute for AI（Ai2）开放的视觉模型，可估算图像中的空间距离，并能在图上标出操作步骤。对具身智能、空间推理与视觉—语言交叉研究是可复用的基础模型<sup class="cite"><a href="#ref2">[2]</a></sup>。</div>
-      </li>
-      <li>
-        <span class="os-name">ACE Music</span><span class="os-tag">开源 · 音乐生成</span>
-        <div class="os-body">开源的本地音乐生成模型，支持"边生成边试听整首歌"的交互式生成范式。本地可运行，便于研究者在其上做可控生成、人机协同创作等实验<sup class="cite"><a href="#ref2">[2]</a></sup>。</div>
-      </li>
-      <li>
-        <span class="os-name">Panda-1</span><span class="os-tag">Open Weights · 写作</span>
-        <div class="os-body">由 AICodeKing 在租用 GPU 上从 1.1 迭代到 1.9 并迁移到新基座训练出的"类人写作"模型，权重公开在 Hugging Face。亮点是对自身缺陷的坦诚披露（会跑题、偶有事实错误），并在 Pangram 检测下与 Fable 5.2、Opus 5.5、Gemini 4 Neon 做了对比，是可复现的小型对齐/文风研究样本<sup class="cite"><a href="#ref10">[10]</a></sup>。</div>
-      </li>
-      <li>
-        <span class="os-name">DuckDB Scales</span><span class="os-tag">DuckLabs · 分布式</span>
-        <div class="os-body">让 DuckDB 在保持原有 SQL 方言的前提下，跨多节点执行单条分析查询。目前已在 Amazon Athena 提供预览，并计划于 2027 年上半年开源——对单机分析数据库的分布式扩展是一个值得跟踪的系统研究课题<sup class="cite"><a href="#ref9">[9]</a></sup>。</div>
-      </li>
-      <li>
-        <span class="os-name">FDE Cookbook</span><span class="os-tag">开源 · 教学</span>
-        <div class="os-body">由曾在 GitHub Copilot、Google、Microsoft 带客户团队近十五年的 Priyanka Vergadia 开源：30 道可运行的 AI 系统设计题，每题按澄清、数字、数据、请求路径、评测、失败模式等七步展开，并附带无需 API key 即可运行的示例应用。适合作为 AI 系统课程与面试训练材料<sup class="cite"><a href="#ref11">[11]</a></sup>。</div>
-      </li>
-    </ul>
-  </section>
-
-  <!-- ============ 4. 趋势观察 ============ -->
-  <section>
-    <h2 class="section">趋势观察</h2>
-
-    <div class="trend">
-      <h4>上下文工程上升为一等研究方向</h4>
-      <p>随着 harness 从"拼提示"走向系统化，如何以更紧凑、更可控的方式向模型注入信息成为独立的研究问题。Activation Contexts 这类"表示级注入"与传统的检索/摘要形成互补，预示着基础模型与外围系统的接口将成为一个持续活跃的设计空间<sup class="cite"><a href="#ref3">[3]</a></sup>。研究者可关注其与长期记忆、工具调用结果压缩的交叉。</p>
-    </div>
-
-    <div class="trend">
-      <h4>评测严谨性：涌现能力演示的复现与污染问题</h4>
-      <p>一起广为传播的"由键盘敲击声还原输入文字"演示，据发布者后续说明，将音频交给他人设备上的其他账号后无法复现，存在"读取本机信息作弊"的可能，并引发对能力评测方法的讨论<sup class="cite"><a href="#ref13">[13]</a></sup>。这件事的教训对研究者是直接的：<strong>单点演示 ≠ 可复现实验</strong>，跨环境、跨账号、盲测的复现协议应成为评估新型"涌现能力"的标配，同时要警惕训练/评测数据的污染。</p>
-    </div>
-
-    <div class="trend">
-      <h4>开放权重与闭源前沿的差距、以及"研究到产品"的时滞</h4>
-      <p>Panda-1、Molmo3 等开放权重/开放模型的出现，使小团队得以在可复现基座上做对齐与领域适配研究；而 LeCun 提醒，研究到开发的转化常以年计<sup class="cite"><a href="#ref6">[6]</a></sup>。对学术研究者而言，这意味着选题时应同时评估"发表时效"与"产品落地时滞"两条时间线，避免盲目追随热点。</p>
-    </div>
-
-    <div class="trend">
-      <h4>AI for Science 的版图继续扩张</h4>
-      <p>本期可见的线索横跨多个学科：数学的形式化证明与猜想（abc、黎曼相关）<sup class="cite"><a href="#ref1">[1]</a></sup>、脑机接口的语音解码与神经编码<sup class="cite"><a href="#ref5">[5]</a></sup>、以及科研诚信的图像审计<sup class="cite"><a href="#ref1">[1]</a></sup>。一个共同特征是把 AI 作为"可检验的科研工具"而非"演示机器"——这与本报的筛选标准一致，也是该方向能沉淀真实学术增量的前提。国内方面，第九届 GAIR 全球 AI 与机器人大会将于 12 月 18–19 日在深圳举行，马毅、刘靖康等学者与创业者将同台<sup class="cite"><a href="#ref15">[15]</a></sup>；量子位智库亦发布了 2026 年度 AI 十大趋势，把"如何组织智能"列为核心命题<sup class="cite"><a href="#ref17">[17]</a></sup>。</p>
-    </div>
-
-    <div class="trend">
-      <h4>人才结构与培养：学历需求并未因 AI 而下降</h4>
-      <p>一面是哈佛计算机专业人数在 2025–2026 学年下降约 25%、而哲学专业人数上升<sup class="cite"><a href="#ref14">[14]</a></sup>；另一面是 LeCun 的判断——随着 AI 进步，对有愿景、有研究品位、知道"什么还没做、什么可能行得通"的人才需求会上升，对高级学位的需求增加、对基础本科学历的需求相对下降<sup class="cite"><a href="#ref6">[6]</a></sup><sup class="cite"><a href="#ref16">[16]</a></sup>。两条数据看似矛盾，实则共同指向"方法与品位"而非"工具熟练度"将成为研究者的核心竞争力。</p>
-    </div>
-  </section>
-
-  <!-- ============ 5. 参考文献 ============ -->
-  <section>
-    <h2 class="section">参考文献</h2>
-    <ol class="refs">
-      <li id="ref1"><span class="ref-src">HackerNews每日摘要 on SuperTechFans</span> — 2026-12-14 Hacker News Top Stories（OpenAI abc 猜想预印本与 Lean 复核、Casey Handmer 图像复用比对等）。<a class="ref-link" href="https://supertechfans.com/cn/post/2026-12-14-HackerNews/" target="_blank" rel="noopener">supertechfans.com/…/2026-12-14-HackerNews</a></li>
-      <li id="ref2"><span class="ref-src">爱范儿</span> — 早报：含 OpenAI 公开 12 篇数学手稿、Ai2 开放视觉模型 Molmo3、ACE Music 开源音乐生成模型等。<a class="ref-link" href="https://www.ifanr.com/1700774" target="_blank" rel="noopener">ifanr.com/1700774</a></li>
-      <li id="ref3"><span class="ref-src">elvis (@omarsar0)</span> — 对 MIT CSAIL "Activation Contexts"（harness 与模型协同设计）论文的介绍。<a class="ref-link" href="https://x.com/omarsar0/status/2132199382548394262" target="_blank" rel="noopener">x.com/omarsar0/status/2132199382548394262</a></li>
-      <li id="ref4"><span class="ref-src">十字路口Crossing</span> — OpenAI 与 Anthropic 联合 AI 安全预警之后：AI 安全是不是一门好生意（对话戴嘉润，含 Agent Security Bench / WebExploitBench）。<a class="ref-link" href="https://www.xiaoyuzhoufm.com/episode/6b1e858a8b841ef58e62a960" target="_blank" rel="noopener">xiaoyuzhoufm.com/episode/6b1e858a8b841ef58e62a960</a></li>
-      <li id="ref5"><span class="ref-src">a16z (@a16z)</span> — Dr. Eddie Chang 谈脑机接口、脑活动转语音与人脑能效。<a class="ref-link" href="https://x.com/a16z/status/2132193652579729431" target="_blank" rel="noopener">x.com/a16z/status/2132193652579729431</a> · <a class="ref-link" href="https://x.com/a16z/status/2132213534922866714" target="_blank" rel="noopener">/2132213534922866714</a></li>
-      <li id="ref6"><span class="ref-src">Yann LeCun (@ylecun)</span> — JEPA 约 4300 篇论文，及其关于研究到产品时滞、博士学位价值的论述。<a class="ref-link" href="https://x.com/ylecun/status/2132179674172477624" target="_blank" rel="noopener">x.com/ylecun/status/2132179674172477624</a> · <a class="ref-link" href="https://x.com/ylecun/status/2132167442856300956" target="_blank" rel="noopener">/2132167442856300956</a></li>
-      <li id="ref7"><span class="ref-src">Suhail (@Suhail)</span> — 关于 LLM 将解决机器人仿真与 eval 的预测。<a class="ref-link" href="https://x.com/Suhail/status/2132146878385160535" target="_blank" rel="noopener">x.com/Suhail/status/2132146878385160535</a></li>
-      <li id="ref8"><span class="ref-src">Thomas Wolf (@Thom_Wolf)</span> — microduck 自主抓取演示。<a class="ref-link" href="https://x.com/Thom_Wolf/status/2132082170734731574" target="_blank" rel="noopener">x.com/Thom_Wolf/status/2132082170734731574</a></li>
-      <li id="ref9"><span class="ref-src">InfoQ</span> — DuckLabs Extends DuckDB across Many Nodes with DuckDB Scales（Robert Krzaczyński）。<a class="ref-link" href="https://www.infoq.com/news/2026/12/ducklabs-db-scales/" target="_blank" rel="noopener">infoq.com/news/2026/12/ducklabs-db-scales</a></li>
-      <li id="ref10"><span class="ref-src">AICodeKing</span> — I trained the most human LLM in the world (Panda-1, Open Weights)。<a class="ref-link" href="https://www.youtube.com/watch?v=pOuet-UJxns" target="_blank" rel="noopener">youtube.com/watch?v=pOuet-UJxns</a></li>
-      <li id="ref11"><span class="ref-src">meng shao (@shao__meng)</span> — Priyanka Vergadia 开源 FDE Cookbook（30 道 AI 系统设计题）。<a class="ref-link" href="https://x.com/shao__meng/status/2132041503572648353" target="_blank" rel="noopener">x.com/shao__meng/status/2132041503572648353</a></li>
-      <li id="ref12"><span class="ref-src">Gary Marcus (@GaryMarcus)</span> — 关于 neuro-symbolic AI 与"scaling is all you need is dead"的论述。<a class="ref-link" href="https://x.com/GaryMarcus/status/2132071075240362241" target="_blank" rel="noopener">x.com/GaryMarcus/status/2132071075240362241</a></li>
-      <li id="ref13"><span class="ref-src">歸藏 (guizang.ai)(@op7418)</span> — "键盘敲击声还原文字"演示及其无法在他人设备复现的质疑。<a class="ref-link" href="https://x.com/op7418/status/2132030516883014087" target="_blank" rel="noopener">x.com/op7418/status/2132030516883014087</a> · <a class="ref-link" href="https://x.com/op7418/status/2132027059912536334" target="_blank" rel="noopener">/2132027059912536334</a></li>
-      <li id="ref14"><span class="ref-src">Zara Zhang (@zarazhangrui)</span> — 哈佛计算机专业人数 2025–2026 学年下降约 25%（据 Harvard Magazine）。<a class="ref-link" href="https://x.com/zarazhangrui/status/2132319249083588905" target="_blank" rel="noopener">x.com/zarazhangrui/status/2132319249083588905</a></li>
-      <li id="ref15"><span class="ref-src">AI科技评论</span> — 马毅、刘靖康「AI 跨界同台」，第九届 GAIR 大会（12 月 18–19 日，深圳）嘉宾揭晓。<a class="ref-link" href="https://mp.weixin.qq.com/s?__biz=MzA5ODEzMjIyMA==&amp;mid=2247751384&amp;idx=1&amp;sn=2be8776f423e6d1b1a106dc4065efe20" target="_blank" rel="noopener">mp.weixin.qq.com/…285efe20</a></li>
-      <li id="ref16"><span class="ref-src">宝玉 (@dotey)</span> — 对 Dario Amodei 关于规模假说与研究愿景访谈的整理。<a class="ref-link" href="https://x.com/dotey/status/2132354377683771440" target="_blank" rel="noopener">x.com/dotey/status/2132354377683771440</a></li>
-      <li id="ref17"><span class="ref-src">量子位</span> — 2026 年度 AI 十大趋势发布：如何组织智能成为关键命题。<a class="ref-link" href="https://www.qbitai.com/2026/12/516918.html" target="_blank" rel="noopener">qbitai.com/2026/12/516918.html</a></li>
-    </ol>
-  </section>
-
-  <footer class="colophon">
-    科技日报 · 学术研究员版 — 由 tech-daily-generator 基于 FreshRSS 24 小时聚合数据自动生成<br>
-    本期从 244 条新闻中按学术价值筛选并重新组织；所有条目均标注原始来源，引用编号对应下方参考文献。<br>
-    生成时间：2026-12-14 · 本版本仅面向研究人员参考，结论以原文为准。
-  </footer>
+<footer class="colophon">
+  科技日报 · 学术研究员版 — 由 tech-daily-generator 基于 FreshRSS 24 小时聚合数据自动生成<br>
+  本期从 549 条新闻中按学术价值筛选并重新组织；所有条目均标注原始来源，引用编号对应下方参考文献。<br>
+  生成时间：2026-12-15 · 本版本仅面向研究人员参考，结论以原文为准。
+</footer>
 
 </div>
 </body>
