@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发者实践版 · 科技日报 · 2026-12-16</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2230;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-2: #7ee787;
+    --warn: #ffa657;
+    --keyword: #ff7b72;
+    --string: #a5d6ff;
+    --comment: #6e7681;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'Courier New', monospace;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  header {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #161b22 0%, #1b2433 100%);
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--warn));
+  }
+  header h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    color: #f0f6fc;
+    letter-spacing: 0.5px;
+  }
+  header h1 .tag {
+    color: var(--accent-2);
+    font-size: 14px;
+    border: 1px solid var(--accent-2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  header .meta {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  header .meta span { color: var(--accent); }
+  .prompt-line { color: var(--comment); font-size: 13px; margin-top: 14px; }
+  .prompt-line .caret { color: var(--accent-2); }
+
+  section { margin-bottom: 44px; }
+  .sec-title {
+    font-size: 20px;
+    color: #f0f6fc;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title .num {
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .sec-title .hint { font-size: 12px; color: var(--muted); font-weight: normal; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #f0f6fc;
+    line-height: 1.5;
+  }
+  .card h3 .rank {
+    display: inline-block;
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: var(--accent);
+    color: #0d1117;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .card p { margin: 8px 0; color: var(--text); }
+  .card .why {
+    color: var(--accent-2);
+    font-size: 13.5px;
+    border-left: 2px solid var(--accent-2);
+    padding-left: 12px;
+    margin: 10px 0 6px;
+  }
+  .card .why::before { content: "// "; color: var(--comment); }
+
+  .src {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+  .src a {
+    color: var(--string);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .src::before { content: "📎 "; }
+
+  .deep {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+  }
+  .deep h3 { margin: 0 0 12px; font-size: 18px; color: #f0f6fc; }
+  .deep p { margin: 10px 0; }
+  .deep .kicker {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--warn);
+    border: 1px solid var(--warn);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 12px;
+  }
+  .deep ul { margin: 10px 0; padding-left: 22px; }
+  .deep li { margin: 5px 0; }
+  code.inline {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 13px;
+    color: var(--string);
+  }
+  .codeblock {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+    color: var(--text);
+    white-space: pre;
+  }
+  .codeblock .k { color: var(--keyword); }
+  .codeblock .s { color: var(--string); }
+  .codeblock .c { color: var(--comment); }
+
+  .tool-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .tool {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .tool h4 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+  .tool p { margin: 6px 0; font-size: 14px; }
+  .tool .src { margin-top: 6px; }
+
+  .practice {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .practice h4 { margin: 0 0 8px; font-size: 15px; color: var(--warn); }
+  .practice p { margin: 6px 0; font-size: 14px; }
+  .practice ul { margin: 8px 0; padding-left: 20px; }
+  .practice li { margin: 4px 0; font-size: 14px; }
+
+  .sources {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+  }
+  .sources ol { margin: 0; padding-left: 22px; }
+  .sources li { margin: 8px 0; font-size: 13.5px; color: var(--text); }
+  .sources a { color: var(--string); text-decoration: none; }
+  .sources a:hover { color: var(--accent); text-decoration: underline; }
+  .sources .feed { color: var(--muted); font-size: 12px; }
+
+  footer {
+    text-align: center;
+    color: var(--comment);
+    font-size: 12px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  footer .blink { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>科技日报 · 开发者实践版 <span class="tag">&lt;/dev&gt;</span></h1>
+    <div class="meta">
+      📅 <span>2026-12-16</span> &nbsp;|&nbsp; 数据窗口 <span>2026-12-15 08:12 → 2026-12-16 08:12</span><br>
+      📊 采集 <span>557</span> 条 / <span>424</span> 个信息源 &nbsp;|&nbsp; 面向 <span>程序员 · 工程师</span>
+    </div>
+    <div class="prompt-line">$ reader@daily-report:~ <span class="caret">▊</span> cat developer_practice.md --today</div>
+  </header>
+
+  <!-- ============ 1. 今日技术热榜 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">01</span> 今日技术热榜 <span class="hint">// 8 项开发者相关动态</span></div>
+
+    <div class="card">
+      <h3><span class="rank">1</span>Sakana AI 开源 coding agent「Sakana Code」与编排模型 Fugu Max v2：把 harness 也开源出来</h3>
+      <p>Sakana AI 发布开源 coding agent <strong>Sakana Code</strong> 和新一代编排模型 <strong>Fugu Max v2</strong>。Sakana Code 的核心引擎与命令行工具以 <strong>Apache 2.0</strong> 许可证放在 GitHub，桌面应用支持 macOS，CLI 支持 macOS 和 Linux，默认模型为 Fugu Max v2。Fugu Max v2 也可直接走 API，每百万 token 价格为输入 1.0 美元、输出 4.5 美元、缓存输入 0.1 美元。使用方式上，用户描述任务后它会先分析代码和参考文件、给出拟议改动预览，得到许可后再执行命令并说明每一步；除代码外，也能把文档、数据集或表格整理成带引用、分析和图表的报告。Sakana 表示，模型能发挥多少还取决于外层 harness——它负责管理上下文、调用工具、决定多步任务走向；开源这层是为了透明、可扩展，并形成“harness 执行信号改进模型、更强模型再扩展 harness”的共进化闭环。</p>
+      <div class="why">agent 的差异越来越体现在 harness 而不只是模型参数；Apache 2.0 的核心引擎 + 可替换模型，方便团队研究上下文管理、工具调度和多步任务编排。</div>
+      <div class="src"><a href="https://x.com/shao__meng/status/2132812163991605315" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">2</span>京东技术复盘：几十万行 Excel 的 LLM 批处理，用 Codex 搭可恢复、可观测的本地流水线</h3>
+      <p>京东技术团队分享了一次真实本地批处理实践：在一张几十万行的活动数据表上保留原始字段，并追加一批 AI 审核判断字段。做法上分两个阶段——<strong>小样本阶段用 AI 摸索规则，全量阶段用程序执行规则</strong>；Codex 的价值不是逐条审数据，而是把业务意图翻译成一套 Python 流水线，包含字段契约、分片、checkpoint、重试、全量合并和运行报告。关键设计只有几件事：分片控制失败半径；checkpoint 按“记录 + 阶段”保存；字段契约把“模型说完”变成“系统可接受”；全量阶段处理跨分片去重；阻断式规则让结论可解释。文章强调，大规模 AI 批处理的难点不是模型会不会回答单条文本，而是任务能否稳定跑完、失败后能否恢复、结果能否解释、规则调整后能否复跑。</p>
+      <div class="why">这是一套可以直接迁移到其他 LLM 批处理任务的工程骨架：先用小样本收敛判断规则，再让程序负责分片、断点续跑、校验和去重，避免把几十万行任务押在一次对话里。</div>
+      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzU1MzE2NzIzMg==&mid=2247503568&idx=1&sn=b41ad6ef1beef0344168119a80033ed4" target="_blank" rel="noopener">[来源: 京东技术]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">3</span>Datasette 1.0a49：列提取、API Explorer，以及可追踪的权限检查调试</h3>
+      <p>Simon Willison 发布 <strong>datasette 1.0a49</strong>。本次最大特性是 <strong>column extraction</strong>：可以在表中选择一列或多列，把它们提取到另一张表并用外键关联，适合把反范式数据拆成关系表。版本还新增了 API explorer，方便直接在界面里尝试查询接口；同时改进了权限检查的追踪与调试——Datasette 会记录最近 200 次权限检查，拥有 <code class="inline">permissions-debug</code> 权限的用户可以据此调试权限策略。此前这个界面很吵，因为一个页面可能为了“编辑按钮是否可见”之类的小事运行几十次权限检查；新实现会标记真正起门禁作用的检查。</p>
+      <div class="why">列提取是数据清洗常用操作，权限检查追踪则解决了自定义权限策略“不知道哪条规则拦住了请求”的老问题，对自建 Datasette 数据应用的团队很实用。</div>
+      <div class="src"><a href="https://simonwillison.net/2026/Dec/16/datasette/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">4</span>Cloudflare Artifacts 架构公开：90 天增长 5 倍到 4000 万仓库，每月约 15 亿次操作</h3>
+      <p>Cloudflare 分享了其 Git 托管服务 <strong>Artifacts</strong> 的扩容工程：仓库数在 90 天内增长 5 倍，目前已超过 <strong>4000 万个</strong>，每月处理约 <strong>15 亿次操作</strong>。增长主要来自开发平台按需创建大量“小而短命”的仓库——这类创建/回收频繁、生命周期短的仓库正在成为 Git 托管的新负载形态，而不是传统上长期存在的大型项目仓库。InfoQ 对 Cloudflare 的架构工作进行了报道。</p>
+      <div class="why">Agent 驱动的开发平台会批量拉起一次性仓库，Git 服务的瓶颈从“大仓库存储”转向“高并发创建/销毁 + 海量小仓库管理”；自建或选型 Git 基础设施时值得按这个负载特征重新评估。</div>
+      <div class="src"><a href="https://www.infoq.com/news/2026/12/cloudflare-git/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">5</span>GitHub 重做命令面板：Cmd/Ctrl+K 全局搜索导航，还能直接启动 AI agent 会话</h3>
+      <p>GitHub 重建了命令行面板，在任意页面按 <strong>Command K</strong>（Windows/Linux 为 <strong>Ctrl K</strong>）即可搜索、导航和执行操作。面板支持前缀快捷方式，可直接跳到 issues 和 pull requests、仓库文件、GitHub Projects 或组织；也可以切到 command mode 更换主题、创建新仓库，以及<strong>启动 AI agent 会话</strong>。新版与辅助技术兼容，并可在设置中自定义。</p>
+      <div class="why">键盘优先的工作流减少页面跳转；把 AI agent 会话入口放进全局面板，说明 agent 正在成为 GitHub 日常操作的一等公民。</div>
+      <div class="src"><a href="https://www.youtube.com/watch?v=H_2Uc-hJ1EI" target="_blank" rel="noopener">[来源: GitHub]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">6</span>Gemini Decision 2 上线：按“选项 + 概率”返回决策，输入 $0.10/1M、输出免费；OpenRouter Decisions API 升 v1</h3>
+      <p>Google 发布 <strong>Gemini Decision 2</strong>，定位为面向决策任务的 SOTA 模型，原生支持图像、音频、视频、PDF 和文本输入，可回答是/否、多选和打分三类问题并返回校准后的概率。价格上，输入 <strong>$0.10 / 1M tokens</strong>、输出 <strong>$0</strong>，提供免费额度；端到端延迟 120–170ms，上下文窗口 256K。AI SDK 已支持调用该模型。与此同时，OpenRouter 将 Decisions API 升到 v1：把 Decisions 和 Extractions 合并为同一个 <code class="inline">/api/v1/decisions</code> 端点，一次请求完成文档判断与结构化字段抽取，一次计费。</p>
+      <div class="why">决策模型返回每个选项的概率，比让聊天模型输出结构化结果更适合“高置信度自动执行、低置信度转人工”的流程；极低输入价和零输出价适合路由、分拣、审核这类高频调用。</div>
+      <div class="src"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">[来源: The Keyword]</a> &nbsp;·&nbsp; <a href="https://x.com/OfficialLoganK/status/2132955991616741488" target="_blank" rel="noopener">[来源: Logan Kilpatrick(@OfficialLoganK)]</a> &nbsp;·&nbsp; <a href="https://x.com/aisdk/status/2132956632707629221" target="_blank" rel="noopener">[来源: AI SDK(@aisdk)]</a> &nbsp;·&nbsp; <a href="https://x.com/OpenRouter/status/2132941470579728589" target="_blank" rel="noopener">[来源: OpenRouter(@OpenRouterAI)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">7</span>OpenRouter Realtime Audio 进入 alpha：一个 WebSocket 接入 7 家实验室的 12 个实时语音模型</h3>
+      <p>OpenRouter 宣布实时音频能力进入 alpha：通过<strong>一个 WebSocket 端点</strong>即可进行低延迟实时语音对话，首批接入 7 家实验室的 <strong>12 个实时模型</strong>，包括 OpenAI GPT Realtime 2.1 与 GPT-Live 1、Google Gemini 3.8 Live、xAI Grok Voice、Microsoft Azure Realtime 与 Realtime Flash 1、Qwen Audio 3.1 Realtime Plus/Flash、ElevenLabs Realtime v1 Mini、Scribe v2/v3，以及 Fish Audio Realtime-1 Mini，官方表示后续还会增加更多模型。</p>
+      <div class="why">实时语音应用过去要分别对接各家专有接口，统一网关便于做模型横向对比、故障切换和按成本路由；alpha 阶段适合先做原型验证。</div>
+      <div class="src"><a href="https://x.com/OpenRouter/status/2132870558669005023" target="_blank" rel="noopener">[来源: OpenRouter(@OpenRouterAI)]</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="rank">8</span>Microsoft Foundry 给 prompt agent 上 CI/CD：定义进 Git，版本不可变、端点不变</h3>
+      <p>Microsoft Foundry 推出 prompt agent 的 <strong>CI/CD</strong> 能力：把 agent 定义保存在 Git 中，与使用它的应用放在一起，方便团队审查改动、用 GitHub Actions 部署，并在正式上线前测试某个版本。一个 prompt agent 定义包含模型、指令（instructions）和工具；<strong>版本保存后不可编辑</strong>——改 prompt 会创建新版本，但 agent 保持同一个端点。部署时可结合 Azure Developer CLI（<code class="inline">azd</code>）和 GitHub Actions；同时仍可通过 portal、SDK 或 REST 创建 agent。</p>
+      <div class="why">Prompt 与工具配置本质上是代码资产：进 Git 才能做 code review、审计和回滚；不可变版本 + 固定端点让“先测版本再切流量”成为默认流程。</div>
+      <div class="src"><a href="https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 深度技术解读 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">02</span> 深度技术解读 <span class="hint">// 2 个值得细读的技术话题</span></div>
+
+    <div class="deep">
+      <span class="kicker">Agent 工程 · 沙箱执行</span>
+      <h3>给 Agent 一个隔离的执行后端：Datasette Agent × Fly Sprites 2.0 的沙箱插件设计</h3>
+      <p><strong>要解决的问题。</strong>Simon Willison 一直在给 Datasette Agent 寻找沙箱化代码执行能力，用于支持“导入任意数据”和“运行无法只用 SQL 表达的数据清洗操作”。如果不隔离，让模型生成的代码直接在主进程或宿主机执行，文件系统、网络和凭据都暴露在风险之下。Advent Day 15 的演示给出了一个可参考的实现。</p>
+      <p><strong>两层抽象。</strong>这次一共发布了两个包：<code class="inline">datasette-agent-sandbox 0.1a0</code> 是底层通用抽象，目前只由 <code class="inline">datasette-agent-sandbox-sprites 0.1a0</code> 这个后端驱动。也就是说，插件与具体沙箱供应商解耦，后续可以替换或增加其他执行后端。</p>
+      <p><strong>Sprites 2.0 提供了什么。</strong>Fly.io 当天发布 Sprites 2.0（正式可用），相比 1.0 更可靠、性能更好，<strong>恢复速度提升 2 倍</strong>；新增 fork 能力、自定义镜像，并支持 Sprites 与你的 Machines、Postgres 走私有网络通信。对需要为每个任务起一个临时执行环境的 agent 来说，快速恢复、派生和私有网络连接比单纯“能跑代码”更重要。</p>
+      <div class="codeblock"><span class="c"># 当前的两个包：抽象层 + Sprites 后端</span>
+datasette-agent-sandbox          0.1a0   <span class="c"># 通用沙箱抽象</span>
+datasette-agent-sandbox-sprites  0.1a0   <span class="c"># 首个后端：Fly Sprites 2.0</span>
+
+<span class="c"># 执行链路（示意）</span>
+agent 发起代码执行
+  → datasette-agent-sandbox
+    → Sprites 2.0 隔离环境
+      → 导入数据 / 执行清洗脚本
+    ← 返回结果与产物
+  → agent 继续后续步骤
+
+<span class="c"># Sprites 2.0 关键变化</span>
+restore 速度 ×2 | fork | 自定义镜像 | 私有网络访问 Machines / Postgres</div>
+      <div class="why" style="margin-top:14px">值得借鉴的不是某个具体插件，而是“沙箱抽象层 + 可替换后端”的分层方式：agent 代码只依赖统一接口，部署时再按隔离强度、延迟和成本选择后端。Simon 也注明 Fly.io 曾赞助过他的工作，但本次视频未收取费用。</div>
+      <div class="src"><a href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a> &nbsp;·&nbsp; <a href="https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a> &nbsp;·&nbsp; <a href="https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a> &nbsp;·&nbsp; <a href="https://x.com/simonw/status/2133026223786012790" target="_blank" rel="noopener">[来源: Simon Willison(@simonw)]</a></div>
+    </div>
+
+    <div class="deep">
+      <span class="kicker">工程实践 · LLM 批处理</span>
+      <h3>几十万行 Excel 怎么让 LLM 稳定跑完：把一次问答变成可恢复、可观测的流水线</h3>
+      <p><strong>根本矛盾。</strong>当 Excel 从几十行变成几十万行，问题不再是“模型会不会回答”，而是“这件事能不能被稳定执行完、失败后能不能恢复、结果能不能解释、规则调整后能不能复跑”。京东技术团队的复盘把流程拆成两个阶段：<strong>小样本阶段用 AI 摸索规则，全量阶段用程序执行规则</strong>。Codex 在这里的角色是把人的业务意图翻译成字段契约、分片、checkpoint、重试、全量合并和运行报告，而不是逐条审几十万行数据。</p>
+      <p><strong>五个关键设计。</strong></p>
+      <ul>
+        <li><strong>分片控制失败半径：</strong>把全量数据切成小块处理，单块失败不会拖垮整批任务，也更方便并行与重试。</li>
+        <li><strong>checkpoint 按“记录 + 阶段”保存：</strong>中断后能从中断点续跑，而不是从头重算已成功的记录或阶段。</li>
+        <li><strong>字段契约：</strong>把“模型说完”变成“系统可接受”——模型输出必须满足约定的字段格式和取值约束，才能进入结果表。</li>
+        <li><strong>跨分片去重：</strong>分片执行会带来重复处理或重复输出，全量合并阶段统一去重。</li>
+        <li><strong>阻断式规则：</strong>让每条结论都可解释——规则不满足时明确阻断或标记，而不是把异常静默写进结果。</li>
+      </ul>
+      <div class="codeblock"><span class="c"># 可迁移的批处理骨架（根据文章要点整理）</span>
+<span class="k">1.</span> 小样本探索：用模型归纳审核规则与边界案例
+<span class="k">2.</span> 固化字段契约：定义输出 schema / 置信度 / 阻断条件
+<span class="k">3.</span> 分片：按固定大小切分输入，限制单次失败范围
+<span class="k">4.</span> 逐片执行：checkpoint(record_id, stage) 落盘，失败只重试对应阶段
+<span class="k">5.</span> 合并与去重：汇聚分片产物，处理跨分片重复
+<span class="k">6.</span> 生成运行报告：记录成功/失败/阻断原因，便于复盘与复跑
+
+<span class="c"># 规则调整后</span>
+复用已有 checkpoint 与新字段契约，只重跑受影响的阶段</div>
+      <div class="why" style="margin-top:14px">这套结构的价值在于把 LLM 的不确定性收敛在小样本规则探索阶段，全量执行阶段则用确定性工程手段兜底；换成其他模型、其他业务字段，骨架基本不用变。</div>
+      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzU1MzE2NzIzMg==&mid=2247503568&amp;idx=1&amp;sn=b41ad6ef1beef0344168119a80033ed4" target="_blank" rel="noopener">[来源: 京东技术]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 工具推荐 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">03</span> 工具推荐 <span class="hint">// 6 个实用工具 / 库 / 资源</span></div>
+    <div class="tool-grid">
+
+      <div class="tool">
+        <h4>Diffusers.js — 用 WebGPU 在浏览器本地跑文生图 / 视频 / 音乐</h4>
+        <p>Hugging Face 发布 <strong>Diffusers.js</strong>，把文生图、视频和音乐生成搬进浏览器：无需自建服务器，也不用购买 API key，全靠 <strong>WebGPU</strong> 调用本地显卡，提示词和生成内容不离开设备。支持 Qwen-Image 2.1、FLUX.3 Klein、Wan 2.1 等 8 个模型家族，可直接读取 <code class="inline">safetensors</code>、<code class="inline">GGUF</code> 和 <code class="inline">MLX</code> 权重而无需格式转换，首发内置 257 个优化过的 WebGPU 底层算子。首次运行需要下载数 GB 模型，官方推荐 Chrome / Edge。</p>
+        <div class="src"><a href="https://x.com/xiaohu/status/2133032386518736907" target="_blank" rel="noopener">[来源: 小互(@imxiaohu)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>IDecisionClient（实验性）— 在 .NET 里直接调用“决策模型”拿概率</h4>
+        <p>微软在 <code class="inline">Microsoft.Extensions.AI</code> 中引入实验性 <strong>IDecisionClient</strong>。很多应用发给 AI 的请求并不需要一段文本，而是要做决定，比如工单路由、退货标记、费用审批；当输入是非结构化内容（邮件、截图）时，很难写成普通代码。聊天模型可以返回结构化输出，但只给出一个生成答案，缺少“模型有多确定”的度量。决策模型会为给定选项返回<strong>每个选项的概率</strong>，应用据此判断何时自动执行、何时转人工；接入后业务代码基本不用改。</p>
+        <div class="src"><a href="https://devblogs.microsoft.com/dotnet/decisions-dotnet-preview" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>Agents CLI v1.15.0 扩展目录 — 用同一套命令跑 LangGraph、Claude Agent SDK 和自定义 hooks</h4>
+        <p>Google Cloud 的 <strong>Agents CLI</strong> 自 v1.15.0 起提供独立扩展目录，用于解决团队混用多套 agent 框架时的运维难题：一队用 ADK（CLI 内置 Python、Go 模板，以及实验性 Java、Kotlin、TypeScript 支持），另一队要把已有 LangGraph 工作流推向生产，还有一队用 Claude Agent SDK。过去平台团队不得不为每个框架维护独立的评测/部署流水线、写 shell 包装脚本，或 fork 上游工具。扩展目录把这些框架和自定义 hooks 统一到同一套 CLI 中，减少重复管道和合并上游的负担。</p>
+        <div class="src"><a href="https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/" target="_blank" rel="noopener">[来源: Cloud Blog]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>Microsoft Entra ID in Aspire 17 — 自动配置登录，不用存密钥、不用写死重定向 URI</h4>
+        <p>给应用接入 Microsoft Entra ID 登录过去是一长串手工步骤：在管理后台创建应用注册，把 tenant ID、client ID 复制到配置，生成 client secret 放进 user secrets 并记下过期时间，再填一个 <code class="inline">https://localhost:7123/auth/callback</code> 这样的重定向 URI 并祈祷端口别变；部署到 Azure 时还要再来一遍。Aspire 17 的 Entra ID 集成把应用注册纳入应用开发与部署流程，目标是<strong>无密钥、无硬编码重定向 URI</strong>，减少本地与生产环境之间的配置漂移。</p>
+        <div class="src"><a href="https://devblogs.microsoft.com/aspire/aspire-entra-id-integration" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>nanolize（NVlabs）— 压缩大型代码库的冗余工程，降低 coding agent 的 token 开销</h4>
+        <p>NVlabs 开源 <strong>nanolize</strong>：把冗余工程重写成只保留目标行为的紧凑代码，从而压低 AI 编码代理读写大型代码库时的 token 开销。官方数据称，9 个完整 Python 项目平均压缩 <strong>45.3%</strong> token，14 个多语言项目平均压缩 <strong>58.8%</strong>。它在独立目录和分支中隔离运行，支持 Claude Code、Codex、Gemini 与 MCP 接入。</p>
+        <div class="src"><a href="https://x.com/geekbb/status/2132811115990229327" target="_blank" rel="noopener">[来源: Geek(@geekbb)]</a></div>
+      </div>
+
+      <div class="tool">
+        <h4>AI SDK × Azure Durable Task Scheduler — 让 ToolLoopAgent 崩溃可恢复、审批可等待</h4>
+        <p>AI SDK 的 agent 现在可以运行在 Azure Durable Task Scheduler 上（公开预览）：用 <code class="inline">attachDurability</code> 包装 <code class="inline">ToolLoopAgent</code> 后，agent 能在 worker 崩溃或重新部署后恢复、只重试失败的那个工具调用，并可以等待数天以获取人工审批。对需要长时运行、跨部署存活的工具型 agent，这比把状态放在进程内存里可靠得多。</p>
+        <div class="src"><a href="https://x.com/aisdk/status/2132953031788683284" target="_blank" rel="noopener">[来源: AI SDK(@aisdk)]</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 4. 实践指南 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">04</span> 实践指南 <span class="hint">// 5 条可落地的经验</span></div>
+
+    <div class="practice">
+      <h4>① 大表 LLM 批处理：小样本探索规则，全量用程序执行</h4>
+      <ul>
+        <li><strong>阶段拆分：</strong>先拿小样本让模型归纳判断规则和边界案例，再把规则固化为字段契约；全量阶段不再让模型逐条“自由发挥”，而是由程序按契约执行与校验。</li>
+        <li><strong>状态可恢复：</strong>按“记录 + 阶段”保存 checkpoint，失败时只重试当前分片/阶段，不要整表重跑。</li>
+        <li><strong>控制失败半径：</strong>对输入分片，合并阶段做跨分片去重；对不满足阻断式规则的记录显式标记原因，生成运行报告。</li>
+        <li><strong>规则可迭代：</strong>规则调整后复用已有 checkpoint 与校验逻辑，只重跑受影响阶段，保证结论可解释、可复盘。</li>
+      </ul>
+      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzU1MzE2NzIzMg==&amp;mid=2247503568&amp;idx=1&amp;sn=b41ad6ef1beef0344168119a80033ed4" target="_blank" rel="noopener">[来源: 京东技术]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>② 不要让 Agent 生成的代码直接跑在主进程里</h4>
+      <ul>
+        <li>需要“导入任意数据”或执行无法用 SQL 表达的清洗脚本时，把代码执行放进隔离沙箱，再用结果回传主流程。</li>
+        <li>学 Datasette Agent 的分层：定义统一的 <code class="inline">datasette-agent-sandbox</code> 抽象，具体后端如 <code class="inline">datasette-agent-sandbox-sprites</code> 可替换，避免业务代码绑死某个供应商。</li>
+        <li>选型时关注恢复速度、fork（并行试错）、自定义镜像和私有网络访问；Sprites 2.0 官方称恢复速度提升至 2 倍，并支持与 Machines、Postgres 私网通信。</li>
+      </ul>
+      <div class="src"><a href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a> &nbsp;·&nbsp; <a href="https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a> &nbsp;·&nbsp; <a href="https://x.com/simonw/status/2133026223786012790" target="_blank" rel="noopener">[来源: Simon Willison(@simonw)]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>③ Prompt Agent 也走 Git + CI/CD：版本不可变，先测再上线</h4>
+      <ul>
+        <li>把 agent 的模型、instructions、tools 定义与调用它的应用一起放进 Git，改动走 review，而不是只在 portal 里手工改。</li>
+        <li>用 <code class="inline">azd</code> + GitHub Actions 从 Git 部署；上线前先测试目标版本。</li>
+        <li>利用不可变版本语义：改 prompt 生成新版本、agent 端点保持不变，便于灰度与回滚；出现坏更新时能切回旧版本。</li>
+      </ul>
+      <div class="src"><a href="https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>④ 用语义缓存压低高频问答的 token 成本</h4>
+      <ul>
+        <li>自然语言查询很难命中传统的精确匹配缓存，例如“How do I reset my password?”和“I forgot my password...”意思相同但字符串不同，传统缓存会把它们当成两次请求。</li>
+        <li>用语义缓存（如 Cloud Blog 介绍的 Memorystore for Valkey 方案）按语义相似度复用已有答案，让高并发查询保持稳定结果，避免为重复问题持续扩展昂贵后端。</li>
+        <li>落地时同时设置相似度阈值、TTL/失效策略和低置信度回退：命中缓存直接返回，不确定时回退到模型重新生成，防止陈旧或错误答案被长期放大。</li>
+      </ul>
+      <div class="src"><a href="https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/" target="_blank" rel="noopener">[来源: Cloud Blog]</a></div>
+    </div>
+
+    <div class="practice">
+      <h4>⑤ Go 性能优化的正确顺序：先观测，再 profiling，最后才改代码</h4>
+      <ul>
+        <li>JetBrains 访谈到的 Go 开发者遵循相似路径：先看 metrics、traces、logs——它们常开、成本低，能指出慢服务或慢请求路径。</li>
+        <li>大致定位后再上 profiling，用更精细的仪器确认真正的问题所在。</li>
+        <li>只有在理解问题之后才决定改代码；避免凭猜测优化，或者优化本来已经足够好的代码。</li>
+      </ul>
+      <div class="src"><a href="https://blog.jetbrains.com/go/2026/12/15/go-performance-optimization/" target="_blank" rel="noopener">[来源: The JetBrains Blog]</a></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. 参考链接汇总 ============ -->
+  <section>
+    <div class="sec-title"><span class="num">05</span> 参考链接汇总 <span class="hint">// 信息来源汇总</span></div>
+    <div class="sources">
+      <ol>
+        <li>Sakana AI 开源 Sakana Code 与 Fugu Max v2 — <a href="https://x.com/shao__meng/status/2132812163991605315" target="_blank" rel="noopener">meng shao</a> <span class="feed">（meng shao(@shao__meng)）</span></li>
+        <li>几十万行 Excel 的 LLM 批处理：Codex 本地流水线 — <a href="https://mp.weixin.qq.com/s?__biz=MzU1MzE2NzIzMg==&amp;mid=2247503568&amp;idx=1&amp;sn=b41ad6ef1beef0344168119a80033ed4" target="_blank" rel="noopener">京东技术</a> <span class="feed">（京东技术）</span></li>
+        <li>datasette 1.0a49（column extraction / API explorer / 权限调试）— <a href="https://simonwillison.net/2026/Dec/16/datasette/" target="_blank" rel="noopener">Simon Willison</a> <span class="feed">（Simon Willison's Weblog）</span></li>
+        <li>Cloudflare Artifacts 扩容到 4000 万 Git 仓库 — <a href="https://www.infoq.com/news/2026/12/cloudflare-git/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">InfoQ</a> <span class="feed">（InfoQ）</span></li>
+        <li>GitHub 重建命令面板 — <a href="https://www.youtube.com/watch?v=H_2Uc-hJ1EI" target="_blank" rel="noopener">GitHub</a> <span class="feed">（GitHub）</span></li>
+        <li>Gemini Decision 2 发布 — <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Google</a> / <a href="https://x.com/OfficialLoganK/status/2132955991616741488" target="_blank" rel="noopener">Logan Kilpatrick</a> / <a href="https://x.com/aisdk/status/2132956632707629221" target="_blank" rel="noopener">AI SDK</a> <span class="feed">（The Keyword / Logan Kilpatrick(@OfficialLoganK) / AI SDK(@aisdk)）</span></li>
+        <li>OpenRouter Decisions API v1 — <a href="https://x.com/OpenRouter/status/2132941470579728589" target="_blank" rel="noopener">OpenRouter</a> <span class="feed">（OpenRouter(@OpenRouterAI)）</span></li>
+        <li>OpenRouter Realtime Audio alpha — <a href="https://x.com/OpenRouter/status/2132870558669005023" target="_blank" rel="noopener">OpenRouter</a> <span class="feed">（OpenRouter(@OpenRouterAI)）</span></li>
+        <li>Microsoft Foundry prompt agent CI/CD — <a href="https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents" target="_blank" rel="noopener">Microsoft</a> <span class="feed">（Microsoft for Developers）</span></li>
+        <li>Using Fly Sprites as a sandboxed code execution environment for Datasette Agent — <a href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/" target="_blank" rel="noopener">Simon Willison</a> <span class="feed">（Simon Willison's Weblog）</span></li>
+        <li>datasette-agent-sandbox-sprites 0.1a0 — <a href="https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/" target="_blank" rel="noopener">Simon Willison</a> <span class="feed">（Simon Willison's Weblog）</span></li>
+        <li>datasette-agent-sandbox 0.1a0 — <a href="https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/" target="_blank" rel="noopener">Simon Willison</a> <span class="feed">（Simon Willison's Weblog）</span></li>
+        <li>Sprites 2.0 沙箱演示 — <a href="https://x.com/simonw/status/2133026223786012790" target="_blank" rel="noopener">Simon Willison</a> <span class="feed">（Simon Willison(@simonw)）</span></li>
+        <li>Hugging Face Diffusers.js：浏览器 WebGPU 生成 — <a href="https://x.com/xiaohu/status/2133032386518736907" target="_blank" rel="noopener">小互</a> <span class="feed">（小互(@imxiaohu)）</span></li>
+        <li>IDecisionClient（.NET 实验性）— <a href="https://devblogs.microsoft.com/dotnet/decisions-dotnet-preview" target="_blank" rel="noopener">Microsoft</a> <span class="feed">（Microsoft for Developers）</span></li>
+        <li>Agents CLI 扩展目录（LangGraph / Claude Agent SDK / hooks）— <a href="https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/" target="_blank" rel="noopener">Google Cloud</a> <span class="feed">（Cloud Blog）</span></li>
+        <li>Microsoft Entra ID in Aspire 17 — <a href="https://devblogs.microsoft.com/aspire/aspire-entra-id-integration" target="_blank" rel="noopener">Microsoft</a> <span class="feed">（Microsoft for Developers）</span></li>
+        <li>nanolize：压缩代码库降低 agent token 开销 — <a href="https://x.com/geekbb/status/2132811115990229327" target="_blank" rel="noopener">Geek</a> <span class="feed">（Geek(@geekbb)）</span></li>
+        <li>AI SDK × Azure Durable Task Scheduler — <a href="https://x.com/aisdk/status/2132953031788683284" target="_blank" rel="noopener">AI SDK</a> <span class="feed">（AI SDK(@aisdk)）</span></li>
+        <li>Optimizing token usage with semantic caching — <a href="https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/" target="_blank" rel="noopener">Google Cloud</a> <span class="feed">（Cloud Blog）</span></li>
+        <li>Go Performance Optimization: A Complete Developer Guide — <a href="https://blog.jetbrains.com/go/2026/12/15/go-performance-optimization/" target="_blank" rel="noopener">JetBrains</a> <span class="feed">（The JetBrains Blog）</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    科技日报 · 开发者实践版 · 2026-12-16 &nbsp;|&nbsp; 由 tech-daily-generator 基于 557 条新闻筛选生成<br>
+    <span class="blink">▊</span> 内容经角色化筛选，已标注来源，仅供技术参考
+  </footer>
+
+</div>
+</body>
+</html>
