@@ -3,147 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>开发者实践版 · 科技日报 2026-12-16</title>
+<title>开发者实践版 · 科技日报 2026-12-17</title>
 <style>
   :root {
     --bg: #0d1117;
     --panel: #161b22;
-    --panel-2: #1c2128;
+    --panel-2: #1c2330;
     --border: #30363d;
     --text: #e6edf3;
     --muted: #8b949e;
-    --green: #3fb950;
-    --blue: #58a6ff;
-    --purple: #bc8cff;
-    --orange: #d29922;
-    --pink: #f778ba;
-    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --green: #7ee787;
+    --blue: #79c0ff;
+    --purple: #d2a8ff;
+    --orange: #ffa657;
+    --yellow: #e3b341;
+    --red: #ff7b72;
+    --mono: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
+    padding: 0;
     background: var(--bg);
     color: var(--text);
     font-family: var(--mono);
-    line-height: 1.7;
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 1.75;
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 80px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
   header {
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+    background: linear-gradient(160deg, #161b22 0%, #10151d 100%);
     padding: 28px 28px 22px;
     margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
   }
-  header .prompt { color: var(--green); font-size: 13px; margin-bottom: 8px; }
-  header .prompt::before { content: "$ "; color: var(--muted); }
-  header h1 { margin: 0 0 8px; font-size: 26px; color: var(--text); letter-spacing: .3px; }
-  header h1 span { color: var(--blue); }
-  header .meta { color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  header .meta b { color: var(--green); font-weight: 600; }
-  nav.toc {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+  header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--blue), var(--purple));
   }
-  nav.toc a {
-    color: var(--blue); text-decoration: none; font-size: 12px;
-    border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px;
-    background: var(--panel-2);
+  .prompt-line { color: var(--green); font-size: 13px; margin-bottom: 10px; }
+  .prompt-line .path { color: var(--blue); }
+  h1 { margin: 0 0 10px; font-size: 28px; letter-spacing: -0.5px; }
+  h1 .accent { color: var(--green); }
+  .subtitle { color: var(--muted); font-size: 13px; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #0f141b;
   }
-  nav.toc a:hover { border-color: var(--blue); background: #1f2a37; }
-
-  section { margin-bottom: 34px; }
+  .badge b { color: var(--text); font-weight: 600; }
+  section { margin-bottom: 36px; }
   h2 {
-    font-size: 18px; margin: 0 0 16px; padding-bottom: 8px;
+    font-size: 19px;
+    margin: 0 0 16px;
+    padding-bottom: 8px;
     border-bottom: 1px dashed var(--border);
-    display: flex; align-items: center; gap: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  h2 .idx { color: var(--muted); font-size: 12px; font-weight: 400; }
-  h2::before { content: "##"; color: var(--green); font-weight: 700; }
-  h3 { font-size: 15px; margin: 0 0 8px; color: var(--blue); }
-  p { margin: 8px 0; }
-  a { color: var(--blue); }
-  a:hover { text-decoration: underline; }
-
+  h2 .num { color: var(--green); font-size: 14px; opacity: 0.9; }
+  h3 { font-size: 16px; margin: 0 0 8px; color: var(--blue); }
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 16px 18px;
     margin-bottom: 14px;
   }
-  .card:hover { border-color: #3d4a5c; }
-  .card .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .card .num {
-    color: var(--bg); background: var(--green); font-weight: 700;
-    font-size: 12px; border-radius: 4px; padding: 1px 7px; flex: none;
-  }
-  .card .title { font-size: 15px; font-weight: 700; color: var(--text); }
-  .card .title a { color: var(--text); text-decoration: none; }
-  .card .title a:hover { color: var(--blue); text-decoration: underline; }
-  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
-  .badge {
-    font-size: 11px; border-radius: 20px; padding: 1px 9px;
-    border: 1px solid var(--border); color: var(--muted); background: var(--panel-2);
-  }
-  .badge.src { color: var(--purple); border-color: #4b3a66; }
-  .badge.hot { color: var(--orange); border-color: #5c4a1c; }
-  .badge.new { color: var(--pink); border-color: #5c3450; }
-  .card p { color: #c9d1d9; font-size: 13.5px; margin: 6px 0; }
-  .src {
-    margin-top: 10px; font-size: 12px; color: var(--muted);
-    border-top: 1px solid #21262d; padding-top: 8px;
-  }
-  .src a { color: var(--muted); }
-  .src a:hover { color: var(--blue); }
-
-  .deep {
-    background: var(--panel-2);
+  .card:hover { border-color: #484f58; }
+  .rank-row { display: flex; gap: 14px; }
+  .rank {
+    flex: 0 0 34px;
+    height: 34px;
+    border-radius: 6px;
+    background: #0f141b;
     border: 1px solid var(--border);
-    border-left: 3px solid var(--blue);
-    border-radius: 8px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
   }
-  .deep h3 { color: var(--blue); font-size: 16px; }
-  .deep .lead { color: var(--muted); font-size: 12.5px; margin: 2px 0 12px; }
-  .deep h4 { font-size: 13px; color: var(--orange); margin: 14px 0 4px; }
-  .deep ul, .card ul, .guide ul { margin: 6px 0 6px 18px; padding: 0; }
-  .deep li, .guide li { margin: 4px 0; color: #c9d1d9; font-size: 13.5px; }
+  .card-body { flex: 1; min-width: 0; }
+  .card p { margin: 0 0 8px; color: #c9d1d9; }
+  .card p:last-child { margin-bottom: 0; }
+  .src {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .src a { color: var(--blue); text-decoration: none; }
+  .src a:hover { text-decoration: underline; }
   code {
-    background: #1f242c; border: 1px solid #2d333b; border-radius: 4px;
-    padding: 1px 5px; font-size: 12.5px; color: var(--orange);
+    background: #0f141b;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--orange);
   }
   pre {
-    background: #0b0f14; border: 1px solid var(--border); border-radius: 8px;
-    padding: 12px 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.6;
+    background: #0a0e14;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #c9d1d9;
+  }
+  pre .cmd { color: var(--green); }
+  .deep {
+    background: var(--panel-2);
+    border-left: 3px solid var(--purple);
+  }
+  .deep h3 { color: var(--purple); }
+  .deep ul, .card ul { margin: 8px 0 8px 20px; padding: 0; }
+  .deep li, .card li { margin-bottom: 4px; color: #c9d1d9; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-right: 6px;
+    vertical-align: 1px;
+    border: 1px solid;
+  }
+  .tag.tool { color: var(--green); border-color: #2ea043; }
+  .tag.practice { color: var(--blue); border-color: #1f6feb; }
+  .tag.warn { color: var(--red); border-color: #f85149; }
+  .tag.perf { color: var(--orange); border-color: #bd561d; }
+  .refs { list-style: none; margin: 0; padding: 0; }
+  .refs li {
+    padding: 7px 0;
+    border-bottom: 1px solid #21262d;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .refs li:last-child { border-bottom: none; }
+  .refs a { color: var(--blue); text-decoration: none; word-break: break-all; }
+  .refs a:hover { text-decoration: underline; }
+  .refs .feed { color: var(--green); margin-right: 6px; }
+  .quote {
+    color: var(--muted);
+    border-left: 2px solid var(--border);
+    padding-left: 12px;
     margin: 10px 0;
+    font-size: 13px;
   }
-  pre code { background: none; border: none; padding: 0; color: #c9d1d9; }
-  .k { color: var(--pink); }
-  .s { color: var(--green); }
-  .c { color: #6e7681; }
-  .n { color: var(--orange); }
-
-  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .tool { border-left: 3px solid var(--purple); }
-  .guide { border-left: 3px solid var(--orange); }
-
-  ol.refs { margin: 10px 0 0 18px; padding: 0; }
-  ol.refs li { margin: 6px 0; color: #c9d1d9; font-size: 13px; word-break: break-word; }
-  ol.refs li .rfeed { color: var(--muted); }
-
   footer {
-    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: 12px; text-align: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
   }
-  .highlight { color: var(--green); }
-  @media (min-width: 720px) {
-    .grid.two { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 600px) {
-    pre { font-size: 11.5px; }
-    header { padding: 20px; }
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    .wrap { padding: 20px 12px 48px; }
+    header { padding: 20px 16px; }
+    h1 { font-size: 22px; }
+    .card { padding: 14px; }
+    .rank-row { gap: 10px; }
   }
 </style>
 </head>
@@ -151,229 +188,280 @@
 <div class="wrap">
 
 <header>
-  <div class="prompt">tech-daily --role developer_practice</div>
-  <h1>开发者<span>实践版</span> · 科技日报</h1>
+  <div class="prompt-line">$ ./tech-daily --role <span class="path">developer_practice</span> --date 2026-12-17</div>
+  <h1><span class="accent">▍</span>开发者实践版 · 科技日报</h1>
+  <p class="subtitle">面向一线工程师的技术动态、实现细节与可落地实践</p>
   <div class="meta">
-    <span>日期：<b>2026-12-16</b></span>
-    <span>数据窗口：<b>2026-12-15 23:36 → 2026-12-16 23:36</b></span>
-    <span>原始条目：<b>525</b></span>
-    <span>来源：<b>424</b></span>
-    <span>筛选后：<b>开发者视角</b></span>
+    <span class="badge">日期 <b>2026-12-17</b></span>
+    <span class="badge">抓取窗口 <b>24h</b></span>
+    <span class="badge">原始文章 <b>560</b></span>
+    <span class="badge">来源 <b>424</b></span>
+    <span class="badge">视角 <b>开发者实践</b></span>
   </div>
-  <nav class="toc">
-    <a href="#hot">今日技术热榜</a>
-    <a href="#deep">深度技术解读</a>
-    <a href="#tools">工具推荐</a>
-    <a href="#guide">实践指南</a>
-    <a href="#refs">参考链接汇总</a>
-  </nav>
 </header>
 
-<!-- ============ 今日技术热榜 ============ -->
-<section id="hot">
-  <h2>今日技术热榜 <span class="idx">/ hot // 8 items</span></h2>
+<!-- ===================== 1. 今日技术热榜 ===================== -->
+<section>
+  <h2><span class="num">01</span>今日技术热榜</h2>
 
   <div class="card">
-    <div class="head"><span class="num">01</span><span class="title"><a href="https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents" target="_blank" rel="noopener">Agent Plugins 1.1 发布：把可移植 hooks 带给各类 Agent 客户端</a></span></div>
-    <div class="badges"><span class="badge">AI 开发工具</span><span class="badge new">版本更新</span><span class="badge src">Vercel News</span></div>
-    <p>Agent Plugins 1.1 新增「可移植 hooks」：插件作者可以把 hooks 与 skills、MCP server 配置一起打包，在 agent 工作的关键节点执行检查、注入上下文、自动化步骤。1.1 首次上线即支持 ChatGPT/Codex、GitHub Copilot、Google Antigravity、Grok Build（原 Cursor）和 Kiro。插件包成为跨客户端的共享格式，团队可以把编码规范和校验脚本作为同一份插件分发，而不是为每个 IDE/Agent 各维护一套。</p>
-    <div class="src">📎 来源：<a href="https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents" target="_blank" rel="noopener">[来源: Vercel News]</a></div>
+    <div class="rank-row">
+      <div class="rank">01</div>
+      <div class="card-body">
+        <h3>Vercel 开源 UI SDK：把键盘导航、焦点、选择等交互拆成可复用「行为」</h3>
+        <p>Vercel 在 GitHub 以 <code>vercel-labs/ui</code> 开源了 <code>@ui-sdk/core</code>（Beta），把键盘导航、焦点管理、选择、弹窗、拖放、虚拟滚动等能力抽象成可组合的 behavior，目前已内置 50 多种（如 <code>createPopup</code>、<code>createSelection</code>、<code>createTypeahead</code>、<code>createRovingFocus</code>、<code>createVirtualizer</code>）。开发者——更多时候是智能体——在 <code>definePrimitive</code> 中一次性声明状态、API 与 Slot，再由框架适配器通过 <code>createParts</code> 渲染到 React、Vue、Svelte、Solid 或 Web Components。</p>
+        <p>Part 不带样式，只暴露属性和 CSS 变量，五种适配器共享同一套 Part 命名，并附带 50 多个无样式组件（Color Picker、Command、Calendar、Tree、OTP Input 等）。值得关注的是它的设计出发点就是「让 Agent 组合 UI」，这对需要生成可访问组件的 AI 工具链是一个值得跟进的底座方案。</p>
+        <span class="src">📎 来源: <a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&amp;mid=2651299609&amp;idx=3&amp;sn=9afb7bf4f99252b734fb73e15bff5e8f" target="_blank" rel="noopener">[InfoQ]</a></span>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <div class="head"><span class="num">02</span><span class="title"><a href="https://vercel.com/changelog/harnessagent-v2-durable-execution" target="_blank" rel="noopener">AI SDK HarnessAgent v2：原生持久化执行，崩溃后可恢复会话</a></span></div>
-    <div class="badges"><span class="badge">Agent SDK</span><span class="badge hot">持久化</span><span class="badge src">Vercel News / AI SDK</span></div>
-    <p>AI SDK 的 HarnessAgent v2 现已支持原生 durable execution：传入一个稳定的 <code>id</code> 并注入持久化 <code>World</code>（支持 Vercel、本地、Postgres 等实现），任务就能从崩溃和瞬时错误中恢复，会话可跨进程继续。v2 内置 Claude Code、Codex、fx、OpenCode、Pi 等 harness 适配器，并提供基于可配置 <code>ToolLoopAgent</code> 的原生 harness；跨进程的会话控制支持 <code>prompt()</code> 入队与 <code>steer()</code> 发送指令。未传 world 时保持非持久化行为，迁移成本低。</p>
-    <div class="src">📎 来源：<a href="https://vercel.com/changelog/harnessagent-v2-durable-execution" target="_blank" rel="noopener">[来源: Vercel News]</a> · <a href="https://x.com/aisdk/status/2133290895147720991" target="_blank" rel="noopener">[来源: AI SDK]</a></div>
+    <div class="rank-row">
+      <div class="rank">02</div>
+      <div class="card-body">
+        <h3>OpenCode Desktop 重写为全原生，告别 Electron</h3>
+        <p>OpenCode 发布新版桌面端，官方宣布彻底抛弃 Electron，在 macOS、Windows、Linux 上用自研的 Rune（原生 GPU 渲染的 Rust UI 框架）从零重写，目标是更跟手、内存占用更低。这与近期编辑器/Agent 客户端「去 WebView 化」的趋势一致，对关注桌面端性能与打包体积的工程师来说值得实测对比。</p>
+        <span class="src">📎 来源: <a href="https://x.com/vikingmute/status/2133570748971172155" target="_blank" rel="noopener">[Viking(@vikingmute)]</a></span>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <div class="head"><span class="num">03</span><span class="title"><a href="https://x.com/OpenAIDevs/status/2133268232807358505" target="_blank" rel="noopener">Codex 桌面端默认启用「Approve for me」，由独立 AI 审阅动作</a></span></div>
-    <div class="badges"><span class="badge">AI Coding</span><span class="badge hot">默认行为变更</span><span class="badge src">OpenAI Developers</span></div>
-    <p>OpenAI 将 Codex 桌面端的「Approve for me」设为默认审批设置：一个独立的 AI reviewer 会把 agent 拟执行的动作与用户请求、工作区策略做比对，通过则继续，不通过则尝试更安全的方案或暂停等待输入。用户仍可在输入框下切回「Ask for approval」自行确认；已显式设置过审批偏好的用户或企业管理员不受影响。用 ChatGPT 登录时，自动审阅不计入用量额度——这一点对重度使用 agent 的团队成本影响不小。</p>
-    <div class="src">📎 来源：<a href="https://x.com/OpenAIDevs/status/2133268232807358505" target="_blank" rel="noopener">[来源: OpenAI Developers]</a> · <a href="https://x.com/OpenAIDevs/status/2133268244849184933" target="_blank" rel="noopener">[审阅机制说明]</a></div>
+    <div class="rank-row">
+      <div class="rank">03</div>
+      <div class="card-body">
+        <h3>JetBrains 把 IntelliJ 的 Java/Kotlin 智能带到 Neovim</h3>
+        <p>JetBrains 推出开源插件 <code>intellij-lsp.nvim</code>，让 Neovim 用户获得接近 IDEA 的 Java 与 Kotlin 支持：补全、诊断、跳转与引用、快速修复与重构、类型/调用层级、格式化与文件模板，并可通过 <code>nvim-dap</code> 运行和调试。JetBrains 同时透露其 2027 策略是把 IDE 能力带到更多编辑器、「尤其是 Agent」，说明 LSP 正在成为 AI 编码工具共享语义能力的标准接口。</p>
+        <span class="src">📎 来源: <a href="https://blog.jetbrains.com/idea/2026/12/java-and-kotlin-by-intellij-idea-comes-to-neovim-an-early-holiday-gift/" target="_blank" rel="noopener">[The JetBrains Blog]</a></span>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <div class="head"><span class="num">04</span><span class="title"><a href="https://www.infoq.com/news/2026/12/github-agent-host-protocol/" target="_blank" rel="noopener">GitHub 推出 Agent Host Protocol（AHP）：让 Agent 会话跨设备延续</a></span></div>
-    <div class="badges"><span class="badge">协议/架构</span><span class="badge new">开放协议</span><span class="badge src">InfoQ</span></div>
-    <p>GitHub 开源了 Agent Host Protocol，目标是让 AI agent 会话能在编辑器、移动端和云端环境之间无缝续接。它用 URI 标识的 channel 加 reducer-based state 来同步客户端状态、协调被打断的操作，并提供 TypeScript 与 Rust 两种实现。对工具作者而言，这是把「会话状态」从单个客户端进程里解耦出来的一种标准化思路，值得关注后续生态采纳情况。</p>
-    <div class="src">📎 来源：<a href="https://www.infoq.com/news/2026/12/github-agent-host-protocol/" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+    <div class="rank-row">
+      <div class="rank">04</div>
+      <div class="card-body">
+        <h3>Spring Tools 5.5 增强 Coding Agent 插件：让 Agent 看懂 Spring 的装配关系</h3>
+        <p>Spring Tools 5.5 大幅改进了面向 Claude Code、Codex、GitHub Copilot CLI、OpenCode 2 等编码 Agent 的插件。官方指出的核心痛点是：Agent 即使读遍项目里每个 Java 文件，也常常搞不清 Spring 到底把 bean 注入到了哪里、哪个方法处理了请求、某个配置项能否绑定；该插件正是把这类框架级语义直接喂给 Agent。对 Java 团队来说，这是把「能改代码」推进到「改对 Spring 代码」的实用更新。</p>
+        <span class="src">📎 来源: <a href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener">[Spring]</a></span>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <div class="head"><span class="num">05</span><span class="title"><a href="https://x.com/LangChain/status/2133256911893983259" target="_blank" rel="noopener">LangChain 发布 raven-1 轨迹评估模型：约 1/450 成本达到 Opus 5.5 九成评估精度</a></span></div>
-    <div class="badges"><span class="badge">Agent 可观测性</span><span class="badge hot">Eval</span><span class="badge src">LangChain</span></div>
-    <p>面向动辄百万 token 的 agent 轨迹，LangChain 推出专用评估模型 raven-1：支持最长 5M 输入 token，官方称在约 450 倍更低成本下达到 Opus 5.5 约 90% 的评估准确率，足以对每次运行都做评估。其实现分两阶段：projection 模型读取完整轨迹，按每 128 token 分块对照问题打分；decision 模型只读取得分最高块，一次回答全部问题。每条结论都能通过 JSONPath 指回原始消息或工具调用，便于定位错误来源。</p>
-    <div class="src">📎 来源：<a href="https://x.com/LangChain/status/2133256911893983259" target="_blank" rel="noopener">[来源: LangChain]</a> · <a href="https://x.com/LangChain/status/2133256913634709806" target="_blank" rel="noopener">[实现细节]</a></div>
+    <div class="rank-row">
+      <div class="rank">05</div>
+      <div class="card-body">
+        <h3>PostgreSQL 19 登陆 Cloud SQL 预览：AIO 动态 worker 与可观测性升级</h3>
+        <p>在社区版 PostgreSQL 19 正式 GA 后，Cloud SQL 开放了 PostgreSQL 19 的预览，可立即试用性能、可观测性、开发体验、工具链和安全五个方向的改动。性能方面最值得关注的是异步 I/O（AIO）的继续演进：在 18 引入的 AIO 基础上，19 把固定 <code>io_workers</code> 池改为在 <code>io_min_workers</code> 与 <code>io_max_workers</code> 之间按负载动态伸缩。正在规划升级的团队可以借此提前做兼容性与调优验证。</p>
+        <span class="src">📎 来源: <a href="https://cloud.google.com/blog/products/databases/postgresql-19-now-available-on-cloud-sql/" target="_blank" rel="noopener">[Cloud Blog]</a></span>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <div class="head"><span class="num">06</span><span class="title"><a href="https://blog.cloudflare.com/oidc-workers-bindings/" target="_blank" rel="noopener">Cloudflare Workers 新增 OIDC bindings：Worker 永远看不到 token</a></span></div>
-    <div class="badges"><span class="badge">安全/Serverless</span><span class="badge new">新特性</span><span class="badge src">The Cloudflare Blog</span></div>
-    <p>静态 API token 一旦泄露就会一直有效，而传统 OIDC 方案仍会把平台签发的 OIDC token 和换回来的短期凭证留在应用手里。Cloudflare 为 Workers 引入 OIDC bindings，让 Worker 本身完全不接触 token，从边界上消除泄露面——这与当前 agent/sandbox 领域流行的 credential-injecting egress proxy 思路一致，但又不需要把密钥放进沙箱外的代理层。对需要调用外部服务、又不想管理长期密钥的 Worker 项目，这是值得纳入架构评审的新选项。</p>
-    <div class="src">📎 来源：<a href="https://blog.cloudflare.com/oidc-workers-bindings/" target="_blank" rel="noopener">[来源: The Cloudflare Blog]</a></div>
+    <div class="rank-row">
+      <div class="rank">06</div>
+      <div class="card-body">
+        <h3>TanStack Start 1.0 正式稳定：要求 Vite 8，宣称 SSR 吞吐提升 5.5 倍</h3>
+        <p>面向 React 与 Solid 的全栈框架 TanStack Start 发布 1.0 稳定版，要求 Vite 8，并带来相对 RC 的破坏性变更（例如移除 <code>useSession</code>）；React Server Components 仍处于实验状态。团队与第三方基准测试报告称，吞吐量相比早期构建和 React Router 有明显提升。准备评估全栈框架选型的团队可以开始用正式版做 PoC。</p>
+        <span class="src">📎 来源: <a href="https://www.infoq.com/news/2026/12/tanstack-start-v1-stable/" target="_blank" rel="noopener">[InfoQ]</a></span>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <div class="head"><span class="num">07</span><span class="title"><a href="https://x.com/xiaohu/status/2133032386518736907" target="_blank" rel="noopener">Hugging Face 发布 Diffusers.js：WebGPU 在浏览器里跑扩散模型</a></span></div>
-    <div class="badges"><span class="badge">前端/AI 推理</span><span class="badge new">开源</span><span class="badge src">小互</span></div>
-    <p>Diffusers.js 把文生图、视频和音乐生成搬进浏览器，全部基于 WebGPU 调用本地显卡，无需服务器也无需 API key，提示词与生成内容完全不离机。首版支持 Qwen-Image 2.1、FLUX.3 Klein、Wan 2.1 等 8 个模型家族，可直接读取 safetensors、GGUF 和 MLX 权重免去格式转换，并提供 257 个优化过的 WebGPU 底层算子。首次运行需下载数 GB 模型，推荐 Chrome/Edge；对想在网页端做本地生成的前端开发者是个低门槛入口。</p>
-    <div class="src">📎 来源：<a href="https://x.com/xiaohu/status/2133032386518736907" target="_blank" rel="noopener">[来源: 小互(@imxiaohu)]</a></div>
+    <div class="rank-row">
+      <div class="rank">07</div>
+      <div class="card-body">
+        <h3>GitHub PR Artifacts 公开预览：把可视化 Diff、性能报告挂到 PR</h3>
+        <p>GitHub 上线 PR Artifacts 公开预览，新增 Artifacts 标签页，可分享与 commit 关联的 Markdown 或交互式 HTML，包括可视化 diff、性能报告、代码导览（code tours）等。对需要把 benchmark、覆盖率截图、架构变更说明随代码一起评审的团队，这能显著减少「贴图到评论里」的碎片化协作。</p>
+        <span class="src">📎 来源: <a href="https://x.com/github/status/2133372891727077869" target="_blank" rel="noopener">[GitHub(@github)]</a></span>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <div class="head"><span class="num">08</span><span class="title"><a href="https://blog.jetbrains.com/pycharm/2026/12/the-state-of-python-2026-key-takeaways-and-ecosystem-trends/" target="_blank" rel="noopener">《State of Python 2026》发布：80% 主力 Python 开发者日常使用 AI</a></span></div>
-    <div class="badges"><span class="badge">生态报告</span><span class="badge">数据</span><span class="badge src">The JetBrains Blog</span></div>
-    <p>Python 软件基金会与 JetBrains PyCharm 团队联合发布的年度调查，收集了 180 多个国家、超过 15,000 名开发者在 2026 年 1–4 月的回答。报告指出，把 Python 作为主要语言的受访者中，80% 会经常使用 AI 工具，AI 已进入标准工作流；同时覆盖了本地环境管理、测试与部署方式的变化。可以把这份数据当作评估自己团队工作流和升级技术栈的基准参考。</p>
-    <div class="src">📎 来源：<a href="https://blog.jetbrains.com/pycharm/2026/12/the-state-of-python-2026-key-takeaways-and-ecosystem-trends/" target="_blank" rel="noopener">[来源: The JetBrains Blog]</a></div>
+    <div class="rank-row">
+      <div class="rank">08</div>
+      <div class="card-body">
+        <h3><span class="tag warn">安全</span>Node.js 26.15.1 修复 JSON.parse 中的严重漏洞</h3>
+        <p>Node.js 官方博客发布安全公告，26.15.1 版本修复了 <code>JSON.parse</code> 中的一个严重（critical）漏洞，同系列的 26.15.1 也是当前 LTS 线的最新补丁版本。公告正文未在本批数据中展开细节，但涉及核心解析函数且级别为 critical，建议使用 Node.js 26 LTS 的团队尽快升级并关注官方公告原文。</p>
+        <span class="src">📎 来源: <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener">[Node.js Blog]</a></span>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ============ 深度技术解读 ============ -->
-<section id="deep">
-  <h2>深度技术解读 <span class="idx">/ deep-dive // 2 topics</span></h2>
+<!-- ===================== 2. 深度技术解读 ===================== -->
+<section>
+  <h2><span class="num">02</span>深度技术解读</h2>
 
-  <div class="deep">
-    <h3>为让构建缓存初始化快 99%，Vercel 给 Linux 内核打了个补丁</h3>
-    <div class="lead">从「构建基础设施性能」谈：定位到内核回归问题，如何把部署关键路径压到毫秒级</div>
-    <p>Vercel 公布了持续 18 个月的构建/部署基础设施优化成绩单，但最出人意料的突破来自一次 Linux 内核层面的回归修复。他们的性能目标很明确：从代码到可访问 URL 的时间以毫秒计，因为 agent 工作流同样依赖快速的「改代码 → 验证 → 上线」闭环。</p>
-    <h4>已取得的优化</h4>
+  <div class="card deep">
+    <h3>用 Claude 把核心 Messages API 从 Python 迁到 Rust：一支「几乎不懂 Rust」的团队如何半年无感切换</h3>
+    <p>Anthropic 平台团队的 Arvin Aminpour 与 Bharat Mediratta 复盘了一次颇具争议的迁移：Messages API 是整个平台的中央通道，所有输出 token 都经过它；这套 Python 服务经过一年功能叠加后 CPU 曲线持续吃紧，团队内部甚至调侃它「像是为了吃满 CPU 而设计的」。按常规工程经验，在业务不停更的前提下原地重写这种核心服务，至少需要约 20 名熟悉系统的工程师、耗时两年，容错空间只有几个百分点——但现实是团队没有招一批 Rust 专家，负责重写的人自己也直言「几乎不懂 Rust」。</p>
     <ul>
-      <li>构建初始化时间降低 <span class="highlight">45%</span>，文件写入的 I/O 等待时间降低 <span class="highlight">75%</span>；</li>
-      <li>把构建缓存拆分成分片并行下载，再降低 <span class="highlight">30%</span>；</li>
-      <li>通过把工作移出关键路径，部署快了最多 <span class="highlight">7 秒</span>；</li>
-      <li>最新的收益来自一个「意想不到的地方」——Linux 内核中的一处性能回归，修复后构建缓存初始化快了 <span class="highlight">99%</span>。</li>
+      <li><b>从「拆任务」转为「给目标 + 验证闭环」</b>：最初有人提议让 Claude 主导迁移时团队也有疑虑，早期还在逐行人工评审；共同推进约三个月后，只要把外围框架搭好，Claude 就能承担主要工作。</li>
+      <li><b>目标、日志与遥测驱动</b>：用明确的迁移目标配合日志与遥测指标做验证，让每一步改动都有可观测的对照基线，而不是靠感觉判断新旧实现是否等价。</li>
+      <li><b>无感切换</b>：约半年完成重写并对外无感切换，验证了「核心性能敏感服务用 AI 辅助重写」在严格遥测闭环下是可行的。</li>
     </ul>
-    <h4>为什么值得开发者关注</h4>
-    <p>这类文章的价值不在具体补丁本身，而在于方法论：当上层优化榨干之后，继续深挖系统调用/内核路径仍可能有数量级收益；同时提醒我们，平台层面一个不起眼的内核回归，会以缓存初始化这样的形式放大到所有用户的部署延迟上。负责 CI/CD 或开发者平台的团队，值得把「构建冷启动路径」当作独立的性能指标来追踪。</p>
-    <div class="src">📎 来源：<a href="https://vercel.com/blog/patching-the-linux-kernel-for-99-faster-build-cache-initialization" target="_blank" rel="noopener">[来源: Vercel News]</a></div>
+    <p>对一线团队的启示：语言迁移的难点从来不只是语法，而是「行为等价性验证」。先把可观测性、流量对比和回滚路径建好，再谈让 AI 写多少代码。</p>
+    <span class="src">📎 来源: <a href="https://x.com/shao__meng/status/2133382986922127623" target="_blank" rel="noopener">[meng shao(@shao__meng)]</a></span>
   </div>
 
-  <div class="deep">
-    <h3>LeaseGuard：Raft 租约到底该怎么用</h3>
-    <div class="lead">分布式共识的经典难题 · 读操作如何既线性一致又不必每次走多数派</div>
-    <p>MongoDB 研究团队发文讨论 leader-based 共识协议（Paxos/Raft）里的读一致性难题：新 leader L1 已选出，但旧 leader L0 仍以为自己掌权，客户端写入 L1 后却从 L0 读到旧数据，违反 Read Your Writes。原始 Raft 论文的解法是每次读前 leader 与多数 follower 通信确认身份——保证正确，但代价高。</p>
-    <h4>问题本质</h4>
-    <p>核心是「如何证明自己仍是合法 leader」。基于租约（lease）的方案让 leader 在一段已知期限内假定自己有效，从而把多数派往返从每次读操作上省掉；难点在于时钟假设、租约续期与主备切换的边界条件，处理不好就会在故障切换窗口内破坏一致性。</p>
-    <h4>对实现者的启发</h4>
+  <div class="card deep">
+    <h3>阿里用 CRIU 给模型服务「存档」：7B 模型冷启动从 12 秒再砍到 6 秒</h3>
+    <p>在此前把 vLLM 启动从 2 分半压到 12 秒（拆分依赖导入、并行化步骤、保留编译缓存）之后，阿里技术团队遇到了边际收益递减，于是把问题从「怎样更快地完成初始化」改成「能不能不重复初始化」：在初始化结束的地方做一次进程级快照，下次直接恢复运行状态。</p>
     <ul>
-      <li>读多写少的有状态服务，读路径的多数派确认往往是主要延迟来源，租约是标准的权衡工具；</li>
-      <li>采用租约前必须先明确系统对时钟漂移的容忍度与安全边界；</li>
-      <li>选举、租约授予与续期必须作为一个整体来验证，不能只看正常路径。</li>
+      <li><b>快照内容远超模型权重</b>：需要保存整个应用程序状态，包括 Python 进程、CUDA 上下文、显存分配、编译进程池和各类连接，而不只是 checkpoint 里的参数。</li>
+      <li><b>已验证效果</b>：在样本测试中，单张 A10 上的 Qwen2.5-7B 在缩容到零副本、接到请求后，5.50 秒返回完整回答。</li>
+      <li><b>工程难点</b>：恢复要跨越容器边界，换卡场景下 CUDA 上下文与显存布局更复杂，文中也留了不少尚未解决的问题。</li>
     </ul>
-    <div class="src">📎 来源：<a href="https://www.mongodb.com/company/research/distributed-systems-research-group/leaseguard-raft-leases-done-right" target="_blank" rel="noopener">[来源: MongoDB Blog]</a></div>
+    <p>这组实践对做 serverless 推理、缩容到零的平台很有参考价值：冷启动优化的下一步往往是「状态快照恢复」而不是继续抠 import 时间。</p>
+    <span class="src">📎 来源: <a href="https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA==&amp;mid=2247513122&amp;idx=1&amp;sn=f01df2579975e6d8e7222a7e8df93758" target="_blank" rel="noopener">[阿里技术]</a></span>
   </div>
 </section>
 
-<!-- ============ 工具推荐 ============ -->
-<section id="tools">
-  <h2>工具推荐 <span class="idx">/ toolbox // 4 picks</span></h2>
-  <div class="grid two">
+<!-- ===================== 3. 工具推荐 ===================== -->
+<section>
+  <h2><span class="num">03</span>工具推荐</h2>
 
-    <div class="card tool">
-      <div class="head"><span class="title"><a href="https://www.infoq.com/news/2026/12/pixel-react-terminal/" target="_blank" rel="noopener">Pixel — 在终端里构建像素级图形应用的 React 工具包</a></span></div>
-      <div class="badges"><span class="badge">终端 UI</span><span class="badge">React + Rust</span></div>
-      <p>Zenbu-labs 开源的 Pixel 用 TypeScript React API 描述界面，底层由 Rust 渲染引擎基于 kitty graphics protocol 绘图，还内置 Chromium WebView 组件。支持 macOS/Linux（Windows 经 WSL）。它也是该公司终端浏览器项目的底座，适合想把 TUI 做得更有表现力的开发者。</p>
-      <div class="src">📎 <a href="https://www.infoq.com/news/2026/12/pixel-react-terminal/" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
-    </div>
+  <div class="card">
+    <h3><span class="tag tool">模型</span>Nemotron 3.5 Decision：给 Agent 做「要不要管」的概率判断</h3>
+    <p>NVIDIA 首个开源决策模型 Nemotron 3.5 Decision（8B）已上线 Ollama，主打在 Agent 内做路由、动作检查和工单优先级判断：一次前向即可对你给出的选项输出概率，而不是生成一段文本。适合替换「先让大模型写一段分析再解析结论」的昂贵分支。</p>
+    <pre><span class="cmd">$</span> ollama run nemotron-3.5-decision "Our checkout is down." --ask "Is this urgent?"</pre>
+    <span class="src">📎 来源: <a href="https://x.com/ollama/status/2133365444556029958" target="_blank" rel="noopener">[ollama(@ollama)]</a></span>
+  </div>
 
-    <div class="card tool">
-      <div class="head"><span class="title"><a href="https://www.infoq.com/news/2026/12/jaeger-ai-troubleshooting-otel/" target="_blank" rel="noopener">Jaeger v2.22 预览 AI 辅助排障</a></span></div>
-      <div class="badges"><span class="badge">可观测性</span><span class="badge">MCP</span></div>
-      <p>CNCF 毕业项目 Jaeger 首次集成 AI 辅助排障与 GenAI 可观测性：在 v2.22 实验特性中提供产品内自然语言助手、原生 MCP 工具、可复用的诊断 skills，以及面向生成式 AI 负载的专用 trace 视图。对已接入 OpenTelemetry 的团队，可以先用实验特性尝鲜。</p>
-      <div class="src">📎 <a href="https://www.infoq.com/news/2026/12/jaeger-ai-troubleshooting-otel/" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
-    </div>
+  <div class="card">
+    <h3><span class="tag tool">模型</span>EmbeddingGemma for Biomedicine：本地跑医疗文本/影像向量检索</h3>
+    <p>Google DeepMind 基于 Gemma 4 推出的开放嵌入模型，针对临床笔记、报告与影像检索优化，可在自有硬件上运行，数据不必离开内网。医疗健康类应用做 RAG 时可以本地拉取并接入现有向量库。</p>
+    <pre><span class="cmd">$</span> ollama pull embeddinggemma-biomed</pre>
+    <span class="src">📎 来源: <a href="https://x.com/ollama/status/2133625030491975831" target="_blank" rel="noopener">[ollama(@ollama)]</a></span>
+  </div>
 
-    <div class="card tool">
-      <div class="head"><span class="title"><a href="https://simonwillison.net/2026/Dec/16/datasette/" target="_blank" rel="noopener">Datasette 1.0a49：列提取 + 权限调试</a></span></div>
-      <div class="badges"><span class="badge">数据工具</span><span class="badge">Python</span></div>
-      <p>新版本最大的功能是 column extraction：从表中选择一列或多列抽取到另一张表，并用外键引用。还新增 API explorer，以及改进的权限检查追踪机制——Datasette 会记录最近 200 次权限检查，拥有 <code>permissions-debug</code> 权限的用户可据此调试权限策略，且核心已能把真正起门禁作用的检查标记为「已使用」，减少噪音。</p>
-      <div class="src">📎 <a href="https://simonwillison.net/2026/Dec/16/datasette/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a></div>
-    </div>
+  <div class="card">
+    <h3><span class="tag tool">本地编码</span>JetBrains Junie Local：12 GB 显存跑 Qwen4-35B-A3B，保留完整编码质量</h3>
+    <p>JetBrains 把 Qwen4-35B-A3B（总参数 35B、激活 3B）和 Inkling-2-Mini 压到 12 GB 显存，支持最高 500K token 上下文与 FP8 编码质量。官方数据：12 GB RTX 4070 SUPER 上 prefill/decode 达 4410/167 tok/s，16 GB RTX 5070 Ti 达 6869/324 tok/s，24 GB RTX 3090 decode 321 tok/s，长上下文下系统内存仍控制在 20 GiB 内。Junie Local 已以 early preview 提供体验（NVIDIA 上是优化版 Strata fork，macOS 用 Splash）。</p>
+    <span class="src">📎 来源: <a href="https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/" target="_blank" rel="noopener">[The JetBrains Blog]</a></span>
+  </div>
 
-    <div class="card tool">
-      <div class="head"><span class="title"><a href="https://devblogs.microsoft.com/webiq/what-is-microsoft-web-iq" target="_blank" rel="noopener">Microsoft Web IQ — 面向 Agent 的 Web 搜索与 grounding API</a></span></div>
-      <div class="badges"><span class="badge">Agent 基础设施</span><span class="badge">REST / MCP</span></div>
-      <p>Web IQ 提供 AI 原生的网页搜索与 grounding 接口：agent 通过 REST 或 MCP 提问，拿到带排序、可引用的证据（网页段落、新闻、图片、视频、地点、天气）再交给任意模型。它支撑 Copilot 和 ChatGPT，任何拥有付费 Azure 订阅的开发者今天即可调用。</p>
-      <div class="src">📎 <a href="https://devblogs.microsoft.com/webiq/what-is-microsoft-web-iq" target="_blank" rel="noopener">[来源: Microsoft for Developers]</a></div>
-    </div>
+  <div class="card">
+    <h3><span class="tag tool">调试</span>LangChain Raven-1：专门分析 Agent 轨迹的小模型</h3>
+    <p>LangChain 发布首个 trajectory model「Raven-1」，用于分析 Claude Code、Codex 等 Agent 的执行轨迹：可以定位出错步骤、被纠正的地方、技能需要更新的位置等。官方宣称达到 Opus 5.5 约 90% 的评测准确率，成本低约 450 倍，并在 OpenRouter 上免费开放数周；配套开源了 <code>agent-trace-analyzer</code> Skill。之所以有价值：过去把 LangSmith trace 整段丢给 Claude 分析非常耗 token，专门模型让「每次都评测」变得可负担。</p>
+    <span class="src">📎 来源: <a href="https://www.youtube.com/watch?v=WROpppUJ_Hc" target="_blank" rel="noopener">[LangChain]</a> · <a href="https://x.com/dongxi_nlp/status/2133322353648050281" target="_blank" rel="noopener">[马东锡 NLP(@dongxi_nlp)]</a></span>
+  </div>
 
+  <div class="card">
+    <h3><span class="tag tool">Agent 环境</span>GitHub Copilot 云端沙箱：终端、端口转发、computer use 与会话续接</h3>
+    <p>GitHub 演示了 Copilot 云端沙箱的新形态：内置完整终端，支持自动与手动端口转发，并配有独立桌面和浏览器用于 computer use；用户可随时点击「Take control」接管实时桌面，也能在手机、Web 等不同 Copilot 入口无缝继续同一个云会话。对需要长时运行端到端测试、又不想占用本机环境的开发者很实用。</p>
+    <span class="src">📎 来源: <a href="https://www.youtube.com/watch?v=4CIaCuhVhyc" target="_blank" rel="noopener">[GitHub]</a></span>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag tool">迁移</span>Rust Anything：用「行为录制 + 回放」约束 Agent 做增量 Rust 迁移</h3>
+    <p>开源的 harness 与 MCP server，引导编码 Agent 把现有代码迁移到 Rust：先录制现有应用的行为，在 Rust 版本匹配所有录制的用例之前阻止部署。基准显示 CLI 和 server 负载加速明显，但单次调用因为 FFI 开销反而更慢，一些工程师也批评「一对一移植」的做法。适合把遗留服务迁 Rust 时作为行为等价性守门员。</p>
+    <span class="src">📎 来源: <a href="https://www.infoq.com/news/2026/12/automated-rust-transcoding/" target="_blank" rel="noopener">[InfoQ]</a></span>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag tool">嵌入式 + Agent</span>CLion + Renode：让 AI Agent 通过 MCP 配置并调试仿真 STM32</h3>
+    <p>JetBrains 演示了在 CLion 中借助 JetBrains Air，让 AI Agent 通过 MCP 访问 IDE 工具，三句 prompt 完成开源仿真框架 Renode 的 STM32F4-Discovery 环境配置、运行 ST 官方示例，并定位一个 HardFault。手头没有开发板时，这条「仿真器 + MCP + IDE」的组合是验证固件的低成本路径。</p>
+    <span class="src">📎 来源: <a href="https://blog.jetbrains.com/clion/2026/12/renode-stm32/" target="_blank" rel="noopener">[The JetBrains Blog]</a></span>
   </div>
 </section>
 
-<!-- ============ 实践指南 ============ -->
-<section id="guide">
-  <h2>实践指南 <span class="idx">/ playbook // 5 practices</span></h2>
+<!-- ===================== 4. 实践指南 ===================== -->
+<section>
+  <h2><span class="num">04</span>实践指南</h2>
 
-  <div class="card guide">
-    <div class="head"><span class="title">用 Evals 验证你的 Copilot Skills，而不是凭感觉</span></div>
-    <div class="badges"><span class="badge">测试/CI</span><span class="badge src">The GitHub Blog</span></div>
-    <p>GitHub 给出了一套工作流：从自己工作中选一个真实任务或使用官方示例 → 定义「好结果」的标准 → 在 GitHub Copilot Evals（通过对话式 Evals Canvas 创建、运行、审阅）中把这些期望写成 eval → 构建 skill → 跑 eval 找出问题并迭代 → 对比同一 skill 在不同模型下的表现。核心观点：skill 在不同输入和不同模型下是否都做对，只有 eval 能回答；如果只在单一 prompt 上手工验证，很容易漏掉边界情况。</p>
-    <div class="src">📎 <a href="https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/" target="_blank" rel="noopener">[来源: The GitHub Blog]</a></div>
+  <div class="card">
+    <h3><span class="tag practice">评测</span>用自家已合并 PR 评测 Coding Agent：UberBench 的做法</h3>
+    <p>Uber 内部超过 70% 的 PR 已归因于本地或云端 Coding Agent，2 月至 10 月每周 Agent 请求量增长 15 倍。他们从三大 monorepo（<code>go-code</code>、<code>java-code</code>、<code>uber-one</code>，单个 Go 仓库工作区超 40 GB）的已合并 PR 中抽样，建成 1075 条真实任务（Go 363、Java 416、Python 296），横评 5 家厂商 19 款模型。关键做法：</p>
+    <ul>
+      <li><b>防泄题</b>：把 PR 描述改写成只讲业务目标的任务指令；标准补丁拆成修复代码与隐藏测试，并预先验证「只加测试必失败、打上标准补丁可通过编译与 lint」。</li>
+      <li><b>贴近真实循环</b>：在真实沙箱里跑完整多轮开发（平均约 35 轮，单任务消耗 70 万–900 万输入 token，耗时 2.5–23 分钟）。</li>
+      <li><b>结论</b>：同档分数下不同模型成本相差超过 5 倍——选模型必须用自己的代码库和账单一起来算。</li>
+    </ul>
+    <span class="src">📎 来源: <a href="https://x.com/shao__meng/status/2133373918052548825" target="_blank" rel="noopener">[meng shao(@shao__meng)]</a></span>
   </div>
 
-  <div class="card guide">
-    <div class="head"><span class="title">给 MCP Server 做隐私加固的六阶段 Runbook</span></div>
-    <div class="badges"><span class="badge">安全</span><span class="badge src">InfoQ</span></div>
-    <p>InfoQ 文章针对「MCP server 返回的个人数据超出任务所需」这一常见风险，提出六阶段工程手册：数据分类 → 按用途限定工具范围（purpose-scoped tools）→ 约束响应 schema 与返回量 → 模型边界控制 → 审计日志 → 在 CI 中运行金丝雀测试。文中用合成客服场景给出参考实现，可直接作为内部 MCP server 的安全检查清单。</p>
-    <div class="src">📎 <a href="https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/" target="_blank" rel="noopener">[来源: InfoQ]</a></div>
+  <div class="card">
+    <h3><span class="tag practice">评测</span>Agent 失败分析两条线：NVIDIA AutoFA 与 Google Cloud 的领域调优法</h3>
+    <p>NVIDIA 开源的 AutoFA 专注自动化失败分析：读取评测轨迹（支持 NeMo Gym、Harbor 目录、远程 EvalRDL），同时跑「自下而上」的失败发现（驱动 Claude Code/Codex 阅读轨迹、自动写可复用 Python 检测器）和「自上而下」的分类标注（按固定分类体系打主因标签，区分模型失误与框架失误），并把结果沉淀为检测器和知识库；它还提供前置作弊筛查、成功/失败轨迹的 token 与工具调用效率对比。</p>
+    <p>Google Cloud AI 团队则强调：通用内置 AutoRater 只适合初筛。在 24 组往返订票模拟测试中（人工复核 19 组有故障），AutoRater 漏抓业务特有规则（7 组拆单会话共 21 次打分只抓到 1 次）、误杀合理边界，且同一批数据跑 3 遍有 7 组结论翻转。按业务领域做三步校准后，判分波动从 7/24 降到 1/24，通过率提升到 72%。建议：评测指标要当 Agent 的规格书来维护，而不是直接用通用评审器。</p>
+    <span class="src">📎 来源: <a href="https://x.com/shao__meng/status/2133377080004153758" target="_blank" rel="noopener">[meng shao(@shao__meng)]</a> · <a href="https://x.com/shao__meng/status/2133393604794270089" target="_blank" rel="noopener">[meng shao(@shao__meng)]</a></span>
   </div>
 
-  <div class="card guide">
-    <div class="head"><span class="title">别再把生产限制写在 System Prompt 里：ADK 运行时控制速查</span></div>
-    <div class="badges"><span class="badge">Agent 工程</span><span class="badge src">Cloud Blog</span></div>
-    <p>Google Cloud 指出，agent 上线后出问题往往不是模型能力问题，而是运行时失配：一次格式错误的 tool call 就可能带来意外推理账单、拖慢其他用户响应或卡住上线。文章给出一张「故障模式 → ADK 运行时控制」的对照速查表，主张用应用代码直接执行上限，而不是依赖提示词里的「不要循环调用同一个工具超过两次」这类软约束。</p>
-    <div class="src">📎 <a href="https://cloud.google.com/blog/topics/developers-practitioners/which-adk-runtime-control-to-choose-and-when/" target="_blank" rel="noopener">[来源: Cloud Blog]</a></div>
+  <div class="card">
+    <h3><span class="tag practice">发布</span>Stripe Database Mirroring：拿生产流量实测数据库变更</h3>
+    <p>Stripe 的 DocDB 跑在 2000 多个多租户 MongoDB 分片上，要求 99.999% API 可用性。传统「预发合成流量 + 分阶段灰度」无法复现多租户热点写入带来的真实压力，于是团队在独立镜像分片上由数据库代理异步复制线上流量，应用仍只接收源分片响应，工程师可在镜像上自由换 MongoDB 版本、硬件规格或存储参数。加速手段也包括：直接改写 <code>_mdb_catalog</code> 给集合分配新库名以快速复制快照、链式分块同步把单节点吞吐提升约 4.5 倍（20 TB 分片从「几天」压到 9 小时）、oplog 追平后切入异步镜像。数据库大版本升级前值得借鉴的模式。</p>
+    <span class="src">📎 来源: <a href="https://x.com/shao__meng/status/2133414440817266915" target="_blank" rel="noopener">[meng shao(@shao__meng)]</a></span>
   </div>
 
-  <div class="card guide">
-    <div class="head"><span class="title">混合多家 AI 做 Code Review 是否更好？JetBrains 的实验数据</span></div>
-    <div class="badges"><span class="badge">Code Review</span><span class="badge">实验</span><span class="badge src">The JetBrains Blog</span></div>
-    <p>JetBrains 在内部类 SWE-Bench 任务上对比单供应商与跨供应商的 code review 流程：在 IntelliJ Ultimate 任务上，跨供应商 review（含一个 oracle 判断评论是否应被采纳）相比单供应商额外挽救了 11% 的任务，而单供应商为 6%。结论不是「越多模型越好」这么简单，而是要结合 reviewer 选择与评论采纳机制，因为不同模型的专长来自不同的训练数据和任务。</p>
-    <div class="src">📎 <a href="https://blog.jetbrains.com/research/2026/12/multi-code-review/" target="_blank" rel="noopener">[来源: The JetBrains Blog]</a></div>
+  <div class="card">
+    <h3><span class="tag practice">效能</span>AI 写代码变快了，瓶颈搬到了 CI 与人工评审</h3>
+    <p>Atlassian 联合 DX 发布的 AI SDLC Index（覆盖 180–630 家企业）显示了几个值得团队对照的数据：开发者用 AI 最多的任务是修 Bug（20.2%）、架构设计与规划（11.9%）、代码评审（10.6%）、写文档（10.5%）、重构重写（10.3%），真正从零写新功能只占 4.2%；AI 代码占比接近七成，人均 PR 评审量上涨 74%，等待评审时间拉长 3 倍。开发者仍有 20% 工作时间损耗在研发摩擦上（约 409 小时/年/人），前两大卡点是 CI 等待与代码评审等待（各 86.5 小时/年），其后是理解代码（71.5 小时/年）。结论很直接：投资 CI 并行度、评审分流和代码可读性，比继续催 AI 产出代码更能提升端到端吞吐。</p>
+    <span class="src">📎 来源: <a href="https://x.com/shao__meng/status/2133387689458286884" target="_blank" rel="noopener">[meng shao(@shao__meng)]</a></span>
   </div>
 
-  <div class="card guide">
-    <div class="head"><span class="title">自托管 CI/CD 仍是主流：数据与 8 个工具清单</span></div>
-    <div class="badges"><span class="badge">CI/CD</span><span class="badge">DevOps</span><span class="badge src">The JetBrains Blog</span></div>
-    <p>JetBrains《State of Developer Ecosystem 2026》数据显示，73% 的开发者的主力 CI/CD 工具是自托管的（自有硬件 30.5% + 自管云实例 42.3%），只有 24% 使用完全托管的云服务，且自托管占比从 2025 年的 69% 继续上升。文章据此盘点了 8 个值得考虑的自托管 CI/CD 工具。同期还有 Vercel Flags 的运维细节值得留意：<code>@vercel/flags-core</code> 1.6.0 起才会上报 flag 评估记录，撤销 SDK key 前可先查近三天用量，但旧客户端不上报意味着空结果不能保证 key 未被使用。</p>
-    <div class="src">📎 <a href="https://blog.jetbrains.com/teamcity/2026/12/best-self-hosted-ci-cd-tools/" target="_blank" rel="noopener">[来源: The JetBrains Blog]</a> · <a href="https://vercel.com/changelog/vercel-flags-now-shows-sdk-key-usage" target="_blank" rel="noopener">[来源: Vercel News]</a></div>
+  <div class="card">
+    <h3><span class="tag practice">Agent 工具链</span>给 Agent 接实时网页数据：用同步 HTTP 替换异步任务轮询</h3>
+    <p>RepoScout 的案例展示了把网页搜索与正文提取放进 Agent 执行循环的做法：传统爬虫接口要「启动任务 → 等待完成 → 取数据集」三步，在频繁查资料的循环里节奏很拖沓；Apify Server Actors 直接暴露 HTTP 端点，请求即返回结果，且单次请求不占账号并发任务配额。它用了 Web Search（发现候选仓库）与 Web Fetch（抓取主页、文档、许可证和活跃度并转 Markdown）两个接口，对互相独立的页面默认 3 并发拉取，并结合硬性筛选条件避免对比跑偏。改造成本低、收益直观。</p>
+    <span class="src">📎 来源: <a href="https://x.com/shao__meng/status/2133361393571430712" target="_blank" rel="noopener">[meng shao(@shao__meng)]</a></span>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag practice">排障</span>Vercel 追查构建 2 秒卡顿，最终给 Linux 内核提了补丁</h3>
+    <p>Vercel 通过构建链路 trace 定位到一个 2 秒的异常停顿，追查发现是 Linux 内核回归，随后自行打补丁并提交上游修复。修复后构建初始化平均快 2.3 秒，P99 快 14 秒。实践点：当性能优化进入「每次只省一点」的阶段，完善 trace 并敢于往下一层（运行时、内核）追，才可能拿到数量级收益。</p>
+    <span class="src">📎 来源: <a href="https://x.com/rauchg/status/2133314906212745528" target="_blank" rel="noopener">[Guillermo Rauch(@rauchg)]</a></span>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag practice">安全</span>代理头该信谁：X-Forwarded-* 与 RFC 7239 Forwarded 的取舍</h3>
+    <p>Spring 团队梳理了两类转发头：<code>X-Forwarded-*</code> 是事实标准，2014 年 RFC 7239 定义了标准 <code>Forwarded</code> 头，Spring MVC、WebFlux 以及 Jetty、Reactor Netty 都支持两者。调查发现，尽管标准存在已久，多数反向代理、服务器和框架的处理并不一致；核心安全前提是：转发头只能由受信任的代理设置，绝不能直接接受来自外部的值。应用层与服务端在配置 forwarded header 策略时，建议明确信任边界并做一致性测试，避免 IP 伪造与重定向问题。</p>
+    <span class="src">📎 来源: <a href="https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults" target="_blank" rel="noopener">[Spring]</a></span>
   </div>
 </section>
 
-<!-- ============ 参考链接汇总 ============ -->
-<section id="refs">
-  <h2>参考链接汇总 <span class="idx">/ references</span></h2>
-  <ol class="refs">
-    <li><a href="https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents" target="_blank" rel="noopener">Agent Plugins 1.1 brings portable hooks to agents</a> <span class="rfeed">· Vercel News</span></li>
-    <li><a href="https://vercel.com/changelog/harnessagent-v2-durable-execution" target="_blank" rel="noopener">HarnessAgent v2 adds durable execution</a> <span class="rfeed">· Vercel News</span></li>
-    <li><a href="https://x.com/aisdk/status/2133290895147720991" target="_blank" rel="noopener">HarnessAgent v2 is now available in the AI SDK with native durable execution</a> <span class="rfeed">· AI SDK(@aisdk)</span></li>
-    <li><a href="https://x.com/OpenAIDevs/status/2133268232807358505" target="_blank" rel="noopener">"Approve for me" is the default approval setting in the Codex desktop app</a> <span class="rfeed">· OpenAI Developers(@OpenAIDevs)</span></li>
-    <li><a href="https://x.com/OpenAIDevs/status/2133268244849184933" target="_blank" rel="noopener">A separate AI reviewer checks eligible actions against your request and workspace policies</a> <span class="rfeed">· OpenAI Developers(@OpenAIDevs)</span></li>
-    <li><a href="https://www.infoq.com/news/2026/12/github-agent-host-protocol/" target="_blank" rel="noopener">Github Introduces Agent Host Protocol for Cross-Device AI Agent Sessions</a> <span class="rfeed">· InfoQ</span></li>
-    <li><a href="https://x.com/LangChain/status/2133256911893983259" target="_blank" rel="noopener">raven-1 is our new Trajectory Model for evaluating agents in production</a> <span class="rfeed">· LangChain(@LangChainAI)</span></li>
-    <li><a href="https://x.com/LangChain/status/2133256913634709806" target="_blank" rel="noopener">Here's how we built raven-1 to evaluate agent trajectories</a> <span class="rfeed">· LangChain(@LangChainAI)</span></li>
-    <li><a href="https://blog.cloudflare.com/oidc-workers-bindings/" target="_blank" rel="noopener">You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers</a> <span class="rfeed">· The Cloudflare Blog</span></li>
-    <li><a href="https://x.com/xiaohu/status/2133032386518736907" target="_blank" rel="noopener">Hugging Face 刚发了 Diffusers.js，把文生图、视频和音乐生成全搬进了浏览器</a> <span class="rfeed">· 小互(@imxiaohu)</span></li>
-    <li><a href="https://blog.jetbrains.com/pycharm/2026/12/the-state-of-python-2026-key-takeaways-and-ecosystem-trends/" target="_blank" rel="noopener">The State of Python 2026: Key Takeaways and Ecosystem Trends</a> <span class="rfeed">· The JetBrains Blog</span></li>
-    <li><a href="https://vercel.com/blog/patching-the-linux-kernel-for-99-faster-build-cache-initialization" target="_blank" rel="noopener">Patching the Linux kernel for 99% faster build cache initialization</a> <span class="rfeed">· Vercel News</span></li>
-    <li><a href="https://www.mongodb.com/company/research/distributed-systems-research-group/leaseguard-raft-leases-done-right" target="_blank" rel="noopener">LeaseGuard: Raft Leases Done Right!</a> <span class="rfeed">· MongoDB | Blog</span></li>
-    <li><a href="https://www.infoq.com/news/2026/12/pixel-react-terminal/" target="_blank" rel="noopener">Pixel: A React Toolkit for Pixel-Perfect Graphical Apps That Run Inside the Terminal</a> <span class="rfeed">· InfoQ</span></li>
-    <li><a href="https://www.infoq.com/news/2026/12/jaeger-ai-troubleshooting-otel/" target="_blank" rel="noopener">Jaeger Previews AI-Assisted Troubleshooting for OpenTelemetry Traces</a> <span class="rfeed">· InfoQ</span></li>
-    <li><a href="https://simonwillison.net/2026/Dec/16/datasette/" target="_blank" rel="noopener">datasette 1.0a49</a> <span class="rfeed">· Simon Willison's Weblog</span></li>
-    <li><a href="https://devblogs.microsoft.com/webiq/what-is-microsoft-web-iq" target="_blank" rel="noopener">What is Microsoft Web IQ? Web grounding powering ChatGPT, Mistral and Copilot</a> <span class="rfeed">· Microsoft for Developers</span></li>
-    <li><a href="https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/" target="_blank" rel="noopener">How to use evals to make GitHub Copilot more effective</a> <span class="rfeed">· The GitHub Blog</span></li>
-    <li><a href="https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/" target="_blank" rel="noopener">Building Privacy-Aware MCP Servers: An Engineering Runbook</a> <span class="rfeed">· InfoQ</span></li>
-    <li><a href="https://cloud.google.com/blog/topics/developers-practitioners/which-adk-runtime-control-to-choose-and-when/" target="_blank" rel="noopener">Which ADK runtime control to choose and when</a> <span class="rfeed">· Cloud Blog</span></li>
-    <li><a href="https://blog.jetbrains.com/research/2026/12/multi-code-review/" target="_blank" rel="noopener">Does Mixing AI Providers Improve Code Review?</a> <span class="rfeed">· The JetBrains Blog</span></li>
-    <li><a href="https://blog.jetbrains.com/teamcity/2026/12/best-self-hosted-ci-cd-tools/" target="_blank" rel="noopener">8 Best Self-Hosted CI/CD Tools for 2027</a> <span class="rfeed">· The JetBrains Blog</span></li>
-    <li><a href="https://vercel.com/changelog/vercel-flags-now-shows-sdk-key-usage" target="_blank" rel="noopener">Vercel Flags now shows SDK key usage</a> <span class="rfeed">· Vercel News</span></li>
-  </ol>
+<!-- ===================== 5. 参考链接汇总 ===================== -->
+<section>
+  <h2><span class="num">05</span>参考链接汇总</h2>
+  <div class="card">
+    <ul class="refs">
+      <li><span class="feed">[InfoQ]</span><a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&amp;mid=2651299609&amp;idx=3&amp;sn=9afb7bf4f99252b734fb73e15bff5e8f" target="_blank" rel="noopener">Vercel 为 Agent 重做 UI 基础设施：React、Vue、Svelte 共用一套行为</a></li>
+      <li><span class="feed">[Viking(@vikingmute)]</span><a href="https://x.com/vikingmute/status/2133570748971172155" target="_blank" rel="noopener">OpenCode 新版发布：no more electron，全原生重写</a></li>
+      <li><span class="feed">[The JetBrains Blog]</span><a href="https://blog.jetbrains.com/idea/2026/12/java-and-kotlin-by-intellij-idea-comes-to-neovim-an-early-holiday-gift/" target="_blank" rel="noopener">Java and Kotlin by IntelliJ IDEA Comes to Neovim</a></li>
+      <li><span class="feed">[Spring]</span><a href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents" target="_blank" rel="noopener">Spring Tools for coding agents: Ten things to ask your agent</a></li>
+      <li><span class="feed">[Cloud Blog]</span><a href="https://cloud.google.com/blog/products/databases/postgresql-19-now-available-on-cloud-sql/" target="_blank" rel="noopener">What's new in PostgreSQL 19, now available in Cloud SQL</a></li>
+      <li><span class="feed">[InfoQ]</span><a href="https://www.infoq.com/news/2026/12/tanstack-start-v1-stable/" target="_blank" rel="noopener">TanStack Start 1.0 Ships as Stable</a></li>
+      <li><span class="feed">[GitHub(@github)]</span><a href="https://x.com/github/status/2133372891727077869" target="_blank" rel="noopener">PR artifacts are now in public preview</a></li>
+      <li><span class="feed">[Node.js Blog]</span><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener">Node.js 26.15.1 fixes a critical vulnerability in JSON.parse</a></li>
+      <li><span class="feed">[meng shao(@shao__meng)]</span><a href="https://x.com/shao__meng/status/2133382986922127623" target="_blank" rel="noopener">Anthropic 把 Messages API 从 Python 迁到 Rust</a></li>
+      <li><span class="feed">[阿里技术]</span><a href="https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA==&amp;mid=2247513122&amp;idx=1&amp;sn=f01df2579975e6d8e7222a7e8df93758" target="_blank" rel="noopener">从 12 秒到 6 秒，用 CRIU 再次压缩一半模型启动时间</a></li>
+      <li><span class="feed">[ollama(@ollama)]</span><a href="https://x.com/ollama/status/2133365444556029958" target="_blank" rel="noopener">Nemotron 3.5 Decision is now on Ollama</a></li>
+      <li><span class="feed">[ollama(@ollama)]</span><a href="https://x.com/ollama/status/2133625030491975831" target="_blank" rel="noopener">EmbeddingGemma for Biomedicine is now on Ollama</a></li>
+      <li><span class="feed">[The JetBrains Blog]</span><a href="https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/" target="_blank" rel="noopener">Running Qwen4-35B-A3B on a 12 GB GPU with full coding quality</a></li>
+      <li><span class="feed">[LangChain]</span><a href="https://www.youtube.com/watch?v=WROpppUJ_Hc" target="_blank" rel="noopener">Mining Agent Traces (Claude Code, Codex) with Raven-1</a></li>
+      <li><span class="feed">[马东锡 NLP(@dongxi_nlp)]</span><a href="https://x.com/dongxi_nlp/status/2133322353648050281" target="_blank" rel="noopener">LangChain 发布 Trajectory Model raven-1</a></li>
+      <li><span class="feed">[GitHub]</span><a href="https://www.youtube.com/watch?v=4CIaCuhVhyc" target="_blank" rel="noopener">GitHub Copilot in the cloud: sandboxes, computer use, session continuity</a></li>
+      <li><span class="feed">[InfoQ]</span><a href="https://www.infoq.com/news/2026/12/automated-rust-transcoding/" target="_blank" rel="noopener">Rust Anything Automates Incremental Rust Migrations</a></li>
+      <li><span class="feed">[The JetBrains Blog]</span><a href="https://blog.jetbrains.com/clion/2026/12/renode-stm32/" target="_blank" rel="noopener">Configuring and Debugging an Emulated STM32 With an AI Agent in CLion</a></li>
+      <li><span class="feed">[meng shao(@shao__meng)]</span><a href="https://x.com/shao__meng/status/2133373918052548825" target="_blank" rel="noopener">Uber 用自家已合并 PR 评测 Coding Agent</a></li>
+      <li><span class="feed">[meng shao(@shao__meng)]</span><a href="https://x.com/shao__meng/status/2133377080004153758" target="_blank" rel="noopener">NVIDIA 开源 Agent 失败分析工具 AutoFA</a></li>
+      <li><span class="feed">[meng shao(@shao__meng)]</span><a href="https://x.com/shao__meng/status/2133393604794270089" target="_blank" rel="noopener">按业务领域调优 Agent 评测指标</a></li>
+      <li><span class="feed">[meng shao(@shao__meng)]</span><a href="https://x.com/shao__meng/status/2133414440817266915" target="_blank" rel="noopener">Stripe 工程揭秘：Database Mirroring</a></li>
+      <li><span class="feed">[meng shao(@shao__meng)]</span><a href="https://x.com/shao__meng/status/2133387689458286884" target="_blank" rel="noopener">Atlassian 发布 AI SDLC 指数（DX 数据）</a></li>
+      <li><span class="feed">[meng shao(@shao__meng)]</span><a href="https://x.com/shao__meng/status/2133361393571430712" target="_blank" rel="noopener">用 Apify Server Actors 打造 GitHub 调研工具 RepoScout</a></li>
+      <li><span class="feed">[Guillermo Rauch(@rauchg)]</span><a href="https://x.com/rauchg/status/2133314906212745528" target="_blank" rel="noopener">Vercel 诊断并修复 Linux 内核回归</a></li>
+      <li><span class="feed">[Spring]</span><a href="https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults" target="_blank" rel="noopener">The X-Forwarded-* vs Forwarded Header Conundrum</a></li>
+    </ul>
+  </div>
 </section>
 
 <footer>
-  由 tech-daily-generator 生成 · 角色：开发者实践版（developer_practice）· 数据时间：2026-12-16 23:36:59
+  由 tech-daily-generator 生成 · 角色：开发者实践版 · 数据窗口 2026-12-16 21:34 ~ 2026-12-17 21:34 UTC+8
 </footer>
 
 </div>
