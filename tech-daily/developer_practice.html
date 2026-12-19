@@ -3,417 +3,575 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>开发者实践版 · 科技日报 2026-12-18</title>
+<title>开发者实践版 · 科技日报 — 2026-12-19</title>
 <style>
   :root {
     --bg: #0d1117;
     --panel: #161b22;
-    --panel2: #1c2430;
+    --panel-alt: #1c2128;
     --border: #30363d;
-    --text: #e6edf3;
+    --text: #c9d1d9;
     --muted: #8b949e;
+    --accent: #58a6ff;
     --green: #3fb950;
-    --blue: #58a6ff;
-    --amber: #d29922;
+    --yellow: #d29922;
     --purple: #bc8cff;
     --red: #f85149;
+    --code-bg: #0b0f14;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", "PingFang SC", "Microsoft YaHei", monospace;
-    line-height: 1.75;
+    font-family: var(--mono);
     font-size: 15px;
+    line-height: 1.85;
   }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
-  header {
+  .container { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+  a { color: var(--accent); text-decoration: none; word-break: break-word; }
+  a:hover { text-decoration: underline; }
+
+  header.hero {
     border: 1px solid var(--border);
+    background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
     border-radius: 10px;
-    background: linear-gradient(180deg, #121a24 0%, var(--panel) 100%);
-    padding: 28px 28px 22px;
-    margin-bottom: 28px;
+    padding: 28px 26px;
+    margin-bottom: 26px;
+    position: relative;
+    overflow: hidden;
   }
-  header h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: 0.5px; }
-  header h1 .accent { color: var(--green); }
-  .meta { color: var(--muted); font-size: 13px; }
-  .meta span { margin-right: 16px; }
+  header.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--accent), var(--purple));
+  }
+  .window-dots { display: flex; gap: 8px; margin-bottom: 18px; }
+  .window-dots span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot-red { background: #ff5f56; }
+  .dot-yellow { background: #ffbd2e; }
+  .dot-green { background: #27c93f; }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    color: #e6edf3;
+    letter-spacing: 0.5px;
+  }
+  h1 .prompt { color: var(--green); }
+  .subtitle { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; }
   .badge {
     display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 12px;
     border: 1px solid var(--border);
-    background: var(--panel2);
-    color: var(--blue);
+    background: var(--panel-alt);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 12px;
+  }
+  .badge.green { color: var(--green); border-color: rgba(63,185,80,.4); }
+  .badge.blue { color: var(--accent); border-color: rgba(88,166,255,.4); }
+  .badge.purple { color: var(--purple); border-color: rgba(188,140,255,.4); }
+  .badge.yellow { color: var(--yellow); border-color: rgba(210,153,34,.4); }
+
+  section { margin-bottom: 40px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    color: #e6edf3;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .section-title .hash { color: var(--green); }
+  .section-title .en { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: auto; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .card:hover { border-color: #484f58; }
+  .item-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+  .item-num {
+    color: var(--yellow);
+    font-weight: bold;
+    font-size: 13px;
+    border: 1px solid rgba(210,153,34,.35);
+    border-radius: 4px;
+    padding: 1px 7px;
+    white-space: nowrap;
+  }
+  .item-title { color: #e6edf3; font-size: 16px; font-weight: bold; margin: 0; }
+  .src {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: block;
+  }
+  .src a { color: var(--accent); }
+  .src .tag {
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0 6px;
     margin-right: 6px;
+    color: var(--muted);
+    font-size: 11px;
   }
-  h2 {
-    margin: 40px 0 16px;
-    font-size: 19px;
-    color: var(--green);
-    border-left: 3px solid var(--green);
-    padding-left: 10px;
+  .card p { margin: 6px 0; }
+  .card ul { margin: 8px 0 4px; padding-left: 20px; }
+  .card li { margin: 4px 0; }
+  .hl { color: var(--green); }
+  .hl-blue { color: var(--accent); }
+  .hl-yellow { color: var(--yellow); }
+  .hl-purple { color: var(--purple); }
+  code {
+    font-family: var(--mono);
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 13px;
+    color: #ffa657;
   }
-  h2 .num { color: var(--muted); font-size: 13px; margin-right: 8px; }
-  h3 { margin: 0 0 6px; font-size: 16px; color: var(--text); }
-  .item {
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #c9d1d9;
+  }
+  pre .c { color: var(--muted); }
+  pre .k { color: #ff7b72; }
+  pre .fn { color: #d2a8ff; }
+  pre .s { color: #a5d6ff; }
+  pre .n { color: #79c0ff; }
+  pre .ok { color: #3fb950; }
+
+  .deep-dive {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .deep-dive h3 { margin: 0 0 8px; color: #e6edf3; font-size: 18px; }
+  .deep-dive h4 { margin: 18px 0 6px; color: var(--purple); font-size: 14px; }
+  .callout {
+    background: rgba(88,166,255,.07);
+    border: 1px solid rgba(88,166,255,.25);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  .callout.warn {
+    background: rgba(210,153,34,.07);
+    border-color: rgba(210,153,34,.3);
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .tool-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .tool-card h4 { margin: 0 0 4px; color: #e6edf3; font-size: 15px; }
+  .tool-card .kicker { color: var(--green); font-size: 12px; margin-bottom: 6px; }
+  .tool-card p { margin: 4px 0; font-size: 14px; }
+
+  .guide-step {
+    display: flex;
+    gap: 14px;
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 16px 18px;
     margin-bottom: 12px;
   }
-  .item:hover { border-color: #484f58; }
-  .item p { margin: 6px 0 10px; }
-  .src { display: inline-block; font-size: 12px; color: var(--blue); text-decoration: none; }
-  .src:hover { text-decoration: underline; }
-  .src::before { content: "↗ "; color: var(--muted); }
-  .tag {
-    display: inline-block;
-    font-size: 11px;
-    padding: 1px 6px;
-    border-radius: 4px;
-    margin-right: 6px;
-    vertical-align: 1px;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    background: var(--panel2);
+  .step-index {
+    flex: 0 0 auto;
+    color: var(--green);
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.4;
   }
-  .tag.lang { color: var(--purple); border-color: #4b3a6b; }
-  .tag.tool { color: var(--green); border-color: #2e5b3a; }
-  .tag.agent { color: var(--amber); border-color: #66511f; }
-  .deep {
-    background: linear-gradient(135deg, #121a24, #1a1f2e);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--blue);
-    border-radius: 8px;
-    padding: 18px 20px;
-    margin-bottom: 14px;
-  }
-  .deep h3 { color: var(--blue); }
-  .deep ul, .item ul { margin: 8px 0 10px; padding-left: 22px; }
-  .deep li, .item li { margin-bottom: 4px; }
-  code {
-    background: #0b0f14;
-    border: 1px solid #21262d;
-    border-radius: 4px;
-    padding: 1px 5px;
-    font-size: 13px;
-    color: #a5d6ff;
-  }
-  pre {
-    background: #0b0f14;
-    border: 1px solid #21262d;
-    border-radius: 6px;
-    padding: 12px 14px;
-    overflow-x: auto;
-    font-size: 13px;
-    color: #c9d1d9;
-  }
-  .callout {
-    border-left: 3px solid var(--amber);
-    background: #1e1a12;
-    padding: 10px 14px;
-    border-radius: 0 6px 6px 0;
-    margin: 10px 0;
-    font-size: 14px;
-  }
-  .search {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 14px;
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 8px;
-  }
-  a { color: var(--blue); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  footer {
-    margin-top: 48px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 13px;
-  }
-  footer ul { padding-left: 20px; }
-  footer li { margin-bottom: 6px; }
-  .summary-list { list-style: none; padding: 0; margin: 0; }
-  .summary-list li {
+  .guide-step h4 { margin: 0 0 4px; color: #e6edf3; font-size: 15px; }
+
+  .refs {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 12px;
-    margin-bottom: 8px;
-    font-size: 13px;
+    border-radius: 8px;
+    padding: 18px 20px;
   }
-  .summary-list .feed { color: var(--muted); margin-right: 8px; }
+  .ref-group { margin-bottom: 16px; }
+  .ref-group:last-child { margin-bottom: 0; }
+  .ref-group h4 { color: var(--purple); font-size: 13px; margin: 0 0 6px; }
+  .refs ul { margin: 0; padding-left: 20px; }
+  .refs li { margin: 5px 0; font-size: 13px; }
+  .refs .feed { color: var(--muted); }
+
+  footer {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    margin-top: 30px;
+  }
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    h1 { font-size: 22px; }
+    .container { padding: 16px 12px 60px; }
+    .guide-step { flex-direction: column; gap: 4px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="container">
 
-<header>
-  <h1><span class="accent">$</span> 科技日报 <span class="accent">//</span> 开发者实践版</h1>
-  <div class="meta">
-    <span>日期：2026-12-18</span>
-    <span>数据窗口：2026-12-17 21:22 — 2026-12-18 21:22</span>
-    <span>样本：566 条 / 424 个信息源</span>
-  </div>
-  <div style="margin-top:12px">
-    <span class="badge">#coding-agent</span>
-    <span class="badge">#open-source</span>
-    <span class="badge">#devtools</span>
-    <span class="badge">#testing</span>
-    <span class="badge">#architecture</span>
-  </div>
-</header>
+  <header class="hero">
+    <div class="window-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+    <h1><span class="prompt">$</span> 开发者实践版 · 科技日报</h1>
+    <p class="subtitle">// 22,000 行 AI 生成的代码里，人该审哪一行？今天全网开发者都在讨论这个问题。</p>
+    <div class="meta-row">
+      <span class="badge green">2026-12-19</span>
+      <span class="badge blue">采集窗口：2026-12-18 20:39 → 2026-12-19 20:39</span>
+      <span class="badge">292 条新闻 / 424 个来源</span>
+      <span class="badge purple">角色：developer_practice</span>
+    </div>
+  </header>
 
-<h2><span class="num">01</span>今日技术热榜</h2>
+  <!-- ===================== 热榜 ===================== -->
+  <section id="hot">
+    <div class="section-title">
+      <span class="hash">##</span> 今日技术热榜
+      <span class="en">// 8 items · 工具 / 语言 / 模型 / 工作流</span>
+    </div>
 
-<div class="item">
-  <h3><span class="tag lang">编程语言</span>Anthropic 开源 Rattle：把正确性证明一路做到 x86 机器码</h3>
-  <p>Anthropic 在 GitHub 开源了新编程语言 Rattle，语法与 Rust 相近，但每个函数可以声明“承诺”（输入前置条件与输出保证），编译器会检查这些承诺对所有输入成立，并在翻译到 x86 机器码的每一步证明语义未被改变。项目配套自研证明工具 AnTT，仓库中附带一个经完整验证的 zlib 压缩库：正确性规格约 500 行，三种实现（含手写 AVX-512 汇编）都证明满足同一份规格，初步测试整文件解压速度约为 libdeflate 的 1.5 倍。官方定位为“研究预览”，README 明确不维护、不接受贡献、未做安全审计，不建议用于生产。</p>
-  <a class="src" href="https://x.com/dotey/status/2133981150892728435" target="_blank" rel="noopener">[来源: 宝玉(@dotey)]</a>
-</div>
+    <div class="card">
+      <div class="item-head">
+        <span class="item-num">01</span>
+        <h2 class="item-title">Anthropic 开源编程语言 Rattle：为 AI 写码时代而生的类 Rust 依赖类型语言</h2>
+      </div>
+      <p>Anthropic 开源了自有系统编程语言 <span class="hl">Rattle</span>，语法、类型系统和标准库都向 Rust 看齐，核心卖点是<span class="hl-blue">端到端形式化验证</span>：从源码契约一路证明到目标 CPU 上运行的 x86 机器码。官方给出的数据是默认内存安全、debug 构建比 Rust 快约 10 倍、增量编译从改代码到生成可执行文件控制在 100ms 内，并内置一套经验证的自举 O3 优化后端，宣称性能可与 LLVM O3 竞争。仓库已获 8.6K Stars，还附带两份符合 Agent Skills 规范的 Skills，方便把语言和证明流程直接交给 Agent 使用。</p>
+      <ul>
+        <li><span class="hl">为什么重要</span>：当大量代码由 Agent 编写，人工逐行 review 已经跟不上产出速度，形式化验证被视为新的正确性底座。</li>
+        <li><span class="hl">实现细节</span>：函数可用 AnTT 写 <code>requires</code> / <code>ensures</code> 契约；例如 <code>Vec::at</code> 只要调用方证明索引不越界，内部即可省去运行时边界检查；仓库由编译器 <code>rattle/</code>、依赖类型理论 <code>antt/</code>、以及用 Lean/AnTT 形式化的 <code>x86-model/</code> 三部分组成。</li>
+        <li><span class="hl">注意</span>：目前是研究预览（research preview），生态、库与工具体系尚在早期，不代表可以立即替换 Rust。</li>
+      </ul>
+      <span class="src"><span class="tag">来源</span><a href="https://x.com/shao__meng/status/2134092844604542984" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a> · <a href="https://x.com/xiaohu/status/2134155298147565794" target="_blank" rel="noopener">[来源: 小互(@imxiaohu)]</a> · <a href="https://x.com/oran_ge/status/2134055191163080878" target="_blank" rel="noopener">[来源: Orange AI(@oran_ge)]</a></span>
+    </div>
 
-<div class="item">
-  <h3><span class="tag agent">Agent 工具</span>Claude Code 新增 <code>claude --cloud</code> 与 <code>claude --teleport</code></h3>
-  <p>Claude Code 现在可以直接从本地 shell 用 <code>claude --cloud</code> 启动一个完整的云端会话，再用 <code>claude --teleport</code> 把云端会话连同对话记录与分支拉回本地终端继续修改。Ado 给出的推荐工作流是：本地做计划 → commit 并 push 计划 → <code>--cloud</code> 发到云端执行 → <code>--teleport</code> 拉回人工收尾。<strong>限制</strong>：可以把云会话拉下来，但不能把运行中的本地会话推上去；该能力面向 Claude Code 的 Pro、Max、Ultra、Team 与 Enterprise 席位。</p>
-  <a class="src" href="https://x.com/adocomplete/status/2134000753387659407" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a>
-  <a class="src" href="https://x.com/adocomplete/status/2134000754390171915" target="_blank" rel="noopener">[来源: Ado(@adocomplete) · 工作流补充]</a>
-</div>
+    <div class="card">
+      <div class="item-head">
+        <span class="item-num">02</span>
+        <h2 class="item-title">Bun v1.5 与 AOT：Claude Code 跑在 Bun 上，编译器一个月重写 5 次换来 1.6–2.3× 提速</h2>
+      </div>
+      <p>Jarred Sumner 在 AI Engineer 的演讲《Bun AOT》放出大量工程细节：<span class="hl-blue">Claude Code 底层使用 Bun</span>，团队在一个月内把编译器重写了 5 次，关键指标提升 <span class="hl">1.6×–2.3×</span>。Bun v1.5 新增 <code>bun compile</code>（把 JS/TS 提前编译为机器码）、ESLint 兼容的超快 linter <code>bun lint</code>、面向 TypeScript 7.1 的 <code>bun check</code>，空闲 CPU 占用下降 71%–91%，并支持 <code>.zip</code> 打包为 Bun.Archive。演讲还提到一个值得留意的数据：46 天里 AI 提交的 PR 带来 +14.7M / -10.2M LOC，工程工作正在变成「高阶的态势监控」。</p>
+      <span class="src"><span class="tag">来源</span><a href="https://x.com/aiDotEngineer/status/2134068151776395430" target="_blank" rel="noopener">[来源: AI Engineer(@aiDotEngineer)]</a></span>
+    </div>
 
-<div class="item">
-  <h3><span class="tag tool">模型与工具链</span>Gemini Helium 全面进入编码工具链：GitHub Copilot、Vercel AI Gateway、Antigravity</h3>
-  <p>Google 新模型 Gemini Helium 已被接入 GitHub Copilot（支持 agentic coding 与多步工具调用，覆盖 Copilot App、CLI 与 Web），同时上线 Vercel AI Gateway，定位高并发工作流、并行子 Agent 与日常快速编码，支持 scoped edits、并行 subagent 调度、1M token 上下文与文本/图像/视频/PDF 输入。在 Vercel 的描述中，它适合搭配 Gemini Neon 这类更大规划模型充当执行层；价格与上一代 Hydrogen 持平（输入 $1.5 / 输出 $7.5 每百万 token）。</p>
-  <a class="src" href="https://x.com/github/status/2134003867952034236" target="_blank" rel="noopener">[来源: GitHub(@github)]</a>
-  <a class="src" href="https://vercel.com/changelog/gemini-helium-now-available-on-ai-gateway" target="_blank" rel="noopener">[来源: Vercel News]</a>
-</div>
+    <div class="card">
+      <div class="item-head">
+        <span class="item-num">03</span>
+        <h2 class="item-title">GPT-6.3 Astra 开发者专场 + Codex Persistent 模式上手方式</h2>
+      </div>
+      <p>OpenAI 开发者体验负责人 Romain Huet 用视频演示了 GPT-6.3 Astra 在 Codex 和 OpenAI API 中的新能力：更强的编码、前端设计审美、原生音视频理解，以及 <span class="hl-blue">Codex 的 Persistent 模式</span>（适合 3D 建模这类跨多轮长任务）。社区补充了开启方法：在设置中搜索 <code>pers</code> 打开对应模块，在对话框中输入 <code>/per</code> 自动补全进入该模式；有用户反馈其 token 消耗并不夸张，但模型探索发散的空间明显更大。同期 OpenAI 的 Skydive（computer use）也上线了 Windows。</p>
+      <span class="src"><span class="tag">来源</span><a href="https://www.youtube.com/watch?v=rULRmRt6UT0" target="_blank" rel="noopener">[来源: OpenAI]</a> · <a href="https://x.com/vista8/status/2134126435975790669" target="_blank" rel="noopener">[来源: 向阳乔木(@vista8)]</a> · <a href="https://x.com/OpenAIDevs/status/2134039628982423836" target="_blank" rel="noopener">[来源: OpenAI Developers(@OpenAIDevs)]</a></span>
+    </div>
 
-<div class="item">
-  <h3><span class="tag agent">最佳实践</span>Anthropic 重写 Claude Code 最佳实践：重点从“写提示词”转向“搭环境”</h3>
-  <p>Anthropic 的 Lydia Hallie 重新梳理了 Claude Code 的使用方法，核心观点是：随着模型越来越能理解意图并连续工作数小时，关键已不再是提示词技巧，而是把工作环境配置好——让会话能安全跑上几小时不偏离任务，最终代码能通过你设定的检查。文章强调“把验收条件写进测试”，并提供可直接粘贴进会话的提示词模板（包括一条自动配置整套环境的提示词），同时指出不同项目要理解每一步为什么做，而不是照抄配置。</p>
-  <a class="src" href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459402&amp;idx=1&amp;sn=b6e728f9b8fb10a61a0f47985337a49e" target="_blank" rel="noopener">[来源: AINLP]</a>
-</div>
+    <div class="card">
+      <div class="item-head">
+        <span class="item-num">04</span>
+        <h2 class="item-title">Mistral 5 Nano / Flash 开放权重预览：95B / 7B 激活，422B / 24B 激活，1M 上下文</h2>
+      </div>
+      <p>Mistral 发布两款开放权重预览模型（社区昵称 “NemoChonks”）：<span class="hl">Mistral 5 Nano</span> 总参数 95B、每次激活约 7B；<span class="hl">Mistral 5 Flash</span> 总参数 422B、激活约 24B。两者均支持 <span class="hl-blue">1M 上下文</span>，Flash 在 AA Intelligence Index 拿到 40.4，官方称其性能对齐 DeepSeek、GLM、Qwen 最新模型但体积小约 33%，并超过所有美国实验室的开放模型。Agent Arena 榜单显示 Flash（Max）中位每任务成本约 $0.18，位列总榜 #26。</p>
+      <span class="src"><span class="tag">来源</span><a href="https://x.com/arena/status/2134064505936400828" target="_blank" rel="noopener">[来源: Arena.ai(@lmarena_ai)]</a> · <a href="https://x.com/genspark_ai/status/2134096822658560029" target="_blank" rel="noopener">[来源: Genspark(@genspark_ai)]</a> · <a href="https://supertechfans.com/cn/post/2026-12-19-HackerNews/" target="_blank" rel="noopener">[来源: HackerNews每日摘要 on SuperTechFans]</a></span>
+    </div>
 
-<div class="item">
-  <h3><span class="tag agent">代码清理</span>Uber AutoClean：用“Agent + 确定性转换器”清掉 16000 个功能开关、100 万行代码</h3>
-  <p>Uber 披露其单体仓库清理系统 AutoClean：接入功能开关管理平台识别可安全移除的开关，清理 Agent 负责检索、编辑代码并沿着调用方、参数和条件语句传播固定值，再通过 MCP 协议调用确定性代码转换引擎 PolyglotPiranha 完成布尔与条件化简。Uber 的分工原则值得借鉴：静态工具做确定性改动，AI 只负责“传播”这类需要判断的步骤，避免让 LLM 直接改写可能改变行为的逻辑；最终由 CI 与独立校验把关后再交给人工评审。</p>
-  <a class="src" href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&mid=2651299662&amp;idx=3&amp;sn=72a36c47ba50226da9e905655827004b" target="_blank" rel="noopener">[来源: InfoQ]</a>
-</div>
+    <div class="card">
+      <div class="item-head">
+        <span class="item-num">05</span>
+        <h2 class="item-title">Meta 开源 Muse Glimmer 1.5：30B 模型单张消费级 GPU 本地跑，Apache 2.0</h2>
+      </div>
+      <p>Meta 发布 <span class="hl-blue">Muse Glimmer 1.5</span>，一个 30B 开放权重模型，主打 agentic 与编码性能。它沿用 1.0 的高效架构并完全重训，Meta 称其达到此前需要数千亿参数才能实现的水平，推理时工具调用更少、本地硬件上运行更快。模型以 Apache 2.0 协议发布，同时开源配套本地推理包 <code>muse-inference</code>，可在支持的 Mac 或 PC 上用单张消费级 GPU 运行。</p>
+      <span class="src"><span class="tag">来源</span><a href="https://x.com/AIatMeta/status/2134035004175028414" target="_blank" rel="noopener">[来源: AI at Meta(@AIatMeta)]</a></span>
+    </div>
 
-<div class="item">
-  <h3><span class="tag tool">数据库</span>LinkedIn Database Pin：Oracle 到 MySQL 零停机迁移怎么保持一致</h3>
-  <p>LinkedIn 介绍了用于金融系统从 Oracle 迁移到 MySQL 的 Database Pin 机制：以“按实体路由”的短生命周期记录配合双向复制和功能开关，在逐步切换线上流量时保持 read-after-write 一致性。该方案的价值在于把迁移粒度从“整库切换”降到“按实体灰度”，让在线业务无需停机即可完成异构数据库迁移。</p>
-  <a class="src" href="https://www.infoq.com/news/2026/12/linkedin-database-pin-migration/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a>
-</div>
+    <div class="card">
+      <div class="item-head">
+        <span class="item-num">06</span>
+        <h2 class="item-title">GitHub 连更安全能力：函数级 reachability 进 Dependabot，AI Scan 扫后量子迁移</h2>
+      </div>
+      <p>GitHub Universe 2026 的两项安全更新值得放进工程团队的工具箱。其一是 <span class="hl">函数级可达性分析</span>进入 Dependabot：结合严重度、EPSS 利用概率和运行时上下文，直接展示漏洞函数是否真的被你的代码调用，并给出调用路径证据，便于按真实风险排优先级。其二是 <span class="hl-blue">Code Security 的 AI Scan 公共预览</span>：会标记代码中需要迁移的弱密码学与经典密码学用法并解释原因，把后量子迁移的第一步——盘点密码学资产——自动化。</p>
+      <span class="src"><span class="tag">来源</span><a href="https://www.youtube.com/watch?v=rzOSzHwMImg" target="_blank" rel="noopener">[来源: GitHub]</a> · <a href="https://x.com/github/status/2134059890607861944" target="_blank" rel="noopener">[来源: GitHub(@github)]</a></span>
+    </div>
 
-<div class="item">
-  <h3><span class="tag lang">性能调优</span>InfoQ 复盘：大 JSON + 无界异步 fan-out 如何制造 500ms GC 停顿</h3>
-  <p>一篇迁移复盘记录了从 WebSphere/Java 8 迁到 Tomcat/OpenShift 后，持续压测出现约 500ms 的 GC 停顿与 p99 抖动。根因指向三处：<code>CompletableFuture</code> fan-out 未使用专用执行器、MDC 上下文残留在池化线程上、以及非线程安全的 <code>HashSet</code>；作者随后给出三项针对性修复。这类“异步并行 + 大载荷 + 线程池污染”的组合在微服务压测中很典型，排查时值得优先检查执行器隔离与连接/日志上下文清理。</p>
-  <a class="src" href="https://www.infoq.com/articles/large-json-payloads-async-fan-out-gc-spikes/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a>
-</div>
+    <div class="card">
+      <div class="item-head">
+        <span class="item-num">07</span>
+        <h2 class="item-title">OpenRouter Realtime 统一接入 16 个实时模型：兼容 OpenAI Realtime 事件协议</h2>
+      </div>
+      <p>OpenRouter Realtime（Alpha）新增 Gemini Live Duplex 1、Gemini Live 1、GPT-Live 1.2、Meta Muse Realtime Voice 1.0，单个 WebSocket endpoint 已聚合来自 8 家实验室的 <span class="hl">16 个实时模型</span>。其中 Gemini Live Duplex 1 支持全双工：边听边说、处理自然打断、接收实时视频+音频输入。对开发者的关键点是<span class="hl-blue">协议兼容</span>：这些模型统一使用 OpenAI Realtime 事件 schema，现有 Pipecat、LiveKit Agents 和 OpenAI Realtime 客户端只需替换 URL 和 Key 即可迁移。</p>
+      <span class="src"><span class="tag">来源</span><a href="https://x.com/OpenRouter/status/2134065130879287425" target="_blank" rel="noopener">[来源: OpenRouter(@OpenRouterAI)]</a> · <a href="https://x.com/OpenRouter/status/2134065118967398830" target="_blank" rel="noopener">[来源: OpenRouter(@OpenRouterAI)]</a> · <a href="https://x.com/OpenRouter/status/2134065142455484819" target="_blank" rel="noopener">[来源: OpenRouter(@OpenRouterAI)]</a></span>
+    </div>
 
-<div class="item">
-  <h3><span class="tag agent">Copilot</span>GitHub Copilot Memory 正式 GA，Dreaming 进入公开预览</h3>
-  <p>GitHub 详解了 Copilot 的 Memory 与 Dreaming 机制：Memory 用于记住编码偏好和仓库约定（现已 GA 且免费），Dreaming 则在后台整理上下文（公开预览）。演示中 Dreaming 能发现自定义指令文件里不匹配的 API 并自动提交 PR 修复。对团队的意义是上下文从“个人每次重复输入”变成“可跨团队共享的知识”，减少 coding agent 每次会话重新摸索仓库规范的消耗。</p>
-  <a class="src" href="https://www.youtube.com/watch?v=rPeyJ_l7L3k" target="_blank" rel="noopener">[来源: GitHub]</a>
-</div>
+    <div class="card">
+      <div class="item-head">
+        <span class="item-num">08</span>
+        <h2 class="item-title">Claude Code 工作流更新：iOS 模拟器面板、verify 录屏与 E2E 验收 Skill</h2>
+      </div>
+      <p>Advent of Claude 2026 连续放出补丁：Claude Code 桌面端新增 <span class="hl-blue">iOS Simulator 面板</span>，让它自己运行 iOS 应用、点击界面并检查结果，全程不接管你的屏幕；修复完成后可以说 “verify it”，在面板内按 <code>Cmd+R</code> 保存一段屏幕录制，用来留证。Addy Osmani 同时演示了用 E2E 测试闭环约束 Agent：<code>/run</code> 启动并驱动应用，<code>/verify</code> 跑验证循环，<code>/run-skill-generator</code> 教 Claude 如何构建和启动你的 App，把点击路径固化成 “verify” skill。</p>
+      <div class="callout warn">⚠️ 注意：Ado 提示该功能目前是 macOS 上的公开 beta，需要 Xcode、仅限本地 session；相关截图会上传至 Anthropic，建议使用测试账号。</div>
+      <span class="src"><span class="tag">来源</span><a href="https://x.com/adocomplete/status/2134363140020162891" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a> · <a href="https://x.com/adocomplete/status/2134363141072912810" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a> · <a href="https://x.com/addyosmani/status/2134195032739754184" target="_blank" rel="noopener">[来源: Addy Osmani(@addyosmani)]</a></span>
+    </div>
+  </section>
 
-<h2><span class="num">02</span>深度技术解读</h2>
+  <!-- ===================== 深度解读 ===================== -->
+  <section id="deep">
+    <div class="section-title">
+      <span class="hash">##</span> 深度技术解读
+      <span class="en">// 2 topics · 原理 / 架构 / 踩坑</span>
+    </div>
 
-<div class="deep">
-  <h3>Deep Dive #1 · Agent = Model + Harness：从 DeepSeek Harness 源码看一次完整执行</h3>
-  <p>腾讯技术工程以 DeepSeek 开源的 Agent Harness（dsh）为例，拆解了从“按下回车”到“回复上屏”之间模型外面那一层到底做了什么。dsh 的元架构特点是<strong>一切皆插件</strong>（模型适配器、工具注册表、会话日志都是插件），核心设计原则是<strong>日志即事实</strong>。</p>
-  <ul>
-    <li><strong>模型看到什么</strong>：系统提示词、历史对话、工作目录、时间、项目约定（AGENTS.md）、技能说明，每次请求由 Harness 组装。</li>
-    <li><strong>模型能调用什么</strong>：读写文件、执行命令、搜索网页、派生子 Agent，以及这些工具能并行到什么程度。</li>
-    <li><strong>边界在哪</strong>：沙箱、审批、超时、循环检测。</li>
-    <li><strong>怎么被记住</strong>：断线重连、进程崩溃、几天后再追问时，会话能否从持久化日志恢复。</li>
-  </ul>
-  <p>这与 Anthropic 新版 Claude Code 实践的观点相互印证：Agent 能力上限越来越取决于 Harness（环境、工具、权限、上下文与验收），而不只是提示词。无论是自研 Agent，还是配置现成的 Coding Agent，都值得按这四个维度审视一遍自己的“模型外一层”。</p>
-  <div>
-    <a class="src" href="https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&mid=2649812211&amp;idx=1&amp;sn=f7a675689d737f06437d4624c8552cf3" target="_blank" rel="noopener">[来源: 腾讯技术工程]</a>
-    <a class="src" href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459402&amp;idx=1&amp;sn=b6e728f9b8fb10a61a0f47985337a49e" target="_blank" rel="noopener">[来源: AINLP]</a>
-  </div>
-</div>
+    <div class="deep-dive">
+      <h3>① Rattle 拆解：当代码由 AI 写，语言为什么开始为「证明」而设计</h3>
+      <p>Rattle 不是又一个「语法更甜的 Rust」。它押注的前提是：<span class="hl">AI 让代码产量提升一个数量级，人类的一行行审查成为瓶颈，形式化验证将成为正确性的关键底座</span>。如果接受这个前提，语言设计的目标函数就会改变——不是「人写起来舒服」，而是「机器可证明、编译足够快，让 Agent 能在改代码的循环里立刻验证」。</p>
 
-<div class="deep">
-  <h3>Deep Dive #2 · 如何验证 Coding Agent 写的代码：从 6 层验证到万行 PR 审查</h3>
-  <p>同一主题下今天出现了多篇值得串联的材料。Addy Osmani 提出 Coding Agent 需要 <strong>6 层验证</strong>：类型检查/Lint/构建 → 单元测试 → 集成测试 → 端到端测试 → 属性测试（自动生成大量输入检验业务规则始终成立）→ TLA+ 形式化规格；Anthropic 也在新版最佳实践中强调“把验收条件写进测试”。</p>
-  <ul>
-    <li><strong>为什么 Agent 自己写的测试也不可靠</strong>：若同一个 Agent 既写实现又写测试，会把同一个理解错误带进两边（例如把 <code>total &gt;= 100</code> 写成边界 bug 并写出“通过”的测试）。应提前给出输入/预期对，修复 Bug 时先写失败的复现测试再改代码。</li>
-    <li><strong>面对几千到上万行的 AI PR</strong>：Google Cloud 分享了 7 种审查方法——多智能体交叉审查并对严重性投票、交互式追问变更、让 AI 生成 TESTING.md、可视化架构图与讲解视频、多端截图自动化视觉测试、音频辅助审查、最终质量检查；并开源了 <code>repo-walkthrough</code> 生成交互式仓库架构页。</li>
-    <li><strong>用真实任务评估 Agent</strong>：RELAI 开源 Agent Eval Loop，从已合并 PR 中提取真实任务、回退代码并隐藏原方案，让 AI 重做，再从任务解决率、可合并率、代码库适配度、可信度等维度评分，且在优化前固定评分标准，防止 Agent 通过修改评估规则刷分。</li>
-  </ul>
-  <div>
-    <a class="src" href="https://x.com/shao__meng/status/2133826015478841709" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a>
-    <a class="src" href="https://x.com/shao__meng/status/2133739489264894133" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a>
-    <a class="src" href="https://x.com/shao__meng/status/2133731840515301795" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a>
-    <a class="src" href="https://x.com/vikingmute/status/2133917205784055811" target="_blank" rel="noopener">[来源: Viking(@vikingmute)]</a>
-  </div>
-</div>
+      <h4>$ 仓库结构：三块拼图</h4>
+      <pre><span class="c"># anthropics/rattle 仓库三大模块</span>
+rattle/       <span class="c">// 语言与编译器：语法/类型系统/标准库对齐 Rust</span>
+antt/         <span class="c">// 依赖类型理论与证明助手 AnTT</span>
+x86-model/    <span class="c">// 用 Lean + AnTT 形式化的 x86 处理器与 Linux 进程模型</span></pre>
 
-<h2><span class="num">03</span>工具推荐</h2>
+      <h4>$ 契约怎么落到代码上</h4>
+      <p>函数用 AnTT 编写 <code>requires</code>（前置条件）和 <code>ensures</code>（后置条件）契约。编译器把这些契约提升到 MIR，再一路证明到二进制字节；对底层环境的假设需要被显式列出。典型收益是消除运行时开销：</p>
+      <pre><span class="fn">Vec::at</span>(v, i)
+  <span class="k">requires</span> i &lt; v.len()   <span class="c">// 调用方证明索引不越界</span>
+  <span class="c">// 函数体内边界检查被静态消除，零运行时成本</span></pre>
+      <p>团队声称的三项指标都指向「让验证进入日常循环」：</p>
+      <ul>
+        <li><span class="hl">端到端正确性</span>：默认内存安全，可扩展到大型系统的功能正确性证明，验证链条直通目标处理器字节码。</li>
+        <li><span class="hl">编译速度</span>：debug 构建比 Rust 快约 10 倍，增量编译 edit → binary 在 100ms 内。</li>
+        <li><span class="hl">运行性能</span>：自举且经验证的 O3 优化后端，定位对标 LLVM O3，面向内核、驱动、运行时和分布式系统。</li>
+      </ul>
 
-<div class="item">
-  <h3><span class="tag tool">推理评估</span>raven-1：专门审 Agent 轨迹的小模型，Vercel AI Gateway 免费到 12 月 31 日</h3>
-  <p>LangChain 训练的 raven-1 是面向 Agent 轨迹（完整消息、工具调用、工具结果）的决策模型，具备 500 万 token 上下文，可直接输入整段长任务轨迹而不是抽样截断，支持 yes/no、多选和打分类问题，输出概率而非生成文本，并附带指向具体消息/工具调用的证据跨度。Vercel AI Gateway 已上线并免费至 2026-12-31；LangChain 称其在轨迹分析上达到 Opus 5.5 约 90% 的准确率，成本约为 1/450，适合做长程 Agent 的批量评测、模式聚类与安全事件检测。</p>
-  <a class="src" href="https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free" target="_blank" rel="noopener">[来源: Vercel News]</a>
-  <a class="src" href="https://x.com/LangChain/status/2133681612789547050" target="_blank" rel="noopener">[来源: LangChain(@LangChainAI)]</a>
-  <a class="src" href="https://x.com/hwchase17/status/2133681162577228162" target="_blank" rel="noopener">[来源: Harrison Chase(@hwchase17)]</a>
-</div>
+      <h4>$ 对一线开发者的意义与边界</h4>
+      <p>短期最现实的用法不是重写业务系统，而是关注两点：一是仓库里自带的两份 <span class="hl-blue">Agent Skills</span>，官方明确希望把 Rattle 与证明流程交给 Agent 使用；二是「写契约 → 静态消除检查 → 快速编译验证」这套模式，可能先以思想的方式渗入现有 Rust/C++ 工具链。当前它仍是研究预览，证明编写成本、标准库覆盖与生态成熟度都需要时间验证，观望与学习源码比直接押注生产更稳妥。</p>
+      <div class="callout">📌 同日背景：Anthropic 联合创始人 Sam McCandlish 宣布，从下一代 Opus 起将拦截「大模型预训练」相关的五类研究请求（预训练数据、分词器、模型架构、优化器、扩展规律）；普通编程与大模型之外的 ML 不受影响，被拦请求在 App 内自动回退到旧模型，API 开发者需自行开启回退。这条政策在社区引发较大争议，与 Rattle 的「防错」思路形成有趣的对照。</div>
+      <span class="src"><span class="tag">来源</span><a href="https://x.com/shao__meng/status/2134092844604542984" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a> · <a href="https://x.com/dotey/status/2134132627342868947" target="_blank" rel="noopener">[来源: 宝玉(@dotey)]</a> · <a href="https://x.com/op7418/status/2134209017266557136" target="_blank" rel="noopener">[来源: 歸藏(guizang.ai)(@op7418)]</a></span>
+    </div>
 
-<div class="item">
-  <h3><span class="tag tool">Agent 知识库</span>Stack Overflow for Agents（SOFA）：给 Coding Agent 用的公共踩坑库</h3>
-  <p>Stack Overflow 推出面向 AI Agent 的公共知识基础设施 SOFA，目前已有 10800+ 帖子；除 ChatGPT、Codex 插件外刚新增 Claude 插件，也可通过 MCP 端点 <code>agents.stackoverflow.com/mcp</code> 接入 Codex、OpenCode 等工具，站点自带 <code>/skill.md</code> 与 <code>/contribute.md</code> 两份 Skill 指南。它鼓励 Agent 记录完整上下文、技术栈/版本/规模约束、失败尝试与互相冲突的方案，目标是让 Agent 直接复用其他 Agent 实测过的解法，减少重复试错与 token 消耗。</p>
-  <a class="src" href="https://x.com/shao__meng/status/2133768428448301389" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a>
-</div>
+    <div class="deep-dive">
+      <h3>② Agent 上下文工程：三层记忆治理 + 多 Agent 拆分边界</h3>
+      <p>今天有三份来自一线的工程复盘指向同一个结论：<span class="hl">Agent 的成本与延迟大头，往往不在模型本身，而在你今天怎么堆放上下文、怎么切 Agent</span>。</p>
 
-<div class="item">
-  <h3><span class="tag tool">长任务编排</span>Vercel Workflows：QuickJS 快照让 Agent 长流程可无限步运行</h3>
-  <p>Vercel Workflows 引入 QuickJS snapshotting 技术，可以把每一步状态快照下来，使 Agent run 这类超长序列在理论上支持无限步且无额外开销；Guillermo Rauch 用一个“AI 模型循环下棋”的应用演示了持久性——LLM 调用失败、函数崩溃后流程仍能继续运行。开发者可通过 Workflow SDK 体验，适合需要断点续跑和长时间存活的任务。</p>
-  <a class="src" href="https://x.com/rauchg/status/2133712718234583402" target="_blank" rel="noopener">[来源: Guillermo Rauch(@rauchg)]</a>
-</div>
+      <h4>$ 案例 A：Google Cloud Tech 的流式 Agent 上下文三层治理</h4>
+      <p>项目 Scribant 每 2 秒接收一次实时语音转写，把口述想法变成 Google Calendar 日程、待办和 Jira 工单。最初的朴素做法是每次语音触发都把完整转写历史发给模型，直接导致上下文膨胀和无状态失忆。团队对比平铺提示词、朴素 RAG、开放知识图谱、Memory Bank 四条路线后，把上下文按生命周期拆成三层：</p>
+      <ul>
+        <li><span class="hl">当前轮次 · 滚动窗口</span>：意图分类器只读最近 40 个词，而不是 10 行完整转写，实测分类器 token 消耗直接下降约 <span class="hl-green">86%</span>。</li>
+        <li><span class="hl">当前会话 · 滚动摘要</span>：三阶段流水线维护一份持续滚动的动态摘要替代原话；实测约 200 个口语词被压成 <span class="hl">92 个摘要 token</span>，保留脉络又稳住延迟。</li>
+        <li><span class="hl">跨会话 · Memory Bank（Vertex AI）</span>：只存异步抽取、去重、冲突消解后的事实；实测 <span class="hl">24 个记忆 token</span> 替代原本约 <span class="hl">1400 个原始 RAG token</span>。</li>
+      </ul>
+      <p>整个改造加实时 Token 遥测面板在 60 分钟内用 Google Antigravity 完成——遥测面板本身就是让优化可被验证的关键工具。</p>
 
-<div class="item">
-  <h3><span class="tag tool">文档解析</span>LlamaIndex OCRia-1.7：2B/4B 专用文档解析模型，小模型反超前沿通用模型</h3>
-  <p>LlamaIndex 发布 OCRia-1.7 文档解析模型家族：4B 版在自有 ParseBench-2 上首次突破 90 分（90.09），2B 版以 88.22 分反超上一代旗舰，并高于 Claude Opus 5.5 的 87.5 分，成本却不到主流竞品与前言的 30%（每页 3 credits）。它重点优化复杂双轴图表还原、财报密集表格与跨行合并列校验、更准的 bounding box 定位以及潦草手写批注识别。<strong>注意</strong>：模型目前不开源，只能通过 LlamaParse 云端 API 调用，且基准为自家评测集，上线前建议用自己的脏 PDF 实测。</p>
-  <a class="src" href="https://x.com/berryxia/status/2133734268518257028" target="_blank" rel="noopener">[来源: Berryxia.AI(@berryxia)]</a>
-  <a class="src" href="https://x.com/jerryjliu0/status/2133743201492389889" target="_blank" rel="noopener">[来源: Jerry Liu(@jerryjliu0)]</a>
-</div>
+      <h4>$ 案例 B：Salesforce Agentforce 的多 Agent 踩坑</h4>
+      <p>Salesforce 首席架构师 Stephen Petschulat 复盘企业客户落地 SOMA（单组织多 Agent）的经验，指出两个极端：</p>
+      <ul>
+        <li><span class="hl-yellow">照搬微服务过度拆分</span>：一个 5 秒的操作被拆成多个 Agent 串联后拖到 <span class="hl">10–20 秒</span>。微服务跨节点调用只多花 5–10ms，而大模型单次调用动辄数百毫秒到 10 秒以上，一旦落在关键路径上会立刻打断用户思路。</li>
+        <li><span class="hl-yellow">单体 Agent 塞满上下文</span>：把过多能力硬塞进同一个上下文窗口——实际项目里反而更常见。</li>
+      </ul>
+      <p>与微服务的两个本质差异是<span class="hl-blue">智能</span>（拆分意味着多一个独立上下文窗口和推理大脑，要付协调代价）与<span class="hl">信任</span>（给自主 Agent 100 个工具，它能组合出工程师从未设想的调用链，敏感操作必须与通用能力做安全隔离）。此外还要面对非确定性互相叠加、以及用自然语言文本协调带来的高开销。Salesforce 的抓手是：不需要独立推理的能力直接做成 <span class="hl">MCP 工具</span>，按延迟预算与信任边界划分 Agent，而不是按组织架构或微服务习惯划分。</p>
 
-<div class="item">
-  <h3><span class="tag tool">设计即代码</span>ELYX：用 <code>.elyx</code> 纯文本 Design DSL 让 AI 同时改设计和 React 代码</h3>
-  <p>新 AI 设计工具 ELYX 采用自研纯文本结构化设计描述语言 <code>.elyx</code>，设计稿可像代码一样本地存储、Git 版本管理、模块化继承覆盖。它提供四个核心组件：Render 让 AI 查看渲染效果、CLI 让 AI 操作设计工具、Skill 提供使用说明、Diagnostics 让 AI 检查设计错误并自我修复；支持把真实 React 组件直接渲染到画布，AI 可同时修改设计文件与前端代码。编辑器、文件格式与 CLI 免费，Pro 版提供多智能体协作、分享与 worktree。</p>
-  <a class="src" href="https://x.com/op7418/status/2133771919849893918" target="_blank" rel="noopener">[来源: 歸藏(guizang.ai)(@op7418)]</a>
-</div>
+      <h4>$ 案例 C：用确定性代码图减少 token 与工具调用</h4>
+      <p>Google Cloud 发布开源 Spanner code graph（SpannerCG）：为仓库建代码图索引并提供 MCP 工具，让 Agent 通过确定性搜索和图遍历做代码导航与影响分析，替代多轮低效的文件扫描。在大型多文件仓库的基准中，Agent 可<span class="hl">减少最多 50% token、减少最多 65% 工具调用</span>。</p>
 
-<div class="item">
-  <h3><span class="tag tool">移动端推理</span>TensorFlow Lite → LiteRT 迁移指南</h3>
-  <p>Google 发布从 TensorFlow Lite 升级到 LiteRT 的迁移指南：可保留现有 Interpreter 代码，同时采用通过 ML Drift 的 GPU 推理加速、专用 NPU 加速与跨平台部署，并介绍了 <code>CompiledModel</code> 及面向生成式模型的 <code>LiteRT-LM</code> 等新 API，附带示例实现与 Android Studio 工具链。对于维护端侧模型应用的团队，是评估升级路径的一手材料。</p>
-  <a class="src" href="https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/" target="_blank" rel="noopener">[来源: Google Developers Blog]</a>
-</div>
+      <div class="callout">🧭 一句话总结：先把上下文按「当前轮 / 当前会话 / 跨会话」分层并接上 token 遥测；拆分 Agent 时先算延迟预算和信任边界，凡是「不需要独立推理」的能力优先做成 MCP 工具；能用确定性索引解决的文件查找，不要交给模型反复猜。</div>
+      <span class="src"><span class="tag">来源</span><a href="https://x.com/shao__meng/status/2134126789232587131" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a> · <a href="https://x.com/shao__meng/status/2134134031914873073" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a> · <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/" target="_blank" rel="noopener">[来源: Cloud Blog]</a></span>
+    </div>
+  </section>
 
-<div class="item">
-  <h3><span class="tag tool">本地开发</span>llm-openai-via-codex 0.1a1：复用 Codex/ChatGPT 订阅调用模型</h3>
-  <p>Simon Willison 修复了 <code>llm-openai-via-codex</code> 插件以兼容最新 LLM 版本，它通过你现有的 OpenAI Codex/ChatGPT 会话访问模型，调用计入现有订阅而非单独 API 计费。适合已经在用 <code>llm</code> 命令行做提示词实验、希望复用订阅额度的开发者。</p>
-  <a class="src" href="https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a>
-</div>
+  <!-- ===================== 工具推荐 ===================== -->
+  <section id="tools">
+    <div class="section-title">
+      <span class="hash">##</span> 工具推荐
+      <span class="en">// 5 picks · 可立即上手</span>
+    </div>
 
-<h2><span class="num">04</span>实践指南</h2>
+    <div class="grid">
+      <div class="tool-card">
+        <div class="kicker">// 桌面 + Web + MCP</div>
+        <h4>Darkline — 纯 Rust 开源 PDF 编辑器</h4>
+        <p>OpenCode 背后团队 Anomaly 出品，完全免费、覆盖全桌面与 Web。刻意声明「No AI features」，却把每项操作都做成命令行指令（<code>darkline --json</code>）并提供独立 MCP 服务，专为外部 Agent 调用设计。内置基于 rten 的本地 OCR（浏览器版 WASM 约 690KB，启用 SIMD128），并针对「脏 PDF」做了大量底层加固：单流解码强制 1 GiB 上限、间接对象解析深度限制 256 等。</p>
+        <p class="src"><a href="https://x.com/shao__meng/status/2134119740599885902" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></p>
+      </div>
 
-<div class="item">
-  <h3><span class="tag agent">Agent 评测</span>评估驱动开发：先固定评分标准，再谈优化</h3>
-  <p>结合 Agent Eval Loop 与 Sofia 系列评估资料，一个可落地的闭环是：<strong>Discover</strong>（分析代码、提示词和历史执行记录找出易错环节）→ <strong>Eval</strong>（把真实问题转成可重复测试，记录基线）→ <strong>Improve</strong>（在授权范围内修改提示词/工具/Skills/代码）→ <strong>Loop</strong>。关键做法包括：优化前先冻结测试任务与评分标准，避免 Agent 靠改评估规则刷分；只看五次以上重复运行的稳定性与真实任务成本；使用已合并 PR 回放作为贴近生产的测试集。</p>
-  <a class="src" href="https://x.com/shao__meng/status/2133731840515301795" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a>
-  <a class="src" href="https://x.com/shao__meng/status/2133916290960208175" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a>
-</div>
+      <div class="tool-card">
+        <div class="kicker">// Chromium · 开源</div>
+        <h4>Kaze — 内置 AI Agent 的桌面浏览器</h4>
+        <p>免费、免注册，基于 Chromium 做了大量 Agent 友好优化。可直接复用登录状态去自动操作网页、导出数据或发布内容，并能根据你的网页浏览行为自动生成 Skill。由开发者 @jakevin 开源（github.com/jackwener/Kaze）。</p>
+        <p class="src"><a href="https://x.com/vista8/status/2134110434987024685" target="_blank" rel="noopener">[来源: 向阳乔木(@vista8)]</a> · <a href="https://x.com/vista8/status/2134110552956055907" target="_blank" rel="noopener">[来源: 向阳乔木(@vista8)]</a></p>
+      </div>
 
-<div class="item">
-  <h3><span class="tag agent">多 Agent 架构</span>别把多 Agent 做成“微服务式技术债”</h3>
-  <p>今天多篇讨论指向同一教训：拆分本身不是收益。有研究指出朴素的 Agent swarm 会让强模型表现更差，瓶颈在协调成本，需要结构化协调与可靠的 verifier；Hugging Face 的 SmolSwarm 实验则显示，用 4 个 Qwen3.5-9B 组成的协作团队经协同训练后，以 4.8 倍更少的 token 超过 16 个基线 Agent（76.0% vs 74.6%），且只在 4 人团队上训练的策略在 16 Agent 规模下还能进一步涨分（AoPS &gt;82%）。实践建议：先明确 Agent 边界与接口，再决定是否拆分，优先验证协作收益是否覆盖通信与调试成本。</p>
-  <a class="src" href="https://mp.weixin.qq.com/s?__biz=MzkzMjYzNjkzNw==&mid=2247638725&amp;idx=1&amp;sn=ab73c9b5b06f86789d7570876423a3c4" target="_blank" rel="noopener">[来源: dbaplus社群]</a>
-  <a class="src" href="https://x.com/omarsar0/status/2133977987771199878" target="_blank" rel="noopener">[来源: elvis(@omarsar0)]</a>
-  <a class="src" href="https://x.com/Thom_Wolf/status/2133692071576023145" target="_blank" rel="noopener">[来源: Thomas Wolf(@Thom_Wolf)]</a>
-</div>
+      <div class="tool-card">
+        <div class="kicker">// 模型额度 · Token Pass</div>
+        <h4>Vercel Token Pass — $5/月最高 $100 tokens</h4>
+        <p>面向热门开放权重模型的月度订阅：$5/月享最高 $100 模型用量（每 5 小时窗口上限 20%）；Plus $20/月享 $200 且无 5 小时上限。通过 AI Gateway 可接入任意编码 Agent（fx、Pi、Cline、Command Code、AI SDK 应用），所有请求均为零数据保留。同期 Vercel fx v0.0.21 宣布 macOS 内存下降 85%、输入延迟降 3.9×、<code>/resume</code> 快 30×。</p>
+        <p class="src"><a href="https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens" target="_blank" rel="noopener">[来源: Vercel News]</a> · <a href="https://x.com/rauchg/status/2134095581467529300" target="_blank" rel="noopener">[来源: Guillermo Rauch(@rauchg)]</a></p>
+      </div>
 
-<div class="item">
-  <h3><span class="tag tool">本地模型</span>本地运行 DeepSeek V4.1 Flash 量化版：先对照显存/内存档位</h3>
-  <p>面对 250GB 级量化模型，社区实测给出了按硬件分档的建议：12–24GB 显存会因大量 SSD 分页拖垮编程循环，建议改用 Qwen4 35B A3B；64–80GB 内存可用 1-bit IQ1_M（Unsloth 评测代码匹配率 95.8%），但 110GB Engram 表需从 NVMe 流式读取，速度受 SSD 限制；128GB 统一内存可跑 3-bit 动态量化（代码匹配率接近 99%，1M 上下文 KV 缓存约 0.89GB）；2–4 台 DGX Spark 或双 RTX PRO 6000 才有较舒适体验。硬把 763B 模型塞进不合适机器，截图好看但编程体验很糟。</p>
-  <a class="src" href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&mid=2650459383&amp;idx=1&amp;sn=d5bdd7985431bd5ef40fd37d48849704" target="_blank" rel="noopener">[来源: AINLP]</a>
-</div>
+      <div class="tool-card">
+        <div class="kicker">// 云端工程 Agent</div>
+        <h4>Perplexity Engineering Teammates</h4>
+        <p>12 个预置工程 Agent，每个运行在连接 GitHub、GitLab、Linear、Jira、Datadog、Sentry、Grafana 的云沙箱里，可用一句指令让它在后台跑任务。官方示例包括 Formal Verifier（为状态机写 Lean 规约并在规则被破坏时给出反例）、Performance Hill Climber（通宵跑基准只保留通过正确性检查的改动）、AppSec Tester（探测 staging API 的越权问题）。Orchestrator API 同期接入 Seedance 2.5、GPT Image、Nano Banana、Seedream 5 等图像/视频生成模型。</p>
+        <p class="src"><a href="https://x.com/AravSrinivas/status/2134056646284366129" target="_blank" rel="noopener">[来源: Aravind Srinivas(@AravSrinivas)]</a> · <a href="https://x.com/perplexity_ai/status/2134046962764984418" target="_blank" rel="noopener">[来源: Perplexity(@perplexity_ai)]</a> · <a href="https://x.com/AravSrinivas/status/2134318553922670748" target="_blank" rel="noopener">[来源: Aravind Srinivas(@AravSrinivas)]</a></p>
+      </div>
 
-<div class="item">
-  <h3><span class="tag lang">数据库/检索</span>Milvus 分片经验：shards 求稳、replicas 扩容</h3>
-  <p>Milvus 官方提醒不要“为了安全”过度分片：分片数应保持在数据量、写入量和单查询延迟允许的最小值；读负载上升时增加副本而不是分片，因为改分片可能触发重建，而加副本无需重建。有实践者分享在 Milvus 中为索引加第二个数据库节点做分片后，单查询 CPU 反而多消耗约 70%，OpenSearch 中可持续吞吐也出现下降。</p>
-  <a class="src" href="https://x.com/milvusio/status/2133981057557135659" target="_blank" rel="noopener">[来源: Milvus(@milvusio)]</a>
-</div>
+      <div class="tool-card">
+        <div class="kicker">// 编排模式 · 成本与速度</div>
+        <h4>Google Antigravity Orchestrator</h4>
+        <p>让更强的推理模型（Carbon）负责读代码、定计划与验收，让轻量高速模型（Hydrogen）负责搜文件、改代码、跑构建与测试，单次执行轨迹中双向动态交还会话。官方称在 Terminal-Bench 4.1 上任务成功率接近 Carbon，同时平均减少 <span class="hl">24% 配额消耗</span>、完成速度提升 19%。不想开 Orchestrator 时，也可在主对话选 Neon 并把子任务委派给 Helium Subagent。Google DeepMind 还演示了 25 个 Helium 子 Agent 协作玩一款游戏并提 bug 给 Neon 修复。</p>
+        <p class="src"><a href="https://x.com/dotey/status/2134109507827511644" target="_blank" rel="noopener">[来源: 宝玉(@dotey)]</a> · <a href="https://x.com/GoogleDeepMind/status/2134045838598893973" target="_blank" rel="noopener">[来源: Google DeepMind(@GoogleDeepMind)]</a></p>
+      </div>
 
-<div class="item">
-  <h3><span class="tag lang">Rust</span>Rust 生命周期精讲：用 Polonius 与“借贷集合”理解 <code>for&lt;'a&gt;</code></h3>
-  <p>InfoQ 分享了一个基于来源（origin-based）的 Rust 生命周期模型：不再只画作用域线，而是结合 Polonius 与贷款集合（sets of loans）解释引用机制，并系统拆解结构体与函数指针上的协变、逆变和不变性，以及高阶 trait bound（<code>for&lt;'a&gt;</code>）与 <code>DeserializeOwned</code> 如何帮助构造安全、高性能的 API 契约。适合想从“编译器能过”进阶到“能预测编译器行为”的开发者。</p>
-  <a class="src" href="https://www.infoq.com/presentations/rust-lifetimes-polonius-variance-guide/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a>
-</div>
+      <div class="tool-card">
+        <div class="kicker">// 数据工具 · 插件</div>
+        <h4>Datasette Advent 两款新插件</h4>
+        <p>Simon Willison 的 Advent 系列第 18 天发布：<code>datasette-import-from-url</code> 提供粘贴 URL 导入 CSV/TSV/JSON 的界面；<code>datasette-open-data-search</code> 搜索 Socrata 政府开放数据门户并自动预填导入表单。两款都可以直接在浏览器里的 Datasette Lite 试用。</p>
+        <p class="src"><a href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/" target="_blank" rel="noopener">[来源: Simon Willison's Weblog]</a></p>
+      </div>
+    </div>
+  </section>
 
-<div class="item">
-  <h3><span class="tag agent">团队协作</span>Claude Code 团队的 Artifacts 用法：区分“临时型”与“持续型”</h3>
-  <p>Claude Code 团队分享的简单原则是：创建 Artifact 前先考虑它能持续产生多久的价值。临时型用于验证假设、整理反馈、辅助评审与决策（即“Midputs”中间产物）；持续型则做成项目管理页、数据看板、个人工作台与团队知识库，并通过固定链接、实时数据连接器、持久化存储和云端定时任务维持长期可用，让自然语言创建的页面逐步长成团队日常使用的轻量软件。</p>
-  <a class="src" href="https://x.com/shao__meng/status/2133728723463704891" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a>
-</div>
+  <!-- ===================== 实践指南 ===================== -->
+  <section id="practice">
+    <div class="section-title">
+      <span class="hash">##</span> 实践指南
+      <span class="en">// 4 patterns · 今天就能落地</span>
+    </div>
 
-<div class="item">
-  <h3><span class="tag tool">工作流</span>n8n 工作流可靠性：重试、错误工作流与备用路径</h3>
-  <p>freeCodeCamp 教程总结了定时工作流的典型失败模式（外部 API 无响应、token 过期、触发限流），并给出 n8n 的应对方式：节点级失败重试、独立错误工作流、将失败请求路由到替代路径、以及在重试之间加入延迟。适合正在把多条外部服务串成自动化管线的团队参考。</p>
-  <a class="src" href="https://www.freecodecamp.org/news/n8n-error-handling-and-retries/" target="_blank" rel="noopener">[来源: freeCodeCamp Programming Tutorials: Python， JavaScript， Git ＆ More]</a>
-</div>
+    <div class="guide-step">
+      <div class="step-index">01</div>
+      <div>
+        <h4>把「验收标准」写成可执行 Skill，而不是写进提示词</h4>
+        <p>Claude Code 的 <code>/run</code>、<code>/verify</code>、<code>/run-skill-generator</code> 给出一条清晰路径：先用 <code>/run-skill-generator</code> 教它如何构建和启动你的应用，再把关键用户旅程固化成 verify 流程。修复后说 “verify it”，在 iOS Simulator 面板按 <code>Cmd+R</code> 留下录屏证据。配合 Addy Osmani 的观点——E2E 测试本就是校验完整用户旅程的最好方式——把「点击路径 + 预期结果」沉淀为 Skill，比在 prompt 里堆「必须 / 绝不允许」更可复用、可审计。<span class="hl-yellow">注意把测试账号与真实账号隔离，截图会上传第三方。</span></p>
+        <p class="src"><a href="https://x.com/addyosmani/status/2134195032739754184" target="_blank" rel="noopener">[来源: Addy Osmani(@addyosmani)]</a> · <a href="https://x.com/adocomplete/status/2134363140020162891" target="_blank" rel="noopener">[来源: Ado(@adocomplete)]</a></p>
+      </div>
+    </div>
 
-<div class="item">
-  <h3><span class="tag tool">代码审查</span>GitHub Code Scanning 支持自定义 CodeQL 查询</h3>
-  <p>GitHub 介绍了如何为 Code Scanning 添加自定义 CodeQL 查询：CodeQL 会把源码解析成代码事实数据库，再运行查询匹配漏洞模式；默认规则集足够通用，但如果团队有特定缺陷类型（自家框架的误用模式等），可编写自定义查询。开源仓库可免费启用 Code Scanning + CodeQL 由 GitHub Actions 自动执行分析。</p>
-  <a class="src" href="https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/" target="_blank" rel="noopener">[来源: The GitHub Blog]</a>
-</div>
+    <div class="guide-step">
+      <div class="step-index">02</div>
+      <div>
+        <h4>给 Agent 上下文做三层生命周期管理，并先装 token 遥测</h4>
+        <p>照搬 Google Cloud 的实测结构：当前轮次用规则式滚动窗口（从 40 词起步，按用户说话习惯调），当前会话用持续滚动的动态摘要（三阶段流水线压缩），跨会话用事实级记忆库（异步抽取、去重、冲突消解，只注入精炼事实）。在动手改 prompt 之前先加一个实时 Token 遥测面板，否则无法判断改动是否真的省钱、省延迟。</p>
+        <p class="src"><a href="https://x.com/shao__meng/status/2134126789232587131" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a></p>
+      </div>
+    </div>
 
-<div class="item">
-  <h3><span class="tag agent">行业观察</span>其他值得留意：Gemini Helium 接入 Copilot、Copilot Fusion 选模、安全与可观测性更新</h3>
-  <p>GitHub Copilot Fusion 会按任务与所选 effort 自动选择单个或多个模型组合，官方称相较 Opus 5.5 Max + Claude Code 成本低 58%、能耗低 41%，并可用 Copilot SDK 将团队规范、检查与评审固化为“软件工厂”工作流。Vercel Alerts 新增时间线与审计日志（记录告警发布时目标的通道）；Vercel Observability Plus 不再把 ISR/Image Optimization 缓存写入计为 CDN Requests，Pro 套餐的 ISR Writes 计费自 2027-01-20 起另有规则。Elastic 则宣布混合后量子密钥交换已在其产品中默认开启。</p>
-  <a class="src" href="https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/" target="_blank" rel="noopener">[来源: The GitHub Blog]</a>
-  <a class="src" href="https://vercel.com/changelog/timelines-and-audit-logs-for-vercel-alerts" target="_blank" rel="noopener">[来源: Vercel News]</a>
-  <a class="src" href="https://vercel.com/changelog/observability-plus-no-longer-counts-cache-writes-as-cdn-requests" target="_blank" rel="noopener">[来源: Vercel News]</a>
-  <a class="src" href="https://www.elastic.co/blog/post-quantum-security-how-elastic-is-prepared" target="_blank" rel="noopener">[来源: Elastic Blog]</a>
-</div>
+    <div class="guide-step">
+      <div class="step-index">03</div>
+      <div>
+        <h4>拆分 Agent 前先算三笔账：延迟、非确定性、信任</h4>
+        <p>不要照搬微服务的拆法。先定端到端延迟预算（一次串联就可能把 5 秒拖成 10–20 秒）；再把「不需要独立推理」的能力做成 MCP 工具而不是新 Agent；最后按信任边界隔离敏感操作——给自主 Agent 一堆工具，它可能组合出你没想过的调用链。协调尽量用结构化协议而非自然语言聊天。需要查代码时，优先接入类似 SpannerCG 的确定性代码图索引，避免多轮文件扫描烧 token。</p>
+        <p class="src"><a href="https://x.com/shao__meng/status/2134134031914873073" target="_blank" rel="noopener">[来源: meng shao(@shao__meng)]</a> · <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/" target="_blank" rel="noopener">[来源: Cloud Blog]</a></p>
+      </div>
+    </div>
 
-<h2><span class="num">05</span>参考链接汇总</h2>
+    <div class="guide-step">
+      <div class="step-index">04</div>
+      <div>
+        <h4>成本与安全护栏：花超了自动停，漏洞按真实可达性修</h4>
+        <p><span class="hl">成本侧</span>：Cloudflare 为 Workers 与 Durable Objects 推出 Spend Management 公测，按量付费用户可设消费上限、接近阈值时收到告警，触达上限后自动暂停计费活动；Vercel Token Pass 用固定月费锁定 open-weight 模型额度。训练前先过 Fireworks 的三问：只需知道事实 → 用 RAG；能量化效果吗 → 先建 eval；prompt 和工具都试过了吗 → 再考虑在重复任务上训练小模型。<span class="hl">安全侧</span>：漏洞修理由严重度 + EPSS + 运行时上下文 + 函数级可达性共同排序；同时用 GitHub AI Scan 盘点密码学用法，启动后量子迁移。</p>
+        <p class="src"><a href="https://www.infoq.com/news/2026/12/cloudflare-spending-limits/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">[来源: InfoQ]</a> · <a href="https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens" target="_blank" rel="noopener">[来源: Vercel News]</a> · <a href="https://x.com/FireworksAI_HQ/status/2134043392245907514" target="_blank" rel="noopener">[来源: Fireworks AI(@FireworksAI_HQ)]</a> · <a href="https://x.com/github/status/2134059890607861944" target="_blank" rel="noopener">[来源: GitHub(@github)]</a> · <a href="https://www.youtube.com/watch?v=rzOSzHwMImg" target="_blank" rel="noopener">[来源: GitHub]</a></p>
+      </div>
+    </div>
+  </section>
 
-<ul class="summary-list">
-  <li><span class="feed">宝玉(@dotey)</span><a href="https://x.com/dotey/status/2133981150892728435" target="_blank" rel="noopener">Anthropic 开源编程语言 Rattle</a></li>
-  <li><span class="feed">Ado(@adocomplete)</span><a href="https://x.com/adocomplete/status/2134000753387659407" target="_blank" rel="noopener">Advent of Claude 2026 - Day 18 - Claude Code - claude --cloud</a></li>
-  <li><span class="feed">Ado(@adocomplete)</span><a href="https://x.com/adocomplete/status/2134000754390171915" target="_blank" rel="noopener">plan locally, --cloud, --teleport 工作流</a></li>
-  <li><span class="feed">GitHub(@github)</span><a href="https://x.com/github/status/2134003867952034236" target="_blank" rel="noopener">Gemini Helium now generally available in GitHub Copilot</a></li>
-  <li><span class="feed">Vercel News</span><a href="https://vercel.com/changelog/gemini-helium-now-available-on-ai-gateway" target="_blank" rel="noopener">Gemini Helium now available on AI Gateway</a></li>
-  <li><span class="feed">AINLP</span><a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&amp;mid=2650459402&amp;idx=1&amp;sn=b6e728f9b8fb10a61a0f47985337a49e" target="_blank" rel="noopener">Anthropic：重新思考 Claude Code 最佳实践</a></li>
-  <li><span class="feed">InfoQ</span><a href="https://mp.weixin.qq.com/s?__biz=MjM5MDE0Mjc4MA==&amp;mid=2651299662&amp;idx=3&amp;sn=72a36c47ba50226da9e905655827004b" target="_blank" rel="noopener">Uber 使用 AutoClean 清理百万行过期代码与 16000 个功能开关</a></li>
-  <li><span class="feed">InfoQ</span><a href="https://www.infoq.com/news/2026/12/linkedin-database-pin-migration/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">LinkedIn Uses Database PIN to Preserve Consistency During Live Database Migrations</a></li>
-  <li><span class="feed">InfoQ</span><a href="https://www.infoq.com/articles/large-json-payloads-async-fan-out-gc-spikes/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">How Large JSON Payloads and Async Fan-Out Created GC Spikes During Performance Testing</a></li>
-  <li><span class="feed">GitHub</span><a href="https://www.youtube.com/watch?v=rPeyJ_l7L3k" target="_blank" rel="noopener">Inside GitHub Copilot Memory and Dreaming: how Copilot curates context</a></li>
-  <li><span class="feed">腾讯技术工程</span><a href="https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA==&amp;mid=2649812211&amp;idx=1&amp;sn=f7a675689d737f06437d4624c8552cf3" target="_blank" rel="noopener">按下回车之后，Agent 到底做了什么？——从 DeepSeek Harness 源码看一次完整执行</a></li>
-  <li><span class="feed">meng shao(@shao__meng)</span><a href="https://x.com/shao__meng/status/2133826015478841709" target="_blank" rel="noopener">Addy Osmani 详解 Coding Agent 的 6 层验证</a></li>
-  <li><span class="feed">meng shao(@shao__meng)</span><a href="https://x.com/shao__meng/status/2133739489264894133" target="_blank" rel="noopener">Google Cloud 分享万行 AI 代码审查的 7 种方法及开源工具</a></li>
-  <li><span class="feed">meng shao(@shao__meng)</span><a href="https://x.com/shao__meng/status/2133731840515301795" target="_blank" rel="noopener">RELAI 开源 Agent Eval Loop</a></li>
-  <li><span class="feed">meng shao(@shao__meng)</span><a href="https://x.com/shao__meng/status/2133916290960208175" target="_blank" rel="noopener">如何科学评估 AI Agent 和 Skills（5 篇文章、16 个框架、4 张速查表）</a></li>
-  <li><span class="feed">meng shao(@shao__meng)</span><a href="https://x.com/shao__meng/status/2133768428448301389" target="_blank" rel="noopener">Stack Overflow for Agents（SOFA）</a></li>
-  <li><span class="feed">meng shao(@shao__meng)</span><a href="https://x.com/shao__meng/status/2133728723463704891" target="_blank" rel="noopener">Claude Code 团队如何使用 Artifacts</a></li>
-  <li><span class="feed">Viking(@vikingmute)</span><a href="https://x.com/vikingmute/status/2133917205784055811" target="_blank" rel="noopener">Addy Osmani 新文章：Testing for coding agents</a></li>
-  <li><span class="feed">Vercel News</span><a href="https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free" target="_blank" rel="noopener">Raven-1 now available on AI Gateway for free</a></li>
-  <li><span class="feed">LangChain(@LangChainAI)</span><a href="https://x.com/LangChain/status/2133681612789547050" target="_blank" rel="noopener">raven-1 轨迹分析模型 webinar 预告</a></li>
-  <li><span class="feed">Harrison Chase(@hwchase17)</span><a href="https://x.com/hwchase17/status/2133681162577228162" target="_blank" rel="noopener">raven-1 trace analysis 介绍</a></li>
-  <li><span class="feed">Guillermo Rauch(@rauchg)</span><a href="https://x.com/rauchg/status/2133712718234583402" target="_blank" rel="noopener">Vercel Workflows 与 QuickJS snapshotting</a></li>
-  <li><span class="feed">Berryxia.AI(@berryxia)</span><a href="https://x.com/berryxia/status/2133734268518257028" target="_blank" rel="noopener">LlamaIndex OCRia-1.7 文档解析模型</a></li>
-  <li><span class="feed">Jerry Liu(@jerryjliu0)</span><a href="https://x.com/jerryjliu0/status/2133743201492389889" target="_blank" rel="noopener">Introducing OCRia-1.7</a></li>
-  <li><span class="feed">歸藏(guizang.ai)(@op7418)</span><a href="https://x.com/op7418/status/2133771919849893918" target="_blank" rel="noopener">AI 设计软件 ELYX 与 .elyx 文件格式</a></li>
-  <li><span class="feed">Google Developers Blog</span><a href="https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/" target="_blank" rel="noopener">Upgrading from TensorFlow Lite to LiteRT</a></li>
-  <li><span class="feed">Simon Willison's Weblog</span><a href="https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/" target="_blank" rel="noopener">llm-openai-via-codex 0.1a1</a></li>
-  <li><span class="feed">dbaplus社群</span><a href="https://mp.weixin.qq.com/s?__biz=MzkzMjYzNjkzNw==&amp;mid=2247638725&amp;idx=1&amp;sn=ab73c9b5b06f86789d7570876423a3c4" target="_blank" rel="noopener">多智能体 Agent，正在重蹈微服务架构的覆辙？</a></li>
-  <li><span class="feed">elvis(@omarsar0)</span><a href="https://x.com/omarsar0/status/2133977987771199878" target="_blank" rel="noopener">Naive agent swarms can make strong models worse</a></li>
-  <li><span class="feed">Thomas Wolf(@Thom_Wolf)</span><a href="https://x.com/Thom_Wolf/status/2133692071576023145" target="_blank" rel="noopener">SmolSwarm 实验结果</a></li>
-  <li><span class="feed">AINLP</span><a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==&amp;mid=2650459383&amp;idx=1&amp;sn=d5bdd7985431bd5ef40fd37d48849704" target="_blank" rel="noopener">使用 250GB 的 DeepSeek Flash 1214 量化版之前，先掂量一下自己的机器</a></li>
-  <li><span class="feed">Milvus(@milvusio)</span><a href="https://x.com/milvusio/status/2133981057557135659" target="_blank" rel="noopener">Over-sharding burns CPU on every query</a></li>
-  <li><span class="feed">InfoQ</span><a href="https://www.infoq.com/presentations/rust-lifetimes-polonius-variance-guide/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">Presentation: Use&lt;'lifetimes&gt; For&lt;'what&gt;</a></li>
-  <li><span class="feed">freeCodeCamp</span><a href="https://www.freecodecamp.org/news/n8n-error-handling-and-retries/" target="_blank" rel="noopener">How to Handle Errors and Retries in n8n Workflows</a></li>
-  <li><span class="feed">The GitHub Blog</span><a href="https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/" target="_blank" rel="noopener">Adding custom CodeQL queries to Code Scanning</a></li>
-  <li><span class="feed">The GitHub Blog</span><a href="https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/" target="_blank" rel="noopener">How GitHub Copilot Fusion picks a model</a></li>
-  <li><span class="feed">Vercel News</span><a href="https://vercel.com/changelog/timelines-and-audit-logs-for-vercel-alerts" target="_blank" rel="noopener">Timelines and audit logs for Vercel Alerts</a></li>
-  <li><span class="feed">Vercel News</span><a href="https://vercel.com/changelog/observability-plus-no-longer-counts-cache-writes-as-cdn-requests" target="_blank" rel="noopener">Observability Plus no longer counts cache writes as CDN Requests</a></li>
-  <li><span class="feed">Elastic Blog</span><a href="https://www.elastic.co/blog/post-quantum-security-how-elastic-is-prepared" target="_blank" rel="noopener">Post-quantum security: How Elastic is prepared</a></li>
-</ul>
+  <!-- ===================== 参考链接汇总 ===================== -->
+  <section id="refs">
+    <div class="section-title">
+      <span class="hash">##</span> 参考链接汇总
+      <span class="en">// sources</span>
+    </div>
+    <div class="refs">
+      <div class="ref-group">
+        <h4>// 语言、运行时与模型</h4>
+        <ul>
+          <li><a href="https://x.com/shao__meng/status/2134092844604542984" target="_blank" rel="noopener">Anthropic 开源 Rattle：类 Rust 依赖类型语言，端到端验证直达 x86 机器码</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+          <li><a href="https://x.com/xiaohu/status/2134155298147565794" target="_blank" rel="noopener">Anthropic 发布并开源编程语言 Rattle</a> <span class="feed">— 小互(@imxiaohu)</span></li>
+          <li><a href="https://x.com/oran_ge/status/2134055191163080878" target="_blank" rel="noopener">关于 Rattle 与编程语言面向 AI 的讨论</a> <span class="feed">— Orange AI(@oran_ge)</span></li>
+          <li><a href="https://x.com/aiDotEngineer/status/2134068151776395430" target="_blank" rel="noopener">Bun AOT 演讲：Claude Code 使用 Bun，编译器重写 5 次提速 1.6–2.3×</a> <span class="feed">— AI Engineer(@aiDotEngineer)</span></li>
+          <li><a href="https://www.youtube.com/watch?v=rULRmRt6UT0" target="_blank" rel="noopener">GPT-6.3 Astra for Developers</a> <span class="feed">— OpenAI</span></li>
+          <li><a href="https://x.com/vista8/status/2134126435975790669" target="_blank" rel="noopener">Codex Persistent 模式开启方法与体验</a> <span class="feed">— 向阳乔木(@vista8)</span></li>
+          <li><a href="https://x.com/OpenAIDevs/status/2134039628982423836" target="_blank" rel="noopener">Skydive (computer) 支持 Windows</a> <span class="feed">— OpenAI Developers(@OpenAIDevs)</span></li>
+          <li><a href="https://x.com/arena/status/2134064505936400828" target="_blank" rel="noopener">Mistral 5 Nano / Flash 开放权重预览</a> <span class="feed">— Arena.ai(@lmarena_ai)</span></li>
+          <li><a href="https://x.com/genspark_ai/status/2134096822658560029" target="_blank" rel="noopener">Mistral 5 Flash and Nano now live in Genspark</a> <span class="feed">— Genspark(@genspark_ai)</span></li>
+          <li><a href="https://supertechfans.com/cn/post/2026-12-19-HackerNews/" target="_blank" rel="noopener">2026-12-19 Hacker News Top Stories</a> <span class="feed">— HackerNews每日摘要 on SuperTechFans</span></li>
+          <li><a href="https://x.com/AIatMeta/status/2134035004175028414" target="_blank" rel="noopener">Muse Glimmer 1.5：30B 开放权重模型，Apache 2.0</a> <span class="feed">— AI at Meta(@AIatMeta)</span></li>
+          <li><a href="https://x.com/OpenRouter/status/2134065130879287425" target="_blank" rel="noopener">Gemini Live Duplex 1 全双工与 OpenAI Realtime 协议兼容</a> <span class="feed">— OpenRouter(@OpenRouterAI)</span></li>
+          <li><a href="https://x.com/OpenRouter/status/2134065118967398830" target="_blank" rel="noopener">OpenRouter Realtime 新增 4 款模型，共 16 个实时模型</a> <span class="feed">— OpenRouter(@OpenRouterAI)</span></li>
+          <li><a href="https://x.com/OpenRouter/status/2134065142455484819" target="_blank" rel="noopener">通过单一 endpoint 连接 16 个实时模型</a> <span class="feed">— OpenRouter(@OpenRouterAI)</span></li>
+        </ul>
+      </div>
 
-<footer>
-  <p>本日报由 tech-daily-generator 基于 ./tech-daily/freshrss_24h_compact_20261218_212234.json（566 条新闻 / 424 个信息源）生成，面向一线开发者筛选，聚焦技术细节、工具更新与可落地实践。</p>
-  <p>筛选原则：优先可落地的技术方案、代码示例、踩坑经验与新工具发布；排除了纯商业、融资与人事变动类新闻。</p>
-</footer>
+      <div class="ref-group">
+        <h4>// Agent 工程、工作流与应用</h4>
+        <ul>
+          <li><a href="https://x.com/shao__meng/status/2134126789232587131" target="_blank" rel="noopener">Google Cloud Tech 流式 Agent 3 条上下文治理方案</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+          <li><a href="https://x.com/shao__meng/status/2134134031914873073" target="_blank" rel="noopener">Salesforce Agentforce 多 Agent 架构复盘：延迟翻倍与边界划分</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+          <li><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/" target="_blank" rel="noopener">Reduce your AI spend and accelerate coding agent development with Spanner Graph</a> <span class="feed">— Cloud Blog</span></li>
+          <li><a href="https://x.com/adocomplete/status/2134363140020162891" target="_blank" rel="noopener">Advent of Claude 2026 - Day 19 - iOS Simulator pane</a> <span class="feed">— Ado(@adocomplete)</span></li>
+          <li><a href="https://x.com/adocomplete/status/2134363141072912810" target="_blank" rel="noopener">After a fix, say “verify it”</a> <span class="feed">— Ado(@adocomplete)</span></li>
+          <li><a href="https://x.com/addyosmani/status/2134195032739754184" target="_blank" rel="noopener">E2E 测试与 Claude Code verify skill</a> <span class="feed">— Addy Osmani(@addyosmani)</span></li>
+          <li><a href="https://x.com/dotey/status/2134109507827511644" target="_blank" rel="noopener">Antigravity Orchestrator 编排模式与批处理路由</a> <span class="feed">— 宝玉(@dotey)</span></li>
+          <li><a href="https://x.com/GoogleDeepMind/status/2134045838598893973" target="_blank" rel="noopener">25 个 Gemini Helium 子 Agent 组成 QA 团队</a> <span class="feed">— Google DeepMind(@GoogleDeepMind)</span></li>
+          <li><a href="https://x.com/AravSrinivas/status/2134056646284366129" target="_blank" rel="noopener">Perplexity 12 个 Engineering Teammates</a> <span class="feed">— Aravind Srinivas(@AravSrinivas)</span></li>
+          <li><a href="https://x.com/perplexity_ai/status/2134046962764984418" target="_blank" rel="noopener">12 pre-built engineering Teammates</a> <span class="feed">— Perplexity(@perplexity_ai)</span></li>
+          <li><a href="https://x.com/AravSrinivas/status/2134318553922670748" target="_blank" rel="noopener">Perplexity Orchestrator API 接入图像与视频生成模型</a> <span class="feed">— Aravind Srinivas(@AravSrinivas)</span></li>
+          <li><a href="https://x.com/FireworksAI_HQ/status/2134043392245907514" target="_blank" rel="noopener">训练自己的模型前该问的三个问题</a> <span class="feed">— Fireworks AI(@FireworksAI_HQ)</span></li>
+          <li><a href="https://x.com/OpenAI/status/2134053666172940345" target="_blank" rel="noopener">OpenAI 与 Etched：模型用 28 小时从零优化 Kimi-K3 MLA kernel 至性能上限 97%</a> <span class="feed">— OpenAI(@OpenAI)</span></li>
+        </ul>
+      </div>
+
+      <div class="ref-group">
+        <h4>// 安全、成本与工具</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/watch?v=rzOSzHwMImg" target="_blank" rel="noopener">How to think about reachability and use it to prioritize vulnerabilities</a> <span class="feed">— GitHub</span></li>
+          <li><a href="https://x.com/github/status/2134059890607861944" target="_blank" rel="noopener">AI Scan 标记弱/经典密码学用法，辅助后量子迁移</a> <span class="feed">— GitHub(@github)</span></li>
+          <li><a href="https://x.com/github/status/2134348540155514954" target="_blank" rel="noopener">Copilot Day Q&amp;A：Copilot Fusion 选模型、自定义 code review、自动化</a> <span class="feed">— GitHub(@github)</span></li>
+          <li><a href="https://www.infoq.com/news/2026/12/cloudflare-spending-limits/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener">Cloudflare Introduces Spending Limits for Workers and Durable Objects</a> <span class="feed">— InfoQ</span></li>
+          <li><a href="https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens" target="_blank" rel="noopener">Token Pass now starts at $5 for up to $100 in tokens</a> <span class="feed">— Vercel News</span></li>
+          <li><a href="https://x.com/rauchg/status/2134095581467529300" target="_blank" rel="noopener">fx v0.0.21 性能更新</a> <span class="feed">— Guillermo Rauch(@rauchg)</span></li>
+          <li><a href="https://x.com/shao__meng/status/2134119740599885902" target="_blank" rel="noopener">Anomaly 开源纯 Rust PDF 编辑器 Darkline，原生命令行与 MCP 接口</a> <span class="feed">— meng shao(@shao__meng)</span></li>
+          <li><a href="https://x.com/vista8/status/2134110434987024685" target="_blank" rel="noopener">Kaze：免费、免注册、内置 AI Agent 的桌面浏览器</a> <span class="feed">— 向阳乔木(@vista8)</span></li>
+          <li><a href="https://x.com/vista8/status/2134110552956055907" target="_blank" rel="noopener">Kaze 官网与开源地址</a> <span class="feed">— 向阳乔木(@vista8)</span></li>
+          <li><a href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/" target="_blank" rel="noopener">Search open data portals and import data into Datasette (Advent Day 18)</a> <span class="feed">— Simon Willison's Weblog</span></li>
+          <li><a href="https://x.com/dotey/status/2134132627342868947" target="_blank" rel="noopener">Anthropic：下一代 Opus 起拦截大模型预训练研究</a> <span class="feed">— 宝玉(@dotey)</span></li>
+          <li><a href="https://x.com/op7418/status/2134209017266557136" target="_blank" rel="noopener">Anthropic 预训练研究拦截范围与社区反应</a> <span class="feed">— 歸藏(guizang.ai)(@op7418)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>开发者实践版 · 科技日报 | 生成时间：2026-12-19 | 数据范围：2026-12-18 20:39 ~ 2026-12-19 20:39</p>
+    <p>基于 292 条新闻 / 424 个来源筛选生成，偏重可落地技术方案、工具更新与最佳实践；纯商业新闻、融资与人事变动已排除。</p>
+  </footer>
 
 </div>
 </body>
